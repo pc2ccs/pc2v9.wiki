@@ -1,1 +1,3 @@
-![PC^2 Logo](/images/PC2Logo135x135.png)
+
+
+[[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]]
