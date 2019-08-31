@@ -1,11 +1,11 @@
-Welcome to the PC2V9 wiki, the Wiki dedicated to information about PC&sup2;, the
+Welcome to the **PC2V9 wiki**, the Wiki dedicated to information about PC&sup2;, the
 <B><EM><U>P</u></EM></B>rogramming 
 <B><EM><U>C</u></EM></B>ontest
 <B><EM><U>C</u></EM></B>ontrol system  originally developed at [California State University, Sacramento](http://www.csus.edu) and now hosted as an open-source project on GitHub.
 
 PC&sup2; (pronounced "P-C-Squared" or sometimes just "P-C-Two" for short)
 is a software system for managing computer programming contests.
-The PC&sup2; system is used in support of programming contest activities throughout the world, including the 
+The PC&sup2; system is used in support of programming contest activities around the world, including the 
 [International Collegiate Programming Contest (ICPC)](http://icpc.baylor.edu/icpc/) and its Regional Contests on six continents.
 
 The PC&sup2; wiki is divided into two major parts:  the [PC2 User's Wiki](...) and the [PC2 Developer's Wiki](...).
