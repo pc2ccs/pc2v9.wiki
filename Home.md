@@ -15,11 +15,11 @@ in understanding the PC&sup2; code and/or contributing bug fixes and enhancement
 
 The home page for PC&sup2; can be found [here](http://www.ecs.csus.edu/pc2/); the latest version of PC&sup2; can be downloaded from [this page](http://www.ecs.csus.edu/pc2/pc2code.html).  PC&sup2; is free to download and use.
 
-If you have any questions send e-mail to the [PC&sup2; Team](mailto:pc2@ecs.csus.edu).
+If you have any questions send e-mail to the PC&sup2; Team at: **_pc2@ecs.csus.edu_**.
 
-If you have a request for an enhancement (or to report a bug) visit the [PC&sup2; GitHub Issues page\(https://github.com/pc2ccs/pc2v9/issues/new/choose).
+If you have a request for an enhancement (or to report a bug) visit the [PC&sup2; GitHub Issues page](https://github.com/pc2ccs/pc2v9/issues/new/choose).
 
-If you have questions look at the [[Troubleshooting]] article for answer and other information.  
+If you have questions look at the [Troubleshooting](https://undefined.url.com) article for answers and other information.  
 
 
 
