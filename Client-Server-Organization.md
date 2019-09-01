@@ -1,4 +1,4 @@
-Each PC2 module (Server, Admin, Judge, etc.) operates within itself and on its own machine following the   
+Each PC2 module (Server, Admin, Judge, etc.) operates within itself and on its own machine following the
 [Model-View-Controller (MVC)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture as described in the [[PC2V9 Architectural Overview]] page.
 However, modules communicate with each other using a [Client-Server model](https://en.wikipedia.org/wiki/Client%E2%80%93server_model).  In the case of the PC2 system, the PC2 Server module is the server, and all the other modules (Admin, Judge, Team, etc.) are "clients".  
 
