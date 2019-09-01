@@ -1,5 +1,11 @@
-The code for PC&sup2; Version 9 is maintained in a Git repository (or "repo" for short).  
-The top level of the repo consists of 
+The code for PC&sup2; Version 9 is maintained in a Git repository.
+We use the [Eclipse IDE](https://www.eclipse.org/) for development, so much of the project organization
+reflects the structure of a typical Eclipse project.  (Note that nothing stops you from using your own favorite IDE
+instead of Eclipse to work on PC&sup2; -- but you do need to be aware of -- and hopefully, will maintain -- the
+project organizational structure since the PC&sup2; maintainers are unlikely to accept 
+[Pull Requests](https://help.github.com/en/articles/about-pull-requests) which alter the project structure.)
+
+In particular, the top level of the repo consists of 
 
 * a [[PC2V9 Source Code|src]] folder containing the entire PC&sup2; Version 9 source code tree
 * a [[PC2V9 JUnit Tests|test]] folder containing [[JUnit]] tests used for regression testing when changes are made
