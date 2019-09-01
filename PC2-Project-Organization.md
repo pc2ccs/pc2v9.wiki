@@ -1,7 +1,5 @@
-=PC2 Project Organization=
-
-The code for PC&sup2; Version 9 is maintained in a [[Git]] repository (or "repo" for short).  
-The top level of the repository consists of 
+The code for PC&sup2; Version 9 is maintained in a Git repository (or "repo" for short).  
+The top level of the repo consists of 
 
 * a [[PC2V9 Source Code|src]] folder containing the entire PC&sup2; Version 9 source code tree
 * a [[PC2V9 JUnit Tests|test]] folder containing [[JUnit]] tests used for regression testing when changes are made
