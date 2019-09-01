@@ -1,4 +1,4 @@
-=Project Organization=
+=PC2 Project Organization=
 
 The code for PC&sup2; Version 9 is maintained in a [[Git]] repository (or "repo" for short).  
 The top level of the repository consists of 
