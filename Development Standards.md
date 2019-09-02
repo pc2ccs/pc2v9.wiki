@@ -18,13 +18,13 @@ PC&sup2; maintainers would be expected to comply with the following.
 
 * Use logging to record the context where problems/exceptions occur.  
 
-* No empty catch clauses.  If there is not code to handle the exception, add a comment saying why there is no code.
-  * Rationale: the catch is there to handle exceptional conditions (that is one major part of its power).  Each exception should be reviewed/analyzed and handled; otherwise, silent failures occur and root causes will not be easily apparent.
+* No empty _catch_ clauses.  If there is not code to handle the exception, add a comment saying why there is no code.
+  * Rationale: the _catch_ is there to handle exceptional conditions (that is one major part of its power).  Each exception should be reviewed/analyzed and handled; otherwise, silent failures occur and root causes may not be easily apparent.
   
 * For adapters and other utility classes, do not create logged output; instead, throw an Exception with good context information and let the higher level code log/handle any problem.
   * Rationale: higher level code should handle errors.  Avoid logging errors in utility methods; either throw exceptions or return a value that clearly indicates what happened.  This helps avoid unnecessary log dependencies.
   
-* Very very rarely output to System.out or System.err, use a Log instead.
+* Very very rarely output to System.out or System.err; use a Log instead.
   * To log to the console, add a ConsoleHandler.
   
 * If no log is available be written to, output to System.err indicating that the log is not available and also output the intended log message.
