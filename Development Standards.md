@@ -9,9 +9,10 @@ PC&sup2; maintainers would be expected to comply with the following.
  * Follow the coding style rules described in our [Coding Style](./CodingStyle.md) document.
 
 ## JUnits
-* Do not output to stdout or stderr.
-* All unit tests should output only to files created under the **testout/** directory.
-* Using `fail()` in try/catch when an Exception occurs is the expected output/result
+* Do not output to _stdout_ or _stderr_.
+* Unit tests should reside in the appropriate subpackage folder within the **test/** folder.
+* Unit tests should output only to _files_ created under the **testout/** directory.
+* Unit tests should use method `fail()` in try/catch clauses when an Exception occurs.
 
 ## Java Code
 
