@@ -1,6 +1,6 @@
-# Overview
+## Overview
 
-PC&sup2; V9 provides an implementation of the [[Output Validator]] defined by the [https://clics.ecs.baylor.edu/index.php/Problem_format#Validators CLICS Validator] specification.   
+PC2V9 provides an implementation of the [[Output Validator]] defined by the [CLICS Validator](https://clics.ecs.baylor.edu/index.php/Problem_format#Validators CLICS Validator) specification.   
 The implementation supports all of the specified options for CLICS output validators, including
 
 * ''case_sensitive''
@@ -11,21 +11,21 @@ The implementation supports all of the specified options for CLICS output valida
 
 where ''E'' is a float value in either decimal notation (e.g. ''0.01'') or scientific notation (e.g. ''1e-02'').
 
-In addition, the PC&sup2; V9 implementation accepts keywords ''case-sensitive'', ''space-change-sensitive'', ''space-sensitive'', ''float-relative-tolerance'', ''float-absolute-tolerance'', and ''float-tolerance'' as replacements for the corresponding keywords using underscores.
+In addition, the PC2V9 implementation accepts keywords ''case-sensitive'', ''space-change-sensitive'', ''space-sensitive'', ''float-relative-tolerance'', ''float-absolute-tolerance'', and ''float-tolerance'' as replacements for the corresponding keywords using underscores.
 
-The operation of all of the above options is exactly as described in the [https://clics.ecs.baylor.edu/index.php/Problem_format#Validators CLICS Validator] specification.
+The operation of all of the above options is exactly as described in the [CLICS Validator](https://clics.ecs.baylor.edu/index.php/Problem_format#Validators) specification.
 
-# Implementation
+## Implementation
 
-The source code for the PC&sup2; V9 CLICS Validator implementation is contained in class '''ClicsValidator.java''' in the '''.clicsValidator''' package within the '''edu.csus.ecs.pc2.validator''' package of the [[PC2V9 Source Code | PC&sup2; V9 source code]] hierarchy.The '''ClicsValidator''' implementation complies with the [https://clics.ecs.baylor.edu/index.php/Problem_format#Validators CLICS Output Validator] specification: it expects three command line arguments (the ''input data file name'', the ''judge's answer file name'', and the name of a writable ''feedback directory''), and it expects the output of the team's program to be presented to the validator's standard input channel.  It returns Exit Code 42 if the team's output is deemed correct, and Exit Code 43 if not.  It returns Exit Code -39 if an error occurs during validator execution.  (The Exit Code values are defined in constants at the top of the '''ClicsValidator.java''' class.)
+The source code for the PC&sup2; V9 CLICS Validator implementation is contained in class `ClicsValidator.java` in the `clicsValidator` package within the `edu.csus.ecs.pc2.validator` package of the PC2V9 Source Code. The ClicsValidator implementation complies with the [CLICS Output Validator](https://clics.ecs.baylor.edu/index.php/Problem_format#Validators) specification: it expects three command line arguments (the _input data file name_, the _judge's answer file name_, and the name of a writable _feedback directory_), and it expects the output of the team's program to be presented to the validator's standard input channel.  It returns Exit Code 42 if the team's output is deemed correct, and Exit Code 43 if not.  It returns Exit Code -39 if an error occurs during validator execution.  (The Exit Code values are defined in constants at the top of the `ClicsValidator.java` class.)
 
-Note that when a Contest Problem is configured to use the Clics Validator, PC&sup2; V9 automatically invokes the validator utilizing the above interface.
+Note that when a Contest Problem is configured to use the Clics Validator, PC2V9 automatically invokes the validator utilizing the above interface.
 
-# Validator Feedback
+## Validator Feedback
 
-The [https://clics.ecs.baylor.edu/index.php/Problem_format#Validators CLICS Output Validator] specification states that an output validator may optionally write additional "feedback information" into the ''feedback directory''.  The PC&sup2; V9 Clics Validator implementation does this.  Specifically, it creates a ''judgement feedback'' file in the feedback directory containing a description of the validation result.  If the team's output is deemed correct then it uses method '''outputSuccess()''' to write a ''correct answer'' message into the judgement feedback file, whereas if the team's output is deemed incorrect then it uses method '''outputFailure()''' to write a failure message into the judgement feedback file.
+The [CLICS Output Validator](https://clics.ecs.baylor.edu/index.php/Problem_format#Validators) specification states that an output validator may optionally write additional "feedback information" into the _feedback directory_.  The PC2V9 Clics Validator implementation does this.  Specifically, it creates a _judgement feedback_ file in the feedback directory containing a description of the validation result.  If the team's output is deemed correct then it uses method `outputSuccess()` to write a "correct answer" message into the judgement feedback file, whereas if the team's output is deemed incorrect then it uses method `outputFailure()` to write a failure message into the judgement feedback file.
 
-If the team's output is deemed incorrect, then the CLICS Validator also creates a second file, called the ''judgement details'' file, in the feedback directory.  Examples of judgement details file messages are things like
+If the team's output is deemed incorrect, then the PC2V9 CLICS Validator also creates a second file, called the _judgement details_ file, in the feedback directory.  Examples of judgement details file messages are things like
 
 * "Expected float token in team output, got <some other token>"
 * "Float tolerance output of range" (plus some specific details on the expected and actual float values)
@@ -34,9 +34,9 @@ If the team's output is deemed incorrect, then the CLICS Validator also creates 
 * "Incomplete output", followed by the judge's token which was expected but missing from the team's output
 * "Team has trailing output beyond what judge answer file contains"
 
-These feedback files are used by PC&sup2; V9 to display detailed information to the judges regarding what happened during the output validation process.  (The detail messages are displayed on the Judge's GUI during manual judging of problems.)
+These feedback files are used by PC2V9 to display detailed information to the judges regarding what happened during the output validation process.  (The detail messages are displayed on the Judge's GUI during manual judging of problems.)
 
-The actual exit codes used by the Clics Validator, the names of the files used for judgement feedback and judgement details, and the actual strings written into the judgement feedback files, are defined in constants at the beginning of the '''ClicsValidator''' class.  As of this writing (24 March 2017), the values are:
+The actual exit codes used by the PC2V9 Clics Validator, the names of the files used for judgement feedback and judgement details, and the actual strings written into the judgement feedback files, are defined in constants at the beginning of the `ClicsValidator` class.  As of this writing (1 September 2019), the values are:
 
     static public final int CLICS_VALIDATOR_JUDGED_RUN_SUCCESS_EXIT_CODE = 42;
     static public final int CLICS_VALIDATOR_JUDGED_RUN_FAILURE_EXIT_CODE = 43;
@@ -52,7 +52,7 @@ The actual exit codes used by the Clics Validator, the names of the files used f
     static public final String CLICS_JUDGEMENT_FEEDBACK_FILE_NAME = "judgement.txt";
     static public final String CLICS_JUDGEMENT_DETAILS_FEEDBACK_FILE_NAME = "judgementdetails.txt";
 
-# Examples
+## Examples
 
 All options
   case_sensitive space_change_sensitive float_absolute_tolerance 4.0042354 float_relative_tolerance 4.0042354
