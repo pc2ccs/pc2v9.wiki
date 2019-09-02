@@ -4,9 +4,7 @@ This is the **PC2 Design** section of the [[PC2 Developer's Wiki]].  It contains
 * [[Client-Server Organization]], a discussion of how the client-server architectural pattern is used in PC2.
 * [[PC2V9 Detailed Design]] covering low-level design details.
 * [[PC2V9 Validators]]
-* [[Input Validator]]
 * [[PC2V9 Custom Validators]]
-* [[Output Validator]]
 * [[PC2V9 CLICS Validator]]
 * [[PC2V9 Command Lines]]
 * [[PC2V9 Multi Site Support]]
