@@ -1,6 +1,6 @@
 ## Overview
 
-PC2V9 provides an implementation of the [[Output Validator]] defined by the [CLICS Validator](https://clics.ecs.baylor.edu/index.php/Problem_format#Validators CLICS Validator) specification.   
+PC2V9 provides an implementation of the [Output Validator](Output Validators.md) defined by the [CLICS Validator](https://clics.ecs.baylor.edu/index.php/Problem_format#Validators) specification.   
 The implementation supports all of the specified options for CLICS output validators, including
 
 * ''case_sensitive''
@@ -54,12 +54,14 @@ The actual exit codes used by the PC2V9 Clics Validator, the names of the files 
 
 ## Examples
 
-All options
+An example showing the use of all options:  
+
   case_sensitive space_change_sensitive float_absolute_tolerance 4.0042354 float_relative_tolerance 4.0042354
 
-Individual options
-  case_sensitive
-  space_change_sensitive
-  float_absolute_tolerance 4.0042354
-  float_relative_tolerance 4.0042354
+Examples of individual options: 
+ 
+  case_sensitive  
+  space_change_sensitive  
+  float_absolute_tolerance 4.0042354  
+  float_relative_tolerance 4.0042354  
   
