@@ -1,4 +1,4 @@
-This is the **PC2 Design** section of the [[PC2 Developer's Wiki].  It contains general articles about the organization and structure of PC2V9, including
+This is the **PC2 Design** section of the [[PC2 Developer's Wiki]].  It contains general articles about the organization and structure of PC2V9, including
 
 * [[PC2V9 Architectural Overview]], a high-level overview of the system architecture.
 * [[Client-Server Organization]], a discussion of how the client-server architectural pattern is used in PC2.
