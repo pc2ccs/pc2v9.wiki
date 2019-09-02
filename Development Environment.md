@@ -2,10 +2,10 @@ This article describes the environment in which development on PC2 projects take
 
 ## General
 
-All PC2 projects are stored in [Git repositories] https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository). 
-Before any developer can contribute to a PC2 project, they must obtain a copy of the relevant Git repository ("repo" for short). The most common (preferred) way of doing this is to go to [**GitHub**](https://github.com/), search for the [**PC2CCS**](https://github.com/pc2ccs) (PC<sup>2</sup> <b><u>C</u></b>ontest <b><u>C</u></b>ontrol <b><u>S</u></b>ystem) organization, and use the GitHub [**fork**](https://help.github.com/en/articles/fork-a-repo) command to create a copy of the relevant repo on GitHub.  This (forked) copy can then be [_cloned_](https://git-scm.com/docs/git-clone) onto the developer's local machine.
+All PC2 projects are stored in [Git repositories] (https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository). 
+Before any developer can contribute to a PC2 project, they must obtain a copy of the relevant Git repository ("repo" for short). The most common (preferred) way of doing this is to go to [**GitHub**](https://github.com/), search for the [**PC2CCS**](https://github.com/pc2ccs) (<b><u>PC2</u></b> <b><u>C</u></b>ontest <b><u>C</u></b>ontrol <b><u>S</u></b>ystem) organization, and use the GitHub [**fork**](https://help.github.com/en/articles/fork-a-repo) command to create a copy of the relevant repo on GitHub.  This (forked) copy can then be [_cloned_](https://git-scm.com/docs/git-clone) onto the developer's local machine.
 
-The majority of PC2 developers use the [Ecliple](https://www.eclipse.org/eclipse/) Integrated Development Environment (IDE) for PC2 development.  While it is certainly possible to do development in other IDEs (or even using command-line editors and similar tools), developers should be aware that most PC2 projects are organized as Eclipse projects in their respective repos; as a result, using Eclipse makes it easier to follow the project structures.
+The majority of PC2 developers use the [Eclipse](https://www.eclipse.org/eclipse/) Integrated Development Environment (IDE) for PC2 development.  While it is certainly possible to do development in other IDEs (or even using command-line editors and similar tools), developers should be aware that most PC2 projects are organized as Eclipse projects in their respective repos; as a result, using Eclipse makes it easier to follow the project structures.
 
 
 The following sections describe some information and guidelines about which PC2 developers should be aware.
@@ -23,7 +23,7 @@ All Unit test output should be written under `testout/`.
 ## Building the System
 
 The basic executable form of PC2 comes in a file named <code>pc2.jar</code>. 
-There exists in the PC2 project an Ant "build file" named <code>build.xml</code> which can be used to create a new pc2.jar file. 
+There exists in the PC2 project an Ant "build file" named <code>build.xml</code> which can be used to create a new `pc2.jar` file. 
 To create a `pc2 jar file` using `build.xml` in Eclipse, do the following:
 
 * Select build.xml
