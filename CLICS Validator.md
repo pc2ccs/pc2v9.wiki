@@ -34,13 +34,13 @@ These feedback files are used by PC2V9 to display detailed information to the ju
 
 An example showing the use of all options:  
 
-  `case_sensitive space_change_sensitive float_absolute_tolerance 4.0042354 float_relative_tolerance 4.0042354`
+  `case_sensitive space_change_sensitive float_absolute_tolerance 4.0042354 float_relative_tolerance 4.0042354`  
 
 Examples of individual options: 
  
   `case_sensitive`  
   `space_change_sensitive`  
-  `float_absolute_tolerance 4.0042354` 
+  `float_absolute_tolerance 4.0042354`  
   `float_relative_tolerance 4.0042354`  
   
 ## See Also
