@@ -1,7 +1,7 @@
 Welcome to the **PC2V9 wiki**, the Wiki dedicated to information about PC&sup2;, the
 <B><EM><U>P</u></EM></B>rogramming 
 <B><EM><U>C</u></EM></B>ontest
-<B><EM><U>C</u></EM></B>ontrol system  originally developed at [California State University, Sacramento](http://www.csus.edu) and now hosted as an open-source project on GitHub.
+<B><EM><U>C</u></EM></B>ontrol system  designed and developed at [California State University, Sacramento](http://www.csus.edu) and now hosted as an open-source project on GitHub.
 
 PC&sup2; (pronounced "P-C-Squared" or sometimes just "P-C-Two" for short)
 is a software system for managing computer programming contests.
