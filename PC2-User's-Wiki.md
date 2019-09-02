@@ -1,1 +1,6 @@
-Welcome to the main page for the PC2 User's Wiki! This section of the PC2 Wiki is dedicated to providing assistance for people interested in using the PC² system.  This includes Contest Administrators who are setting up a programming contest; teams competing in a contest being run using PC&sup2;, and others (such as Judges and Spectators) participating in a contest running under PC&sup2;. 
+Welcome to the main page for the PC2 User's Wiki! This section of the [PC2 Wiki](https://github.com/pc2ccs/pc2v9/wiki) is dedicated to providing assistance for people interested in using the PC² system.  This includes Contest Administrators who are setting up a programming contest; teams competing in a contest being run using PC&sup2;, and others (such as Judges and Spectators) participating in a contest running under PC&sup2;. 
+
+The PC2 User's Wiki contains a variety of pages, including:
+
+* [[Input Validators]], which describes what "Input Format Validators" are and how they are useful.
+* [[Output Validators]], which describes what "Output Validators" are, when they are required, and how they are useful.
