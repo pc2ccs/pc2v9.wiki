@@ -22,7 +22,7 @@ All Unit test output should be written under `testout/`.
 
 The basic executable form of PC2 comes in a file named <code>pc2.jar</code>. 
 There exists in the PC2 project an Ant "build file" named <code>build.xml</code> which can be used to create a new `pc2.jar` file. 
-To create a `pc2 jar file` using `build.xml` in Eclipse, do the following:
+To create a `pc2.jar` file using `build.xml` in Eclipse, do the following:
 
 * Select the build.xml file
 * Right click to bring up context menu
