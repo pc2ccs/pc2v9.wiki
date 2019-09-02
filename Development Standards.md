@@ -1,0 +1,30 @@
+This page presents a list of coding standards and practices that apply to PC2V9.
+While we know that there are likely portions of the PC2v9 system which currently might not
+meet all these standards fully, we're working toward this goal.  Most certainly, any new
+[Pull Requests](https://help.github.com/en/articles/about-pull-requests) considered by the
+PC&sup2; maintainers would be expected to comply with the following.
+
+
+## General Coding Rules
+ * Follow the coding style rules described in our [Coding Style](./CodingStyle.md) document.
+
+## JUnits
+* Do not output to stdout or stderr.
+* All unit tests should output only to files created under the **testout/** directory.
+* Using `fail()` in try/catch when an Exception occurs is the expected output/result
+
+## Java Code
+
+* Use logging to record the context where problems/exceptions occur.  
+
+* No empty catch clauses.  If there is not code to handle the exception, add a comment saying why there is no code.
+  * Rationale: the catch is there to handle exceptional conditions (that is one major part of its power).  Each exception should be reviewed/analyzed and handled; otherwise, silent failures occur and root causes will not be easily apparent.
+  
+* For adapters and other utility classes, do not create logged output; instead, throw an Exception with good context information and let the higher level code log/handle any problem.
+  * Rationale: higher level code should handle errors.  Avoid logging errors in utility methods; either throw exceptions or return a value that clearly indicates what happened.  This helps avoid unnecessary log dependencies.
+  
+* Very very rarely output to System.out or System.err, use a Log instead.
+  * To log to the console, add a ConsoleHandler.
+  
+* If no log is available be written to, output to System.err indicating that the log is not available and also output the intended log message.
+  * Rationale: for debugging and other purposes if problems are only output to stdout and stderr, that effectively is a silent failure.
