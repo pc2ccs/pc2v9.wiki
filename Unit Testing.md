@@ -17,9 +17,11 @@ Directions for running JUnit test via _build.xml_ in Eclipse:
 
 All tests should pass, especially before pushing any changes.
 
-There may be warnings similar to this example.  
-  **[junit] IOexception in setFileHandlers Couldn't get lock for profiles\Pa2427e06-a349-4f12-9ea2-ed1c579301bc\pc2.startup-%u.log**  
-Those warnings can be ignored.
+There may be warnings similar to the following:
+  
+   **[junit] IOexception in setFileHandlers Couldn't get lock for profiles\Pa2427e06-a349-4f12-9ea2-ed1c579301bc\pc2.startup-%u.log**  
+   
+Such warnings can be ignored.
 
 ## Testing using Eclipse
 
@@ -30,10 +32,10 @@ When running JUnit tests under Eclipse, sometimes a large number of tests (20 or
  **junit.framework.AssertionFailedError: ERROR - pc2 jar path not a directory '/software/pc2/cc/projects/pc2v9/build/prod\\'**
 
 This situation usually means that there is no `pc2.jar` file available for running JUnit tests.
-To create the pc2.jar for unit testing, do the following:
+To create the `pc2.jar` for unit testing, do the following:
 
 * Select the `createVERSIONandJar.xml` file.
-* Right click
+* Right click.
 * Select `Run As...`
 * Select `1. Ant Build`
 
@@ -58,10 +60,10 @@ stress tests and longer running unit tests will not be run.
 Using this option may take a minute or less (but of course it skips numerous tests).
 
 Use the same instructions as in **Executing the JUnit Tests** (above) except first edit
-the Run Configuration and add an environment variable
+the Run Configuration and add an environment variable named
  **pc2fasttest**
 and set its value to 
- **any**
+ **any**.
 
 This will speed up the JUnit testing because each JUnit has a conditional check such that if the **pc2fasttest** environment variable exists then that test will be skipped.
 
