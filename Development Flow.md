@@ -1,0 +1,34 @@
+All PC2-related projects are maintained in [Git repositories](https://git-scm.com/book/en/v1/Git-Basics-Getting-a-Git-Repository).  This article describes how a fix or new feature is added to a project in PC2.
+
+The process of making a change (a code fix or an enhancement) to a PC<sup>2</sup> project involves a series of steps, most of which are performed by the developer making the change.  In general the steps are as follows:
+
+* Insure there is a bug report filed in the [PC2V9 Git Issues](https://github.com/pc2ccs/pc2v9/issues) for the work.
+
+* For developers without commit rights to the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9):
+  * Create a [fork](https://help.github.com/en/articles/fork-a-repo) of the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9).
+  
+* Using either an IDE or command-line Git, [clone](https://git-scm.com/docs/git-clone) your fork of the PC2V9 Git repository onto your local machine (we call this the _local Git repo_).
+
+* Using either an IDE or command-line Git, create a _branch_ in your local Git repo for doing the work, and switch to that branch. See [[Development Environment]] regarding guidelines for naming PC2v9 branches.
+
+* In an IDE (such as Eclipse) develop and test the code change(s) on the branch in the local Git repo.
+
+* Commit the code changes on the branch to the local Git repo.
+
+* Push the branch from your local Git repo to the GitHub fork you created earlier.  (Do not merge the branch into your local repo's "master" branch; this just complicates the process.)
+
+* In the GitHub forked repo, submit a [Pull Request (PR)](https://help.github.com/en/articles/creating-a-pull-request).
+
+At this point the PC2 project maintainers will examine your PR and decide whether to accept it (i.e., to merge it into the master PC2v9 branch), or to provide feedback on the PR, or to reject it.  In any case you should at least receive some feedback from the PC2 Development Team (the "maintainers").
+
+If the PR is accepted and merged into PC2v9, it causes the [[Continuous Integration and Deployment (CI-CD)]] automated build system to generate a new "distribution" (also referred to as a "build").
+Once a new distribution has been generated it must be downloaded from the [https://pc2.ecs.csus.edu/pc2tug/builds/v9.allbuilds.php PC2 Builds Page] and tested for correctness.
+
+
+## See Also
+
+* [[PC2 Developer's Notes]]
+* [[Development Environment]]
+* [[Development Team Organization]]
+
+
