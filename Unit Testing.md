@@ -12,7 +12,7 @@ Directions for running JUnit test via _build.xml_ in Eclipse:
 * Right click to bring up context menu.
 * Select `Run As...`.
 * Select `2. Ant Build...`
-* Check `test`, uncheck other targets/nmes.
+* Check `test`, uncheck other targets/names.
 * Click `Run`.
 
 All tests should pass, especially before pushing any changes.

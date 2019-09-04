@@ -9,8 +9,11 @@ PC&sup2; maintainers would be expected to comply with the following.
  * Follow the coding style rules described in our [Coding Style](./CodingStyle.md) document.
 
 ## JUnits
-* Do not output to _stdout_ or _stderr_.
-* Unit tests should reside in the appropriate subpackage folder within the **test/** folder.
+
+All code fixes and enhancements to the PC2v9 code base should be accompanied by appropriate [JUnit](https://junit.org/junit4/) tests, using JUnit 4 or greater.
+PC2v9 JUnits should extend class `edu.csus.ecs.pc2.core.util.AbstractTestCase`, should reside in the appropriate subpackage under the **test/** folder, and should conform to the following guidelines:
+
+* Unit tests should not output to _stdout_ or _stderr_.
 * Unit tests should output only to _files_ created under the **testout/** directory.
 * Unit tests should use method `fail()` in try/catch clauses when an Exception occurs.
 
@@ -31,3 +34,7 @@ See the PC2v9 Wiki page [[Unit Testing]] for additional details on using JUnits 
   
 * If no log is available be written to, output to System.err indicating that the log is not available and also output the intended log message.
   * Rationale: for debugging and other purposes if problems are only output to stdout and stderr, that effectively is a silent failure.
+  
+## See Also
+
+* [[Unit Testing]]
