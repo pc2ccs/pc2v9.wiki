@@ -2,5 +2,6 @@ This is the **PC2 Details** section of the [[PC2 Developer's Wiki]].  It contain
 
 * [[PC2v9 Run Execution]], a description of how the system actually executes submissions from teams.
 * [[CLICS Validator Implementation]], a description of how PC2V9 supports the [CLICS Validator](https://clics.ecs.baylor.edu/index.php/Problem_format#Validators) specification.
+* [[Technical Debts]], a list of "technical deficits" -- places that should be fixed/improved in the code.
 * [[Evil Programs]], a description of PC2V9 sample submissions designed to cause a [[Security Violation]].
 * [[Exit Code]], an overview of what OS exit codes are and how they different between platforms.
