@@ -8,7 +8,7 @@ The source code for PC2V9 is organized in a set of Java packages, all contained 
 * `.imports`: classes for importing external data (e.g. contest configuration information) into PC2V9.
 * `.profile`: classes for maintaining PC2V9 [[Profiles]] (descriptions of different contest configurations).
 * `.services`: classes supporting [[External Services]] such as [[Event Feeds]] and [[PCV9 Web Services]].
-* `.tools`: various PC2V9 Utility Tools such as an implementation of [https://en.wikipedia.org/wiki/Netcat netcat].
+* `.tools`: various PC2V9 Utility Tools such as an implementation of [netcat](https://en.wikipedia.org/wiki/Netcat).
 * `.ui`: classes defining the various PC2V9 graphical user interfaces (GUIs).
 * `.validator`: classes related to the PC2V9 [[Input Validators]] and [[Output Validators]].
 
