@@ -46,10 +46,10 @@ This view displays a list of your Git repositories.  (Since you probably won't h
 ### Cloning a Forked PC2v9 Git Repository
 
 * Click the "Clone a Git Repository" icon.  This will display the "Clone Git Repository" dialog.  
-* Enter the URI of the GitHub PC2v9 Git repository (which you forked from the PC2v9 project) into the "Location URI" box. (This will be something like _**https://github.com/&lt;yourOrganization&gt;/&lt;yourRepoName&gt;**_). 
+* Enter the URI of the GitHub PC2v9 Git repository (which you forked from the PC2v9 project) into the "Location URI" box. (This will be something like _**https://github.com/yourOrganization/yourForkedRepoName**_). 
 * If the remaining "Location" boxes do not auto-populate, then
   * Enter the GitHub host name, which is _github.com_, into the "Location Host" box.
-  * Enter the repository path, which will be something like _**/yourOrganization/yourRepoName**_, into the "Location Repository path" box.
+  * Enter the repository path, which will be something like _**/yourOrganization/yourForkedRepoName**_, into the "Location Repository path" box.
 * Insure the "Connection Protocol" value is "http".  
 * Under "Authentication", enter the name and password for your GitHub account.  
 * Check "Store in Secure Store" if you want Eclipse to remember your credentials (otherwise you're going to have to re-enter them every single time you perform any action related to the remote PC2 repo). 
