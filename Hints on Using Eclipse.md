@@ -52,3 +52,41 @@ In Eclipse, you can do this by adding
 [1443](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1443).
 
 For the case of the PC2 <code>build.xml</code> file (the Ant script which builds a PC2 system in Eclipse, and which is also invoked indirectly by <code>package.xml</code> which builds a complete PC2 distribution), since this is an "external tool" (it's invoking Ant external to Eclipse proper), you have to set the VM argument differently.  If you pull down the "Run" menu you'll see "Run Configurations" (those are the Eclipse-internal run configurations) but you'll also see "External Tools > External Tool Configurations".  Selecting that will show you a list of what "external run configurations" you have created; one of them should be something like "build.xml".  (If not, use the little menu icons on the External Tools Configurations dialog to copy and then modify an existing configuration).  Select the "JRE" tab, and enter the <code>-Djdk.crypto.KeyAgreement.legacyKDF=true</code> argument in the "VM arguments" field.
+
+## Using _REST Assured_
+
+[_REST Assured_](https://techbeacon.com/app-dev-testing/how-perform-api-testing-rest-assured) is a Java library that provides a domain-specific language (DSL) for writing tests for RESTful APIs.  Under certain conditions, a SecurityException can be thrown when running a _REST Assured_ unit test in PC&sup2; under Eclipse.
+Specifically, an exception may be thrown on a call to method `equalsTo()`.
+
+Solution:  Change the order of the .jars.  Move
+the JUnit .jar below the _REST Assured_ and [_Hamcrest_](https://en.wikipedia.org/wiki/Hamcrest) jars in
+the classpath.
+
+From .classpath:  
+ `<classpathentry kind="lib" path="lib/rest-assured-3.0.3.jar"/> ` 
+ `<classpathentry kind="lib" path="lib/hamcrest-library-1.3.jar"/>`  
+ `<classpathentry kind="lib" path="lib/hamcrest-core-1.3.jar"/>`  
+ `<classpathentry kind="con" path="org.eclipse.jdt.junit.JUNIT_CONTAINER/4"/>`  
+ `<classpathentry kind="lib" path="lib/commons-codec-1.9.jar"/>`
+
+Cause: the JUnit jar has Hamcrest methods/package that are used
+instead of the the _REST Assured_ and _Hamcrest_ jar.
+
+Details:
+
+ java.lang.SecurityException: class "org.hamcrest.Matchers"'s signer information does not match signer information of other classes in the same package  
+   at java.lang.ClassLoader.checkCerts(ClassLoader.java:895)  
+   at java.lang.ClassLoader.preDefineClass(ClassLoader.java:665)  
+   at java.lang.ClassLoader.defineClass(ClassLoader.java:758)  
+
+Example JUnit code with equalsTo call
+
+For a rest assured equalTo test there may be a 
+ given().
+  contentType(ContentType.JSON). body(jsonAsMap).
+  log().all().
+  when().post(loginUrl).
+  then().statusCode(200).
+  body("contest.name", equalTo("First Contest"));
+
+Solution found here: https://stackoverflow.com/questions/9651784/hamcrest-tests-always-fail
