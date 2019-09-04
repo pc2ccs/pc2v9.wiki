@@ -60,7 +60,7 @@ Every code change to a PC2 project should be accompanied by a JUnit test stored 
 
 ## See Also
 
-* [[Developer's Notes]]
+* [[PC2 Developer's Notes]]
 * [[Development Flow]]
 * [[Continuous Integration and Deployment (CI-CD)]]
 
