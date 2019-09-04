@@ -37,7 +37,7 @@ While the `pc2.jar` file contains the basic executable PC2 system, it does not c
 
 ## Automatic building of Distributions
 
-Any commit/push to a branch (master or otherwise) causes a distribution to automatically be created.  See [[Development Flow]]
+Any commit/push to a branch (master or otherwise) causes a distribution to automatically be created.  See [[Continuous Integration and Deployment (CI-CD)]]
 for details on this process, including information on the locations where the resulting downloadable distributions
 can be found.
 
@@ -49,4 +49,5 @@ Every code change to a PC2 project should be accompanied by a JUnit test stored 
 ## See Also
 
 * [[Development Flow]]
+* [[Continuous Integration and Deployment (CI-CD)]]
 
