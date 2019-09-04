@@ -8,13 +8,13 @@ project organizational structure since the PC&sup2; maintainers are unlikely to 
 In particular, the top level of the repo consists of 
 
 * a [[src|PC2V9 Source Code]] folder containing the entire PC&sup2; Version 9 source code tree
-* a [[PC2V9 JUnit Tests|test]] folder containing [[JUnit]] tests used for regression testing when changes are made
+* a [[test|PC2V9 JUnit Tests]] folder containing [[JUnit]] tests used for regression testing when changes are made
 * folders holding the set of libraries used by the system
 * a [[.git]] folder holding the [[Git]] settings for the project
 * a [[.settings]] folder holding the Eclipse settings used when the project is worked on under [[Eclipse]]
 * a [[bin]] folder holding scripts which are used to invoke various PC&sup2; V9 system components
 * a [[build]] folder holding the Java class files generated when the Eclipse PC&sup2; V9 project is rebuilt
-* a [[data]] folder holding the data used by the PC&sup2; V9 system at runtime (e.g., [[XSL]] files used by the [[Scoreboard]]
+* a [[data]] folder holding the data used by the PC2V9 system at runtime (e.g., [[XSL]] files used by the [[Scoreboard]]
 * a [[dist]] folder holding the distributable [[pc2.jar]] file containing the PC&sup2; V9 runtime system
 * a [[doc]] folder holding the documentation distributed with the system (including both the source documents and the PDF files which are actually distributed)
 * a [[dtd]] folder holding[[Document Type Definition]] files for the system
