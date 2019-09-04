@@ -1,4 +1,4 @@
-The source code for PC2V9 is organized in a set of Java packages, all contained in the [Eclipse](Development Environment) project `src` folder.  All packages have a common prefix name:  `edu.csus.ecs.pc2`.  Within the `edu.csus.ecs.pc2` package there exist the following Java subpackages:
+The source code for PC2V9 is organized in a set of Java packages, all contained in the [[Eclipse|Development Environment]] project `src` folder.  All packages have a common prefix name:  `edu.csus.ecs.pc2`.  Within the `edu.csus.ecs.pc2` package there exist the following Java subpackages:
 
 * `.api`:  classes related to the PC2V9 [[Application Programming Interface (API)]].
 * `.clics`: classes related to the [ICPC CLICS](https://clics.ecs.baylor.edu/index.php/Main_Page) Contest Control System specifications.
