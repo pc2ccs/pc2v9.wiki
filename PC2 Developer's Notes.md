@@ -4,5 +4,6 @@ This is the **PC2 Developer's Notes** section of the [[PC2 Developer's Wiki]].  
 * [[Development Environment]], an overview of the environment in which most PC&sup2; development takes place.
 * [[Continuous Integration and Deployment (CI-CD)]], a description of the automatic build and deployment process invoked when changes to the PC2v9 system are committed.
 * [[PC2-Project-Organization]], an overview of the structure of the code base comprising the PC2 project.
+* [[PC2V9 Source Code]], a breakdown of the Java packages comprising the PC2V9 source code.
 * [[Hints on Using Eclipse]], a collection of various notes intended to make life easier for PC2 developers using Eclipse.
 
