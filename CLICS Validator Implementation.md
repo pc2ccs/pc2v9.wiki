@@ -1,6 +1,6 @@
 ## Overview
 
-PC2V9 provides an implementation of [[Output Validators]] as defined by the [CLICS Validator](https://clics.ecs.baylor.edu/index.php/Problem_format#Validators) specification.   
+PC2V9 provides an implementation of [[Output Validators]] as defined by the [CLICS Validator specification](https://clics.ecs.baylor.edu/index.php/Problem_format#Validators).   
 The implementation supports all of the specified options for CLICS output validators, including
 
 * ''case_sensitive''
