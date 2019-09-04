@@ -7,7 +7,7 @@ project organizational structure since the PC&sup2; maintainers are unlikely to 
 
 In particular, the top level of the repo consists of 
 
-* a [src](PC2V9 Source Code) folder containing the entire PC&sup2; Version 9 source code tree
+* a [[src|PC2V9 Source Code]] folder containing the entire PC&sup2; Version 9 source code tree
 * a [[PC2V9 JUnit Tests|test]] folder containing [[JUnit]] tests used for regression testing when changes are made
 * folders holding the set of libraries used by the system
 * a [[.git]] folder holding the [[Git]] settings for the project
