@@ -5,7 +5,7 @@ When any change is checked into the PC2V9 repo (whether on the master branch or 
 a new "build" of the system is automatically generated.  However, the build process currently does not take place on GitHub.
 
 Instead, there is an equivalent [pc2ccs project](https://gitlab.com/pc2ccs) on [GitLab](https://gitlab.com).
-The GitLab project constantly monitors the PC2V9 project on GitHub, and whenever a change is committed it pulls a copy of the updated GitHub repo to GitLab and then invokes a [GitLab Continuous Integration/Deployment pipeline](https://docs.gitlab.com/ee/ci/) (CI/CD) to perform a build. 
+The GitLab project constantly monitors the PC2V9 project on GitHub, and whenever a change is committed it pulls a copy of the updated GitHub repo to GitLab and then invokes a [GitLab Continuous Integration/Deployment](https://docs.gitlab.com/ee/ci/) (CI/CD) pipeline to perform a build. 
 
 The PC2V9 GitLab CI/CD pipeline is controlled by a configuration file named `.gitlab-ci.yml`; this file is part of the PC2V9 repository (on both GitHub and GitLab). The file contains [GitLab YAML instructions](https://docs.gitlab.com/ee/ci/yaml/) which direct the building of the system from source, run a series of JUnit tests, package the resulting files into a "PC2 Distribution", and copy the distribution to the [PC2 TUG page](https://pc2.ecs.csus.edu/pc2tug.join.html) on the [main PC2 website](https://pc2.ecs.csus.edu/).  Each new build/distribution can be accessed/downloaded from the [GitLab Builds](https://pc2.ecs.csus.edu/pc2tug/builds/gitlab/v9.allgitlabbuilds.php) link on the PC2 TUG page.
 
