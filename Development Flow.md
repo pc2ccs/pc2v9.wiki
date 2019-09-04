@@ -5,13 +5,14 @@ The process of making a change (a code fix or an enhancement) to a PC<sup>2</sup
 * Insure there is a bug report filed in the [PC2V9 Git Issues](https://github.com/pc2ccs/pc2v9/issues) for the work.
 
 * For developers without commit rights to the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9):
-  * Create a [fork](https://help.github.com/en/articles/fork-a-repo) of the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9).
+  * [Create a fork](https://help.github.com/en/articles/fork-a-repo) of the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9).
   
 * Using either an IDE or command-line Git, [clone](https://git-scm.com/docs/git-clone) your fork of the PC2V9 Git repository onto your local machine (we call this the _local Git repo_).
 
 * Using either an IDE or command-line Git, create a _branch_ in your local Git repo for doing the work, and switch to that branch. See [[Development Environment]] regarding guidelines for naming PC2v9 branches.
 
 * In an IDE (such as Eclipse) develop and test the code change(s) on the branch in the local Git repo.
+See [[Development Standards]] and [[Development Environment]] for guidelines on developing code for PC2v9.
 
 * Commit the code changes on the branch to the local Git repo.
 
