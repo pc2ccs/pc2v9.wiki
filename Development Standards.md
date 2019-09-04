@@ -14,6 +14,8 @@ PC&sup2; maintainers would be expected to comply with the following.
 * Unit tests should output only to _files_ created under the **testout/** directory.
 * Unit tests should use method `fail()` in try/catch clauses when an Exception occurs.
 
+See the PC2v9 Wiki page [[Unit Testing]] for additional details on using JUnits for unit testing in PC2v9.
+
 ## Java Code
 
 * Use logging to record the context where problems/exceptions occur.  

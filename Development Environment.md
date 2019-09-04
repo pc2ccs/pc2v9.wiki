@@ -55,7 +55,7 @@ can be found.
 
 ## Testing
 
-Every code change to a PC2 project should be accompanied by a JUnit test stored under the **test/** folder.  All JUnits should be run prior to pushing any new code changes.
+Every code change to a PC2 project should be accompanied by a JUnit test stored under the **test/** folder.  All JUnits should be run prior to pushing any new code changes.  See the PC2v9 Wiki page [[Unit Testing]] for details on running JUnit tests.
 
 
 ## See Also
@@ -63,4 +63,5 @@ Every code change to a PC2 project should be accompanied by a JUnit test stored 
 * [[PC2 Developer's Notes]]
 * [[Development Flow]]
 * [[Continuous Integration and Deployment (CI-CD)]]
+* [[Unit Testing]]
 
