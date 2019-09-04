@@ -4,7 +4,7 @@ This article contains various notes about using Eclipse for PC2 development. It 
 
 PC&sup2; code, documents, scripts, and other project elements are stored in Git repositories ("repos" for short). Since the primary development IDE used by the PC2 project developers is Eclipse, it is useful to have tools within Eclipse to manage Git repositories.
 
-(Note that, having said the above, it is not strictly necessary to use Eclipse to manage the PC2 Git repos; Git repo management can be done outside of Eclipse using the Git command line toolset. It's just more convenient in many cases to do it within Eclipse.)
+(Note that, having said the above, it is not strictly _necessary_ to use Eclipse to manage the PC2 Git repos; Git repo management can be done outside of Eclipse using the Git command line toolset. It's just more _convenient_ in many cases to do it within Eclipse.)
 
 The primary tool for managing Git repos within Eclipse is the [_EGit_ Eclipse plugin](https://www.eclipse.org/egit/). See the PC2v9 [[EGit wiki page|Using EGit]] for hints on how to manage all your PC2v9 Git functions within Eclipse. 
 
