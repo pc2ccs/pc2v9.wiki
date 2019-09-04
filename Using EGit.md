@@ -52,7 +52,7 @@ This view displays a list of your Git repositories.  (Since you probably won't h
   * Enter the repository path, which will be something like _**/yourOrganization/yourForkedRepoName**_, into the "Location Repository path" box.
 * Insure the "Connection Protocol" value is "http".  
 * Under "Authentication", enter the name and password for your GitHub account.  
-* Check "Store in Secure Store" if you want Eclipse to remember your credentials (otherwise you're going to have to re-enter them every single time you perform any action related to the remote PC2 repo). 
+* Check "Store in Secure Store" if you want Eclipse to remember your credentials (otherwise you're going to have to re-enter them every single time you perform any action related to the remote repo). 
 * Click `>Next`.  
 
 This will display the "Branch Selection" screen, which allows you to select which branches of the repo you wish to clone to start with.  Initially you just need the "master" branch, plus whatever existing topic branches you plan to work on (you can pull the others later if needed), so do the following:
@@ -60,7 +60,6 @@ This will display the "Branch Selection" screen, which allows you to select whic
 * Click `Deselect All`.
 * Scroll down and check the box next to `Master`.
 * Check the box(es) next to any other branches you wish to clone.
-* 
 * Click `Next`.
 
 This will display the "Local Destination" screen, which allows you to specify where the repository clone will be stored on your machine as well as some aspects of its configuration.
