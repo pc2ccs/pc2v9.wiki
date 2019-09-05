@@ -8,3 +8,4 @@ This is the **PC2 Details** section of the [[PC2 Developer's Wiki]].  It contain
 * [[Creating a Custom Module]], an explanation of how to create custom PC2v9 modules with arbitrary characteristics.
 * [[Using the PC2v9 API to Start a Contest]], which explains what it's title describes.
 * [[Notes on YAML Loading]], which provides some details about how PC2v9 handles loading contest configurations via YAML files.
+* [[Undocumented Features]], which describes a collection of, well, features that are (otherwise) undocumented -- shortcuts that might make life easier and so forth.
