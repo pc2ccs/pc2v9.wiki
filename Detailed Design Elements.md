@@ -10,7 +10,7 @@ This class provides ways to fetch and update contest data, control contest state
 
 ### InternalContest
 
-The `InternalContest` class is the _model_ (the "M" in the [Model-View-Controller (MVC)(https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) structure) for the contest.
+The `InternalContest` class is the _model_ (the "M" in the [Model-View-Controller (MVC)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) structure) for the contest.
 This class holds the data (the "model") for the contest; the class also contains listeners for data changes.
 
 Instances of `InternalContest` are frequently named _contest_ in the code, reflecting the fact that they
@@ -36,7 +36,7 @@ in `ContestInformation`:
  void 	removeContestInformationListener(IContestInformationListener contestInformationListener)
 ```
 
-There are similar methods in `InternalContest` for managing other contest data classes, including  
+There are similar methods in `InternalContest` for accessing and manipulating other contest data classes, including  
 `Account`, `Clarification`, `ClientSettings`, `Connection`, `ContestTime`, `Group`, 
 `Judgement`, `Language`, `Problem`, `Profile`, `Run`, `Site`, and others.
 
@@ -72,9 +72,21 @@ Each `RunResultsFile` is associated with a Run and RunJudgement, because each ti
 
 ## Interfaces
 
+### IInternalController
+
+This interface defines the external view of a _controller_ (in the [Model-View-Controller (MVC)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) sense).  In essence, `IInternalController` defines the functions provided by [[modules]] comprising the contest system.
+`IInternalController` is _implemented_ by the `InternalController` class, as well as by a variety of
+additional special-purpose classes.
+
+### IInternalContest
+
+This interface defines the external view of a _model_ (in the [Model-View-Controller (MVC)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) sense). In essence,
+`IInternalContest` defines the functions available for manipulating the contest model (data).
+`IInternalContest` is _implemented_ by the `InternalContest` class.
+
 ### IStorage
 
-Provides methods to store and retrieve information from disk.
+This interface defines methods to store and retrieve information from disk.
 
 [[TBD]] add extending class names
 
