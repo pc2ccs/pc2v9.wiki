@@ -14,3 +14,4 @@ This is the **PC2 Design** section of the [[PC2 Developer's Wiki]].  It contains
 * [[PC2V9 Run List Submitter tool]]
 * [[PC2V9 Stop on first failure notes]]
 * [[Notes on YAML Loading]]
+* [[Sample Contests]]
