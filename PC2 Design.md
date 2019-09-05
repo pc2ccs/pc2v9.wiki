@@ -2,6 +2,7 @@ This is the **PC2 Design** section of the [[PC2 Developer's Wiki]].  It contains
 
 * [[PC2V9 Architectural Overview]], a high-level overview of the system architecture.
 * [[Client-Server Organization]], a discussion of how the client-server architectural pattern is used in PC2.
+* [[Modules]], an explanation of how the PC2v9 system is organized from the external point of view.
 * [[PC2V9 Detailed Design]] covering low-level design details.
 * [[PC2V9 Validators]]
 * [[PC2V9 Custom Validators]]
