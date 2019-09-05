@@ -33,7 +33,7 @@ Specifying a `--load` parameter when starting a PC2v9 Server normally causes the
   or
   `--load c:\cdps\spring2020\config`
  
-  `--load SAMPLE_CONTEST_CDP`
+  `--load SAMPLE_CONTEST_CDP`  
   Using the above form, any CDP under the **samps/contest** folder can be loaded by directory name.
   SAMPLE_CONTEST_CDP directories include: ccs1, ccs2, mini, sumithello, sumitMTC.
  
@@ -46,10 +46,10 @@ Specifying a `--load` parameter when starting a PC2v9 Server normally causes the
 ## All YAML files that are loaded
  
   PC2v9 contains support for loading a set of YAML files including
-  the CLICS YAML files.  CLICS YAML files are:
-  **contest.yaml**
-  **system.yaml**
-  **problemset.yaml**
+  the CLICS YAML files.  CLICS YAML files are:  
+  **contest.yaml**  
+  **system.yaml**  
+  **problemset.yaml**  
  
   PC2v9 will also load a PC2-specific YAML file; the file name is:
   **system.pc2.yaml**
