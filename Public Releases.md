@@ -17,16 +17,16 @@ The following table shows the recent public releases of PC2v9.
 
 
 
-==Availability==
+## Availability
 
-See [http://pc2.ecs.csus.edu/pc2code.html Download link], on the PC2 main page to download the latest
+See [this page](http://pc2.ecs.csus.edu/pc2code.html) to download the latest
 version of [[PC&sup2;]]
 
-==Support==
+## Support
 
 The [[PC2&sup2;]] team actively supports [[Version 9]].
 
-==See Also==
+## See Also
 * [[PC&sup2; Project]]
 * [[Version 9 History]]
 
