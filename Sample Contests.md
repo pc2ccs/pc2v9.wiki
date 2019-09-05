@@ -5,22 +5,18 @@ Each sample contest is stored in a subfolder beneath the **samps/contests** fold
 organized in a [[CDP]] format.
 
 
-# List of Sample Contests
+## List of Sample Contests
 
-{|border="1" cellpadding="2"
-! Location !! Description 
-|-
-|ccs1 || CLICS Sample One 
-|-
-|ccs2 || CLICS Sample Two
-|-
-|mini || Mini Contest PC2 Style
-|-
-|sumithello || sumit and hello world
-|-
-|sumitMTC || sumit with Multiple Test Case data
-|-
-|}
+The following sample contests are defined in every PC2v9 distribution.
+
+| Location | Description |
+| -------- | ------------ |
+|ccs1 | CLICS Sample One |
+|ccs2 | CLICS Sample Two |
+|mini | Mini Contest PC2 Style |
+|sumithello | sumit and hello-world problems |
+|sumitMTC | sumit with Multiple Test Case data |
+
 
 ## Loading a Sample Contest via the Server Command Line
 
