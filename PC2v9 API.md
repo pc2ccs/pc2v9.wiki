@@ -1,18 +1,19 @@
 The PC2v9 API (Application Programming Interface) is a set of Java interfaces and classes
-that provide a view into the contest data.  Every PC2v9 distribution has API (in Javadoc form) 
-see [[#Documentation|Documentation]] below).
+that provide a view into the contest data present on a running PC2v9 Server.
+Every PC2v9 distribution has API documentation (in Javadoc form); 
+see **Documentation**, below.
 
 The API's goals are to allow developers to extend PC&sup2; while maintaining
 integrity and security for the contest.  
 
-A developer will be able to create a Java class that can login (via the API) and
+A developer can create a Java class that can login to a running PC2v9 Server (via the API) and
 then retrieve information about the contest.   The API provides
-a developer with the ability to get information about teams, runs, problems, languages and
-the standings.  Complete standings can be retrieved when using a Judge or Board login.
+a developer with the ability to get information about teams, runs, clarification requests, contest problems, 
+languages and current standings.  Complete standings can be retrieved when using a Judge or Board login.
 
 ## API Features
 
-Each of these features/information is available after logging in to the PC2v9 server (via the login() method).
+Each of these features/information is available after logging in to the PC2v9 server (via the `login()` method).
 
 * Login / Logoff
 * Get contest information
@@ -45,7 +46,7 @@ The API documentation provides code snippets for a number of activities includin
 ## Security
 
 In order to ensure contest integrity, access to contest information is
-limited/controlled based on the login used.  For example, if an API client is logged in as _team5_ the only
+limited/controlled based on the login used.  For example, if an API client is logged in as _team5_ then the only
 run information and scoring information available will be for team5.
 To have access to more data, login using a scoreboard or judge account.
 
@@ -58,7 +59,7 @@ At some future date these samples will be added into the distribution.
 
 This sample will login and register to listen for run events. 
 For brevity an inner class (_RunListener_)
-is created for the listener, in general the RunListener would be in its own source file.
+is created for the listener; in general the RunListener would be in its own source file.
 
 ```java
  import edu.csus.ecs.pc2.api.IContest;
@@ -199,6 +200,6 @@ is created for the listener, in general the RunListener would be in its own sour
 
 ## See Also
 
-* [[API testing module]] and [[pc2tapi]] - reference implementation.
+* [[API testing module]] and [[pc2tapi]] - reference implementations.
 * [[pc2submit]] - a program that uses the API to submit clars and runs.
 
