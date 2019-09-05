@@ -12,8 +12,8 @@ The steps to implement a new module are:
 One can create a console class or a GUI class.   Every view class implements
 UIPlugin.
 
-T`he InternalController` class provides an override for the plugin that is loaded:
- see `controller.setUiPlugin(plugin)`.
+The `edu.csus.ecs.pc2.core.InternalController` class provides an override for the plugin that is loaded:
+ see `InternalController.setUiPlugin(plugin)`.
  
 By default the plugin/View is determined by the login name; for example, logging in using 
 account _feeder1_ starts the
