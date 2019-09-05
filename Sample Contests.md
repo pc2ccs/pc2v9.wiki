@@ -45,9 +45,9 @@ The meanings of the trailing argument forms are as follows.
 
 | Location | Description |
 | -------- | ----------- |
-|DIR | the location of the CDP directory which contains config/contest.yaml|
-|SAMPLE_NAME | directory name for sample contest, ex. sumit |
-|PATH | the location of the contest.yaml from the CDP |
+|DIR | path to the CDP directory which contains **config/contest.yaml** |
+|SAMPLE_NAME | directory name for sample contest, ex. sumithello |
+|CONTEST_YAML_FILE | the location of the contest.yaml file in a CDP |
 
 
 ## Loading a Sample Contest via the Sample Contests tab
