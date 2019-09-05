@@ -75,18 +75,18 @@ The following shortcut login expansions are supported. The notation \<N\> repres
 | Login name | Expands To |
 | ---------- | ---------- |
 | t          | team1      |
-| t<N>       | team<N>    |
-| <N>        | team<N>    |
-| j<N>       | judge<N>   |
+| t\<N\>       | team\<N\>    |
+| \<N\>        | team\<N\>    |
+| j\<N\>       | judge\<N\>   |
 | s          | server1    |
-| site<N>    | server<N> |
-| a<N>       | administrator<N> |
+| site\<N\>    | server\<N\> |
+| a\<N\>       | administrator\<N\> |
 | root       | administrator1 |
 | r          | administrator1 |
-| b<N>       | scoreboard<N> |
-| board<N>   | scoreboard<N> |
-| ef<N>      | feeder<N> |
-| eventfeed<N> | feeder<N> |
+| b\<N\>       | scoreboard\<N\> |
+| board\<N\>   | scoreboard\<N\> |
+| ef\<N\>      | feeder\<N\> |
+| eventfeed\<N\> | feeder\<N\> |
    
 Note that if no password is specified on login
 that the loginname will be used as a password (i.e. the system defaults to using "joe passwords").
