@@ -1,7 +1,7 @@
-_Validators_ are programs that validate/test/confirm that a set of input data conforms to some specification.  
+_Validators_ are programs that validate/test/confirm that a set of input data conforms to some specification.
 Contest Control Systems typically support two different kinds of "validators":  [[input validators]] and [[output validators]].  
 
-[[Input Validators]] verify that a judge's input data file conforms to the specifications of a specific contest problem, while [[Output Validators]] verify that the output of a team's submission (given a specific set of judge's input data) conforms to the expected (correct) output.
+[[Input validators]] verify that a judge's input data file conforms to the specifications of a specific contest problem, while [[output validators]] verify that the output of a team's submission conforms to the expected (correct) output.
 
 The term _validator_ is frequently used without a qualifying prefix, in which case it typically refers to an _**output**_ validator.
 
