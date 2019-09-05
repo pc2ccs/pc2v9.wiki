@@ -46,3 +46,9 @@ A single character change (change a period to a dollar sign in front of the Conf
 Then our team solved the problem by updating our libraries.
 
 There was no code change needed; the problems were with the libraries.
+
+## Debugging in a Windows Environment
+
+Most of the PC2v9 system is platform-independent Java code.  However, there are a few isolated places where, in order to keep the overall PC2v9 system truly "platform independent", it was necessary to include some OS-specific code.  There are very few instances of this type of code -- but they do exist.
+
+A ramification of the above is that occasionally we have found ourselves linking to (and digging through) Windows "DLL" (Dynamic Linked Library) code.  We found [this article]( https://msdn.microsoft.com/en-us/library/605a12zt.aspx) to be helpful in this regard.
