@@ -7,3 +7,4 @@ This is the **PC2 Details** section of the [[PC2 Developer's Wiki]].  It contain
 * [[Exit Code]], an overview of what OS exit codes are and how they different between platforms.
 * [[Creating a Custom Module]], an explanation of how to create custom PC2v9 modules with arbitrary characteristics.
 * [[Using the PC2v9 API to Start a Contest]], which explains what it's title describes.
+* [[Notes on YAML Loading]], which provides some details about how PC2v9 handles loading contest configurations via YAML files.
