@@ -1,0 +1,66 @@
+Every PC2v9 distribution contains a number of built-in _sample contests_ that
+can be loaded.  This makes it easy to try out the system without having to configure your own contest.
+
+Each sample contest is stored in a subfolder beneath the **samps/contests** folder, in a set of files
+organized in a [[CDP]] format.
+
+
+# List of Sample Contests
+
+{|border="1" cellpadding="2"
+! Location !! Description 
+|-
+|ccs1 || CLICS Sample One 
+|-
+|ccs2 || CLICS Sample Two
+|-
+|mini || Mini Contest PC2 Style
+|-
+|sumithello || sumit and hello world
+|-
+|sumitMTC || sumit with Multiple Test Case data
+|-
+|}
+
+## Loading a Sample Contest via the Server Command Line
+
+Any sample contest can be loaded when a PC2v9 Server is first started.  This is accomplished
+by adding the option `--load` to the Server startup command, followed by an indicator of which 
+sample contest should be loaded. (Note that the command line `--load` option is only supported when
+starting a PC2v9 _Server_ -- although there are also ways to load sample contests via the PC2v9 Admin;
+see below).
+
+The `--load` option will only load a contest configuration
+when the server is _first started_.  Once a configuration has been loaded into the Server,
+any subsequent startup of the Server will ignore a `--load` option.  This allows you to use 
+the` --load` option in a script or via the **-F** option
+and `--load` will not overwrite existing configuration information.
+(If you want to reload a contest configuration and reset/overwrite the previously-loaded config
+values, use the Admin "Load" feature.) 
+
+The `--load` option accepts one of three argument forms to specify the location of the contest configuration
+to be loaded:
+
+ `--load DIR`  
+ `--load SAMPLE_NAME`  
+ `--load CONTEST_YAML_FILE`  
+
+The meanings of the trailing argument forms are as follows.
+
+{|border="1" cellpadding="2"
+! Location !! Description 
+|-
+|DIR || the location of the CDP directory which contains config/contest.yaml
+|-
+|SAMPLE_NAME || directory name for sample contest, ex. sumit
+|-
+|PATH || the location of the contest.yaml from the CDP
+|-
+|}
+
+## Loading a Sample Contest via the Sample Contests tab
+
+The table above contains a list of available sample contests.
+
+Use the [[Load]] button on the PC2v9 Admin to preview the contest configuration and then load the CDP.
+

@@ -5,4 +5,5 @@ The PC2 User's Wiki contains a variety of pages, including:
 * [[Input Validators]], which describes what "Input Format Validators" are and how they are useful.
 * [[Output Validators]], which describes what "Output Validators" are, when they are required, and how they are useful.
 * [[PC2v9 API]], which describes the Application Programming Interface through which users can write code to access a running PC2 Server.
+* [[Sample Contests]], which describes a set of "built-in" contest configurations and how to load them into the system.
 
