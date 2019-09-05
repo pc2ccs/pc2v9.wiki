@@ -6,3 +6,4 @@ This is the **PC2 Details** section of the [[PC2 Developer's Wiki]].  It contain
 * [[Evil Programs]], a description of PC2V9 sample submissions designed to cause a [[Security Violation]].
 * [[Exit Code]], an overview of what OS exit codes are and how they different between platforms.
 * [[Creating a Custom Module]], an explanation of how to create custom PC2v9 modules with arbitrary characteristics.
+* [[Using the PC2v9 API to Start a Contest]], which explains what it's title describes.
