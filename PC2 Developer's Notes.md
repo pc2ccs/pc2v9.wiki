@@ -6,4 +6,5 @@ This is the **PC2 Developer's Notes** section of the [[PC2 Developer's Wiki]].  
 * [[PC2-Project-Organization]], an overview of the structure of the code base comprising the PC2 project.
 * [[PC2V9 Source Code]], a breakdown of the Java packages comprising the PC2V9 source code.
 * [[Hints on Using Eclipse]], a collection of various notes intended to make life easier for PC2 developers using Eclipse.
+* [[Notes on Debugging]], a few things we've learned over the years that might help someone else trying to find the source of a problem.
 
