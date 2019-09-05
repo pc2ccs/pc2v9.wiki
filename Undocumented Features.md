@@ -42,9 +42,9 @@ the values in the model.
 
 Location: Nearly every pane.
 
-Action: Ctrl-Click on button pane other panes.
+Action: Ctrl-DoubleClick on button pane or other panes.
 
-Result: shows Developer Tools frame.
+Result: shows Developer Tools frame (requires entering the Developer's password).
 
 
 ## Auto populate run submission
@@ -70,7 +70,7 @@ be expanded to "team12".
 
 Note that the use of account name shortcuts to login in no way circumvents normal security; users must still provide the correct account password (unless the system has been configured to accept "joe passwords" -- that is, where the password is the same as the account name -- which is a bad way to configure your contest...). 
 
-The following shortcut login expansions are supported. The notation <N> represents a Number.
+The following shortcut login expansions are supported. The notation \<N\> represents a Number.
 
 | Login name | Expands To |
 | ---------- | ---------- |
