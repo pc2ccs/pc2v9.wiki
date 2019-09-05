@@ -1,4 +1,4 @@
-Each [[_module_|Modules]] in PC2v9 is really a _view_ (the "V" in the [Model-View-Controller (MVC)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture) that the controller (C)
+Each [[module|Modules]] in PC2v9 is really a _view_ (the "V" in the [Model-View-Controller (MVC)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture) that the controller (C)
 loads.  (See the [[PC2V9 Architectural Overview]] wiki page for details on how PC2v9 uses the MVC architecture.)
 
 This article describes how to write a quick and dirty new module that 
