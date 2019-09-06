@@ -14,7 +14,7 @@ The  _PC2V9 Problem Definition GUI_ and the [[YAML Contest Configuration]] file 
 In order for PC2v9 to understand how to communicate with a Custom Validator the validator program must comply with a _validator interface_.  PC2v9 supports _two_ validator interface standards:
 
 * the [[PC2v9 Validator Interface]], and
-* the [CLICS Validator Interface Standard](https://clics.ecs.baylor.edu/index.php/Output_validator).
+* the [CLICS Validator Interface](https://clics.ecs.baylor.edu/index.php/Output_validator).
 
 A Custom Validator may use either interface.  The  _Problem Definition GUI_ and the [[YAML Contest Configuration]] file both include the ability to specify which of the two validator interfaces a Custom Validator will be using.
 
