@@ -10,5 +10,6 @@ This is the **PC2 Details** section of the [[PC2 Developer's Wiki]].  It contain
 * [[Notes on YAML Loading]], which provides some details about how PC2v9 handles loading contest configurations via YAML files.
 * [[Test Case Results Table]], which gives a narrative explanation of how the Judge's Test Results Table is populated.
 * [[Detailed Design Elements]], which gives insight into a select set of low-level classes and interfaces.
+* [[Realm.properties]] - a configuration file for managing access to PC2v9 web services such as the [[Event Feed]]
 * [[Replay Contest Submissions]], an explanation of how a previous contest can be "re-run".
 * [[Undocumented Features]], which describes a collection of, well, features that are (otherwise) undocumented -- shortcuts that might make life easier and so forth.
