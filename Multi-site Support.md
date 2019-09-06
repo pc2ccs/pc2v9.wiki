@@ -3,7 +3,7 @@ This is called _multi-site operation_.
 
 Note that the term _site_ refers to a logical grouping of team/judge/admin clients.  These clients may or may not be located at the same physical location; the key is that they all connect to their own individual PC2v9 Server.  In a multi-site contest, there are multiple PC2v9 Servers running simultaneously; each of the clients in a given logical group connects to exactly one of the PC2v9 Servers.  The Servers then communicate with each other to update themselves on the overall state of the contest.
 
-The difference between a _multi-site contest_ (several PC2v9 Servers) and a single-site contest where clients all connect to the same PC2v9 Server) is that each of the clients is dependent on a reliable network connection to its Server.  If there are multiple Servers, with clients connecting to the closest Server, then if the network connection _between Servers_ is lost, all clients can continue with the contest (assuming they can still connect to their own Server).  Once the Server-to-Server connection is restored, the system will automatically update all site Servers about what happened during the "network down time".
+The difference between a _multi-site contest_ (several PC2v9 Servers) and a single-site contest where clients all connect to the same PC2v9 Server) is based on the fact that each client is dependent on a reliable network connection to its Server.  If there are multiple Servers, with clients connecting to the closest Server, then if the network connection _between Servers_ is lost, all clients can continue with the contest (assuming they can still connect to their own Server).  Once the Server-to-Server connection is restored, the system will automatically update all site Servers about what happened during the "network down time".
 
 Multi-Site support, then, is support for reconnecting Servers with the other Servers.
 
@@ -43,7 +43,7 @@ automatically retransmits settings.
 
 ## Additional Notes
 
-### Disconnection notes===
+### Disconnection notes
 
   The method in the controller that handles when a connection is logged off (disconnected) is:
   
