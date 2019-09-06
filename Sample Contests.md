@@ -50,9 +50,13 @@ The meanings of the trailing argument forms are as follows.
 |CONTEST_YAML_FILE | the location of the contest.yaml file in a CDP |
 
 
-## Loading a Sample Contest via the Sample Contests tab
+## Loading a Sample Contest via the **Sample Contests** tab
 
-The table above contains a list of available sample contests.
+Certain PC2v9 GUI displays contain a special tab titled _Sample Contests_.  Selecting the _Sample Contests_
+tab displays a grid containing each of the available sample contests (as listed in the table above).
+Selecting a sample contest from the grid and then clicking the `Load` button displays a summary of the
+characteristics of the selected contest, and then allows loading the contest configuration (overriding any previously-loaded
+contest settings).
 
-Use the [[Load]] button on the PC2v9 Admin to preview the contest configuration and then load the CDP.
+Note: the _Sample Contests_ display is under development, and therefore currently only appears on the [[Developer Tools Frame]].
 
