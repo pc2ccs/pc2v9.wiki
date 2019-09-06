@@ -9,14 +9,14 @@ The replay operation takes as input a _driver_ or _action_ text file and
 the set of submission files (usually team run source files).
 Those files are created using the _Extract Replay Runs_ report tool. 
 
-After the replay runs have been extracted into a file, the file must be loaded into the Server using the _Replay_ tab's `Load` function.  Once the replay runs have been loaded, the _Replay_ tab controls can be used to manipulate the playback.
+After the replay runs have been extracted into a file, the file must be loaded into the Server using the _Replay_ tab's `Load` function.  Once the replay runs have been loaded, the _Replay_ tab controls can be used to start and control the playback.
 
-## Steps
+## Starting a Replay
 
 * Start a Server with the `--debug` option.
 * Create a contest (either use the `-load` option on the Server, or start an Admin and configure a complete contest).
 * Add runs to the contest (e.g. by logging in as a Team and submitting runs).
-* Run the _Extract Replay Runs_ report to create a .txt file and team's source submission in sub directories
+* Run the _Extract Replay Runs_ report to create a .txt file and team's source submission in sub-directories
   * Select the _Reports_ tab on either the Server or the Admin.
   * Use the "Reports" dropdown to select _Extract Replay Runs_.
   * Click _View Report_ to generate the Extract Replay Runs report.
