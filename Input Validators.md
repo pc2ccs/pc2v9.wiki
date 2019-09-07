@@ -15,7 +15,7 @@ An Input Validator program may be loaded into PC2v9 from an arbitrary file locat
 
 ## Import YAML Values
 
-When specifying an Input Validator via a [[YAML Contest Configuration]] file, the following _substitution variables may be used in the YAML file. When validating input data files, 
+When specifying an Input Validator via a [[YAML Contest Configuration]] file, the following _substitution variables_ may be used in the YAML file. When validating input data files, 
 these variables are substituted on the Input Validator Command Line.
 
 
@@ -26,10 +26,10 @@ these variables are substituted on the Input Validator Command Line.
 
 
 
-=See Also=
+## See Also
 * https://clics.ecs.baylor.edu/index.php/Input_format_validator
 * https://clics.ecs.baylor.edu/index.php/Problem_format#Validators
-* https://pc2.ecs.csus.edu/wiki/Variable_Substitutions - the entire set of [[Version 9]] executable substitutions
+* https://pc2.ecs.csus.edu/wiki/Variable_Substitutions - the entire set of PC2v9 executable substitutions
 * https://clics.ecs.baylor.edu/index.php/Problem_format#Sample_Directory_.2F_Filenames - sample dir and filenames for CLICS problem in CDP
 
 
