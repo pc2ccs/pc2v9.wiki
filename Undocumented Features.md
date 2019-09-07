@@ -33,20 +33,6 @@ Result: shows Packet Monitor Frame, which gets updated every time a new [[Packet
 or is sent from the Server.
 
 
-## Developer Tools (and Reports) Pane
-
-The Developer Tools pane is for development and debugging.
-The most useful feature is a Report tab for Judge, Team
-and other clients that do not have a Report tab.  It provides
-the values in the model.
-
-Location: Nearly every pane.
-
-Action: Ctrl-DoubleClick on button pane or other panes.
-
-Result: shows Developer Tools frame (requires entering the Developer's password).
-
-
 ## Auto populate run submission
 
 Location: Submit Run tab (Team).
