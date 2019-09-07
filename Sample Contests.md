@@ -58,5 +58,5 @@ Selecting a sample contest from the grid and then clicking the `Load` button dis
 characteristics of the selected contest, and then allows loading the contest configuration (overriding any previously-loaded
 contest settings).
 
-Note: the _Sample Contests_ display is under development, and therefore currently only appears on the [[Developer Tools Frame]].
+Note: the _Sample Contests_ display is under development, and therefore may not appear on any publicly-released GUIs.
 
