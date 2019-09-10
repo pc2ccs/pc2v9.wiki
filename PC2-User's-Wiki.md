@@ -8,5 +8,6 @@ The PC2 User's Wiki contains a variety of pages, including:
 * [[PC2v9 API]], which describes the Application Programming Interface through which users can write code to access a running PC2 Server.
 * [[Sample Contests]], which describes a set of "built-in" contest configurations and how to load them into the system.
 * [[Multi-site Support]], which gives information related to running a multi-site contest using PC2v9.
-* [[Public Releases]], a record of recent released versions of PC2v9.
+* [[PC2 Recent Releases]], a record of recent released versions of PC2v9.
+* [[PC2 Release History]], a history of PC&sup2; going all the way back to Version 1.0 (1988).
 

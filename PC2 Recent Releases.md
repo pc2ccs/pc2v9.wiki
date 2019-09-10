@@ -27,6 +27,6 @@ version of [[PC&sup2;]]
 The [[PC2&sup2;]] team actively supports [[Version 9]].
 
 ## See Also
-* [[PC&sup2; Project]]
-* [[Version 9 History]]
+
+* [[PC2 Release History]]
 
