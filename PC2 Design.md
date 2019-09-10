@@ -8,12 +8,8 @@ This is the **PC2 Design** section of the [[PC2 Developer's Wiki]].  It contains
 * [[Validators]], an overview of what _Validators_ are and how they are used in PC2v9.
 * [[CLICS Validator]] and [[CLICS Validator Implementation]], about how PC2 supports the CLICS Validator standard.
 * [[Custom Validators]], which describes how to incorporate user-written validators into PC2.
-* [[PC2V9 Command Lines]]
-* [[PC2V9 Multi Site Support]]
-* [[PC2V9 Replay Contest Submissions]]
-* [[PC2V9 Initial REST Event Feed API]]
+* [[Multi Site Support]]
+* [[Replay Contest Submissions]]
 * [[Realm.properties]]
-* [[PC2V9 Run List Submitter tool]]
-* [[PC2V9 Stop on first failure notes]]
 * [[Notes on YAML Loading]]
 * [[Sample Contests]]
