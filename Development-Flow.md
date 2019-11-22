@@ -4,8 +4,11 @@ The process of making a change (a code fix or an enhancement) to a PC<sup>2</sup
 
 * Insure there is a bug report filed in the [PC2V9 Git Issues](https://github.com/pc2ccs/pc2v9/issues) for the work.
 
-* For developers without commit rights to the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9):
-  * [Create a fork](https://help.github.com/en/articles/fork-a-repo) of the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9).
+* [Create a fork](https://help.github.com/en/articles/fork-a-repo) of the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9).
+
+* [Configure an upstream repository for your fork](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/configuring-a-remote-for-a-fork).  This sets the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9) as the "upstream" repository for your fork, which allows you to keep your fork in sync with changes which may occur in the PC2V9 Git Repository.  
+
+* [Sync your fork with the upstream repository[(https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork).  This pulls down any changes from the PC2V9 repository into your fork.
   
 * Using either an IDE or command-line Git, [clone](https://git-scm.com/docs/git-clone) your fork of the PC2V9 Git repository onto your local machine (we call this the _local Git repo_).
 
