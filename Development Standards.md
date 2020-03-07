@@ -4,7 +4,9 @@ meet all these standards fully, we're working toward this goal.  Most certainly,
 [Pull Requests](https://help.github.com/en/articles/about-pull-requests) considered by the
 PC&sup2; maintainers would be expected to comply with the following.
 
-
+## Pull Requests
+ * All pull requests must be targeted against the "develop" branch in the pc2ccs/pc2v9 repository.
+ 
 ## General Coding Rules
  * Follow the coding style rules described in our [Coding Style](./CodingStyle.md) document.
 
