@@ -1,5 +1,3 @@
-# Contributing to PC^2
-
 First, thanks for your interest in contributing to the PC^2 project -- we welcome new contributions!  
 
 The following is a set of guidelines for contributing to PC^2, which is hosted in the **PC2CCS** Organization on GitHub. 
