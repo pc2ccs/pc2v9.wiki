@@ -1,6 +1,7 @@
 This is the **PC2 Developer's Notes** section of the [[PC2 Developer's Wiki]].  It contains articles intended to help guide developers contributing to the system, including
 
-* [[Development Standards]], a high-level overview of the general coding guidelines expected of contributors.
+* [[Guidelines for Contributing to PC2]], a general overview of the process for contributing code to PC2.
+* [[Development Standards]], an overview of the coding guidelines expected of contributors.
 * [[Development Environment]], an overview of the environment in which most PC&sup2; development takes place.
 * [[Continuous Integration and Deployment (CI-CD)]], a description of the automatic build and deployment process invoked when changes to the PC2v9 system are committed.
 * [[PC2-Project-Organization]], an overview of the structure of the code base comprising the PC2 project.
