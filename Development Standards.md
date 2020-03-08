@@ -37,6 +37,22 @@ See the PC2v9 Wiki page [[Unit Testing]] for additional details on using JUnits 
 * If no log is available be written to, output to System.err indicating that the log is not available and also output the intended log message.
   * Rationale: for debugging and other purposes if problems are only output to stdout and stderr, that effectively is a silent failure.
   
+  
+## Additional Issues
+
+The following are some additional reasons that a Pull Request might be rejected.
+
+* Doesn't meet the minimum functional requirements of the corresponding issue (i.e., doesn't correctly solve the problem).
+
+* Introduces a significant bug into the system.
+
+* Fails to handle potential conditions.  For example, an "if" statement with no "else" block could be an issue.  (No, not every "if" needs and "else" -- but failure to include an "else" where it is needed would be a reason for PR rejection.  In some cases it might simply suffice to
+point out [in a comment] why there is no "else" block.)
+
+* Generates Error or Warning messages in Eclipse. (As mentioned elsewhere, most PC2 development is done in Eclipse; we use the Eclipse Warning- and Error-flagging tools as measures of problems in code.
+There is no requirement that developers use Eclipse -- but you should be aware that we test all code in an Eclipse environment and so you should make sure that your preferred IDE at least has similar settings such that no Errors or Warning messages are generated.)
+  
+
 ## See Also
 
 * [[Unit Testing]]
