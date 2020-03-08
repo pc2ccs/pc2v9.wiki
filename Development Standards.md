@@ -6,9 +6,11 @@ PC&sup2; maintainers would be expected to comply with the following.
 
 ## Pull Requests
  * All pull requests must be targeted against the "develop" branch in the pc2ccs/pc2v9 repository.
+ * Pull requests must involve a _single issue_.  Submitting a PR that mixes code for several different issues is a virtually certain way to get
+ your PR rejected.
  
 ## General Coding Rules
- * Follow the coding style rules described in our [Coding Style](./CodingStyle.md) document.
+ * Follow the coding style rules described in our [[Coding Style]] document.
 
 ## JUnits
 
