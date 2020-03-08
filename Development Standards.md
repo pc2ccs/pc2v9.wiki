@@ -6,7 +6,7 @@ PC&sup2; maintainers would be expected to comply with the following.
 
 ## Pull Requests
  * Pull requests must be targeted against the "develop" branch in the pc2ccs/pc2v9 repository.
- * Pull requests must linked to a GitHub Issue, by issue number. See [Linking a pull request to an issue](https://help.github.com/en/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue) for details. 
+ * Pull requests must be linked to a GitHub Issue, by issue number. See [Linking a pull request to an issue](https://help.github.com/en/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue) for details. 
  * Pull requests must involve a _single issue_.  Submitting a PR that mixes code for several different issues is a virtually certain way to get
  your PR rejected.
  
