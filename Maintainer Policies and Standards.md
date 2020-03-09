@@ -26,21 +26,32 @@ in a uniform way.  This page presents a list of policies and practices that shou
 
 ### Policy 2 - Test issue fixes against the current develop head before submitting a PR.
 
- * Practice 2A:  Test locally against the current develop branch [1] 
-   ** Switch to the "develop" branch in the local repo:``git checkout develop``. 
-   ** Pull from the "upstream" repo (i.e. from the pc2ccs/pc2v9 master repo):``git pull upstream develop``. 
-   ** Push the updated local repo up to your PC2v9 fork:``git push origin``. 
-   ** Create a local "test" branch:``git checkout -b test``. 
-   ** Merge your issue branch into the test branch (which has the current version of "develop" on it):``git merge b_issue#_issue_description``. 
-   ** Fix any merge conflicts. 
-   ** Test that the results are working correctly (including running all JUnit tests). 
+ * **Practice 2A**:  Test locally against the current develop branch [1]
+ 
+   ** Switch to the "develop" branch in the local repo:``git checkout develop``.
+ 
+   ** Pull from the "upstream" repo (i.e. from the pc2ccs/pc2v9 master repo):``git pull upstream develop``.
+ 
+   ** Push the updated local repo up to your PC2v9 fork:``git push origin``.
+
+   ** Create a local "test" branch:``git checkout -b test``.
+   
+   ** Merge your issue branch into the test branch (which has the current version of "develop" on it):``git merge b_issue#_issue_description``.
+   
+   ** Fix any merge conflicts.
+   
+   ** Test that the results are working correctly (including running all JUnit tests).
    
  * **Practice 2B**: Push the _issue branch_ to your fork.
+ 
    ** Switch to the issue branch:``git checkout b_issue#_issue_description``
+   
    ** Push the issue branch:``git push origin``
    
  * **Practice 2C**: Submit a PR for the issue.
+ 
    ** Go to the GitHub page for your fork of pc2ccs/pc2v9
+   
    ** On the "Code" tab, locate your pushed branch and click "Compare & pull request"
    
     
