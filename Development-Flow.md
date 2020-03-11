@@ -19,11 +19,13 @@ See [[Development Standards]] and [[Development Environment]] for guidelines on 
 
 * Commit the code changes on the branch to the local Git repo.
 
-* Push the branch from your local Git repo to the GitHub fork you created earlier.  (Do not merge the branch into your local repo's "master" branch; this just complicates the process.)
+* Verify that the code changes are compatible with the current version of the _develop_ branch in the PC2V9 repo.  See [[Development Policies and Procedures]] for details on how to verify compatibility with the current PC2V9 develop branch.
+
+* Push the _branch_ from your local Git repo to the GitHub fork you created earlier.  (Do not merge the branch into either your local repo's "master" or "develop" branch; this just complicates the process.)
 
 * In the GitHub forked repo, submit a [Pull Request (PR)](https://help.github.com/en/articles/creating-a-pull-request).
 
-At this point the PC2 project maintainers will examine your PR and decide whether to accept it (i.e., to merge it into the master PC2v9 branch), or to provide feedback on the PR, or to reject it.  In any case you should at least receive some feedback from the PC2 Development Team (the "maintainers").
+At this point the PC2 project maintainers will examine your PR and decide whether to accept it (i.e., to merge it into the PC2v9 code stream), or to provide feedback on the PR, or to reject it.  In any case you should at least receive some feedback from the PC2 Development Team (the "maintainers").
 
 If the PR is accepted and merged into PC2v9, it causes the [[Continuous Integration and Deployment (CI-CD)]] automated build system to generate a new "distribution" (also referred to as a "build").
 Once a new distribution has been generated it must be downloaded from the [https://pc2.ecs.csus.edu/pc2tug/builds/v9.allbuilds.php PC2 Builds Page] and tested for correctness.
@@ -33,6 +35,7 @@ Once a new distribution has been generated it must be downloaded from the [https
 
 * [[PC2 Developer's Notes]]
 * [[Development Environment]]
+* [[Development Standards]]
 * [[Development Team Organization]]
 
 
