@@ -8,7 +8,7 @@ in a uniform way.  This page presents a list of policies and practices that shou
 
 ## Policy 2 - Test issue fixes against the current develop head before submitting a PR.
 
-## Policy 3 - Do not push anything other than a specific issue branches to your fork.
+## Policy 3 - Do not push anything other than a specific issue branches to your fork
 
   Note that this conflicts with the above statement to push develop to origin (after having pulled from upstream).  
   
@@ -60,6 +60,6 @@ in a uniform way.  This page presents a list of policies and practices that shou
    
    ** On the "Code" tab, locate your pushed branch and click "Compare & pull request"
    
-    
  
+
  [1] The steps listed are based on the assumption that your local repo was cloned from a GitHub fork of the pc2ccs/pc2v9 repo, and that you have "sync'd" your fork as described [here](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork).
