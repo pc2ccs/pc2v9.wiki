@@ -109,11 +109,12 @@ start by reading about the [PC2 Development Environment](https://github.com/pc2c
 * [Sync your fork](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork) with the upstream (PC2V9) repository.
 * Clone your fork onto your own machine (it's usually easier to work on a clone on your own machine,
     using your own IDE/Tools).
-* Create a Git Branch (called a _topic branch_ or _feature branch_) for the work, following the _Branch Naming Guidelines_ in the PC2v9 [Development Environment](https://github.com/pc2ccs/pc2v9/wiki/Development-Environment) page.
+* Select the _develop_ branch.
+* Create a Git Branch off of _develop_ (called a _topic branch_ or _feature branch_) for the work, following the _Branch Naming Guidelines_ in the PC2v9 [Development Environment](https://github.com/pc2ccs/pc2v9/wiki/Development-Environment) page.
 * Develop the code to implement your bug fix or feature.
 * Create automated tests (e.g. Java JUnits) to demonstrate that your code works as intended.
 * If the branch work was done on a clone of your fork, push the branch code from your local clone to your PC2v9 fork on GitHub.
-  Do NOT merge your topic branch into your master branch.
+  Do NOT merge your topic branch into your _develop_ branch, _master_ branch_, or any other branch.
 * Submit a _Pull Request_ following the PR Submission Guidelines (outlined below).
 
 ### <a name="submit-pr"></a> Pull Request Submission Guidelines
