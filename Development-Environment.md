@@ -7,29 +7,6 @@ Before any developer can contribute to a PC2 project, they must obtain a copy of
 
 The majority of PC2 developers use the [Eclipse](https://www.eclipse.org/eclipse/) Integrated Development Environment (IDE) for PC2 development.  While it is certainly possible to do development in other IDEs (or even using command-line editors and similar tools), developers should be aware that most PC2 projects are organized as Eclipse projects in their respective repos; as a result, using Eclipse makes it easier to follow the project structures.
 
-## Branch Naming Guidelines
-
-All development for PC&sup2; projects should be done on a Git [Topic Branch](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell) (also sometimes called a _Feature Branch_).  For PC2v9, topic branches should be named according to the following scheme:
-* the name should start with the characters "b_" (the letter 'b', followed by a single underscore).
-* the next characters in the branch name should be the PC2v9 "issue number" (bug number) under which the branch work is being done (all branch work should relate to some previously-filed issue in [PC2V9 Issues](https://github.com/pc2ccs/pc2v9/issues)).
-* the issue number should be followed by a single underscore.
-* the remaining characters of the branch name should give a short, concise summary of the issue topic.
-
-For example, a new branch being created to work on an issue named "Submit Button throws Exception" and filed as "Issue #1208" might be named:
-`b_1208_Submit_Button_throws_Exception`.
-
-See [[Development Flow]] for additional information and guidelines for working on PC2v9 branches.
-
-## Source and Test Data locations
-
-All source code to be deployed to production should be under `src/` or `resources/`.
-
-All Unit Test classes/programs should be under `test/`.
-
-All Unit Test input test data should be stored under `testdata/`.
-
-All Unit test output should be written under `testout/`.
-
 ## Building the System
 
 The basic executable form of PC2 comes in a file named <code>pc2.jar</code>. 
