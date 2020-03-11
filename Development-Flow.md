@@ -2,7 +2,7 @@ All PC2-related projects are maintained in [Git repositories](https://git-scm.co
 
 The process of making a change (a code fix or an enhancement) to a PC<sup>2</sup> project involves a series of steps, most of which are performed by the developer making the change.  In general the steps are as follows:
 
-* Insure there is a bug report filed in the [PC2V9 Git Issues](https://github.com/pc2ccs/pc2v9/issues) for the work.
+* Insure there is a bug report for the work filed in the [PC2V9 Git Issues](https://github.com/pc2ccs/pc2v9/issues).
 
 * [Create a fork](https://help.github.com/en/articles/fork-a-repo) of the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9).
 
