@@ -9,13 +9,10 @@ in a uniform way.  This page presents a list of policies and practices that shou
 ## Policy 2 - Test issue fixes against the current develop head before submitting a PR.
 
 ## Policy 3 - Do not push anything other than a specific issue branches to your fork
+  
 
-  Note that this conflicts with the above statement to push develop to origin (after having pulled from upstream).  
-  
-  However, if develop is NOT pushed up to the fork, the fork won't be in sync with the master authoritative repo.
-  
-  What is the correct policy on this?
-  
+## Typical Development Procedures
+
  * **Practice 1A**:   do not merge any branch into develop on a fork,
     or into develop on a local repo where it can be pushed to a fork.  
     
@@ -28,38 +25,38 @@ in a uniform way.  This page presents a list of policies and practices that shou
    Again, this can cause the situation where multiple issues are contained in a single PR.
    
    
- * **Practice 1C**: Submit an issue-specific PR for every issue.
- 
-   Every change to the system should be developed on a branch, tested against develop (see below), and pushed up to the developer's local fork.  A PR should then be submitted requesting review/acceptance of the change.  Another maintainer should review the PR and then either accept it (and merge it to develop in the pc2ccs/pc2v9 master repo), or comment indicating why it shouldn't be accepted.
+ * **Practice 2A**:  Test locally against the current develop branch
+  
+   ** Sync your GitHub fork with the pc2ccs/pc2v9 repo.  See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork), but note you should use "develop" instead of "master" as the branch you are sync'ing with.
    
- * **Practice 2A**:  Test locally against the current develop branch [1]
- 
-   ** Switch to the "develop" branch in the local repo:``git checkout develop``.
- 
-   ** Pull from the "upstream" repo (i.e. from the pc2ccs/pc2v9 master repo):``git pull upstream develop``.
- 
-   ** Push the updated local repo up to your PC2v9 fork:``git push origin``.
-
-   ** Create a local "test" branch:``git checkout -b test``.
+   ** Push the updated local repo up to your PC2v9 fork:``git push``.
    
-   ** Merge your issue branch into the test branch (which has the current version of "develop" on it):``git merge b_issue#_issue_description``.
+   ** Check out your issue branch:``git checkout b_issue#_issue_description``.
    
-   ** Fix any merge conflicts.
+   ** Rebase your branch onto the tip of the develop branch:``git rebase develop``.
+   
+   ** Fix any merge conflicts. See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line) for insights into resolving merge conflicts.
    
    ** Test that the results are working correctly (including running all JUnit tests).
    
- * **Practice 2B**: Push the _issue branch_ to your fork.
- 
-   ** Switch to the issue branch:``git checkout b_issue#_issue_description``
+ * **Practice 2B**: Push the _issue branch_ to your fork:``git push --force``.  (The "--force" is to deal with any rebasing that happened when the sync was done).
    
-   ** Push the issue branch:``git push origin``
+   * **Practice 1C**: Submit an issue-specific PR for every issue.
+ 
+   Every change to the system should be developed on a branch, tested against develop (see below), and pushed up to the developer's local fork.  A PR should then be submitted requesting review/acceptance of the change.  Another maintainer should review the PR and then either accept it (and merge it to develop in the pc2ccs/pc2v9 master repo), or comment indicating why it shouldn't be accepted.
    
  * **Practice 2C**: Submit a PR for the issue.
  
-   ** Go to the GitHub page for your fork of pc2ccs/pc2v9
+   ** Go to the GitHub page for your fork.
    
    ** On the "Code" tab, locate your pushed branch and click "Compare & pull request"
    
+   ** Click the "base:master" dropdown and select "develop".
+   
+   ** Fill in the PR template.
+   
+   ** Click "Create Pull Request"
+   
+   
+   
  
-
- [1] The steps listed are based on the assumption that your local repo was cloned from a GitHub fork of the pc2ccs/pc2v9 repo, and that you have "sync'd" your fork as described [here](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork).
