@@ -62,6 +62,9 @@ Every code change to a PC2 project should be accompanied by a JUnit test stored 
 
 * [[PC2 Developer's Notes]]
 * [[Development Flow]]
+* [[Development Standards]]
+* [[Development Policies and Procedures]]
+* [[Guidelines for contributing to PC2]]
 * [[Continuous Integration and Deployment (CI-CD)]]
 * [[Unit Testing]]
 
