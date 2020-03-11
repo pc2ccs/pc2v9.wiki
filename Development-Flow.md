@@ -39,6 +39,5 @@ Once a new distribution has been generated it must be downloaded from the [https
 * [[Development Flow]]
 * [[Development Policies and Procedures]]
 * [[Guidelines for contributing to PC2]]
-* [[Development Team Organization]]
 
 
