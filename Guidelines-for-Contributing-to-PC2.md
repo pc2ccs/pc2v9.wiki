@@ -113,7 +113,7 @@ start by reading about the [PC2 Development Environment](https://github.com/pc2c
 * Create a Git Branch off of _develop_ (called a _topic branch_ or _feature branch_) for the work, following the _Branch Naming Guidelines_ in the PC2v9 [Development Environment](https://github.com/pc2ccs/pc2v9/wiki/Development-Environment) page.
 * Develop the code to implement your bug fix or feature.
 * Create automated tests (e.g. Java JUnits) to demonstrate that your code works as intended.
-* If the branch work was done on a clone of your fork, push the branch code from your local clone to your PC2v9 fork on GitHub.
+* Push the _feature branch_ code from your local clone to your PC2v9 fork on GitHub.
   Do NOT merge your topic branch into your _develop_ branch, _master_ branch_, or any other branch.
 * Submit a _Pull Request_ following the PR Submission Guidelines (outlined below).
 
