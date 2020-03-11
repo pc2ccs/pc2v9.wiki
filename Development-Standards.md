@@ -59,7 +59,7 @@ There is no requirement that developers use Eclipse -- but you should be aware t
 ## See Also
 
 * [[PC2 Developer's Notes]]
-* [[Development Standards]]
+* [[Development Environment]]
 * [[Development Flow]]
 * [[Development Policies and Procedures]]
 * [[Guidelines for contributing to PC2]]
