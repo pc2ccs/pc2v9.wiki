@@ -5,7 +5,7 @@ meet all these standards fully, we're working toward this goal.  Most certainly,
 PC&sup2; maintainers would be expected to comply with the following.
 
 ## Pull Requests
- * Pull requests must be targeted against the "develop" branch in the pc2ccs/pc2v9 repository. [1]
+ * Pull requests must be targeted against a specific "_issue branch_" in the forked repository (not for example against the _develop_ or _master_ branch).
  * Pull requests must be linked to a GitHub Issue, by issue number. See [Linking a pull request to an issue](https://help.github.com/en/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue) for details. 
  * Pull requests must involve a _single issue_.  Submitting a PR that mixes code for several different issues is a virtually certain way to get
  your PR rejected.
@@ -58,6 +58,9 @@ There is no requirement that developers use Eclipse -- but you should be aware t
 
 ## See Also
 
+* [[PC2 Developer's Notes]]
+* [[Development Standards]]
+* [[Development Flow]]
+* [[Development Policies and Procedures]]
+* [[Guidelines for contributing to PC2]]
 * [[Unit Testing]]
-
-[1] this probably needs to be updated; PRs should probably target the specific issue/fix branch, not the develop branch 
