@@ -32,7 +32,7 @@ The above policies lead to a set of common procedures and practices, which are o
    
    &ensp;&ensp;** Rebase your branch onto the tip of the develop branch:``git rebase develop``.
    
-   ** Fix any merge conflicts. See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line) for insights into resolving merge conflicts.
+   &ensp;&ensp;** Fix any merge conflicts. See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line) for insights into resolving merge conflicts.
    
    &ensp;&ensp;** Test that the results are working correctly (including running all JUnit tests).
    
