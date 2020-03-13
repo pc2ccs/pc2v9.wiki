@@ -25,16 +25,12 @@ All Unit Test input test data should be stored under `testdata/`.
 
 All Unit test output should be written under `testout/`.
 
-
 ## Pull Requests
  * Pull requests must be targeted against a specific "_issue branch_" in the forked repository (not for example against the _develop_ or _master_ branch).
  * Pull requests must be linked to a GitHub Issue, by issue number. See [Linking a pull request to an issue](https://help.github.com/en/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue) for details. 
  * Pull requests must involve a _single issue_.  Submitting a PR that mixes code for several different issues is a virtually certain way to get
  your PR rejected.
  
-## General Coding Rules
- * Follow the coding style rules described in our [[Coding Style]] document.
-
 ## JUnits
 
 All code fixes and enhancements to the PC2v9 code base should be accompanied by appropriate [JUnit](https://junit.org/junit4/) tests, using JUnit 4 or greater.
@@ -65,8 +61,24 @@ See the PC2v9 Wiki page [[Unit Testing]] for additional details on using JUnits 
   
 * If no log is available be written to, output to System.err indicating that the log is not available and also output the intended log message.
   * Rationale: for debugging and other purposes if problems are only output to stdout and stderr, that effectively is a silent failure.
-  
-  
+
+* See the coding style rules in our [[Coding Style]] document for further details on coding guidelines for PC2.
+
+
+## JavaDoc
+
+PC2 code is expected to be properly documented using _javadoc_.  In particular, the following minimal standards apply:
+
+* Every class should have javadoc header comments explaining the purpose of the class and how it is intended to used, along with any restrictions regarding usage.
+
+* Every method should have javadoc header comments explaining the function performed by the method, including any side effects of the method (which of course should be avoided, but if present they _must_ be documented).
+  * Javadoc method header comments should use the **@parameter** keyword to specify the purpose/usage of each parameter.
+  * Javadoc method header comments should use the **@return** keyword to describe what is returned by the method (if not void).
+
+* Javadoc comments (both class and method) should use the **{@link ...}** keyword to link to all referenced classes -- but especially to other PC2 classes.
+
+* Code should contain comments (javadoc or otherwise) explaining the purpose of each major code section.  In general it is expected that a reader can discern what a given piece of code is doing by just reading the comments.
+
 ## Additional Issues
 
 The following are some additional reasons that a Pull Request might be rejected.
