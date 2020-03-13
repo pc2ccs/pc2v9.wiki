@@ -6,9 +6,11 @@ This page presents a list of policies and practices that should be followed by a
 
 ### - Every issue (bug fix or new feature) must be done on its own _separate_ issue branch.
 
-### - Issue fixes must be tested against the current develop head before submitting a PR.
+### - Test issue fixes against the current develop head before submitting a PR.
 
 ### - Do not push anything other than a specific issue branch to your fork.
+
+### - Do not use features from a Java version beyond version 1.8 [1]
 
 ***
 
@@ -51,6 +53,9 @@ The above policies lead to a set of common procedures and practices, which are o
    
    &ensp;&ensp;** Click "Create Pull Request"
    
+***
+
+[1] There is a reason we restrict development to using only features supported by older versions of Java:  because it is very typical that our _users_ are running on such older versions.  We want to avoid a scenario where users have to upgrade their Java installation just to use PC2.  We regularly re-evaluate what the "supported Java version" for PC2 should be, and update it when it seems clear that it's reasonable to require ALL users to upgrade to that version.  (If you believe the Java version mentioned on this wiki page is out of date with respect to the current Java version supported by PC2, please let us know.)
    
    
  
