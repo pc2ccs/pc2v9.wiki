@@ -48,6 +48,10 @@ See the PC2v9 Wiki page [[Unit Testing]] for additional details on using JUnits 
 
 ## Java Code
 
+* There should be no Java compilation errors in code.  (We know this is "obvious"... but sometimes it's necessary to state the obvious.)
+
+* There should be no Java compiler _warnings_ in code.  A compiler warning is typically a situation where a coder has not thoroughly considered and dealt with subtle issues.  PC2 code is expected to be not only compiler-_error_-free but also compiler-_warning_-free.
+
 * Use logging to record the context where problems/exceptions occur.  
 
 * No empty _catch_ clauses.  If there is not code to handle the exception, add a comment saying why there is no code.
