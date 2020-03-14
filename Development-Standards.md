@@ -46,11 +46,12 @@ See the PC2v9 Wiki page [[Unit Testing]] for additional details on using JUnits 
 
 * There should be no Java compilation errors in code.  (We know this is "obvious"... but sometimes it's necessary to state the obvious.)
 
-* There should be no Java compiler _warnings_ in code.  A compiler warning is typically a situation where a coder has not thoroughly considered and dealt with subtle issues.  PC2 code is expected to be not only compiler-_error_-free but also compiler-_warning_-free.
+* There should be no Java compiler _warnings_ in code.  
+  * Rationale: a compiler warning is typically a situation where a coder has not thoroughly considered and dealt with subtle issues.  PC2 code is expected to be not only compiler-_error_-free but also compiler-_warning_-free.
 
 * Use logging to record the context where problems/exceptions occur.  
 
-* No empty _catch_ clauses.  If there is not code to handle the exception, add a comment saying why there is no code.
+* Do not leave empty _catch_ clauses.  If there is not code to handle the exception, add a comment saying why there is no code.
   * Rationale: the _catch_ is there to handle exceptional conditions (that is one major part of its power).  Each exception should be reviewed/analyzed and handled; otherwise, silent failures occur and root causes may not be easily apparent.
   
 * For adapters and other utility classes, do not create logged output; instead, throw an Exception with good context information and let the higher level code log/handle any problem.
@@ -61,6 +62,22 @@ See the PC2v9 Wiki page [[Unit Testing]] for additional details on using JUnits 
   
 * If no log is available be written to, output to System.err indicating that the log is not available and also output the intended log message.
   * Rationale: for debugging and other purposes if problems are only output to stdout and stderr, that effectively is a silent failure.
+
+* Provide a `case:` for every possible element value in _switch_ statements.
+
+* Provide a `default:` element for all switch statements.
+
+* Inspect all loops (while, for, do, etc.)  to insure there is no missing exit condition.
+
+* All GUI code should be handled on the AWT thread.
+  * Lengthy GUI-manipulation code should be spun off using Swing _worker threads_ or _SwingUtilities.invokeLater()_.
+
+* Non-GUI code should _not_ be handled on the AWT thread.
+
+* Take care not to misuse the `finally` block in `try-catch` clauses.   
+  * `finally` blocks are unconditionally executed; their use should typically be restricted to "clean up" or logging only.
+
+* Insure that code does not reveal passwords in the log or console.
 
 * See the coding style rules in our [[Coding Style]] document for further details on coding guidelines for PC2.
 
