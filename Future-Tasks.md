@@ -52,3 +52,7 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
   * Currently when PC2 accounts are generated they have "joe" passwords (the password for account "joe" is "joe").  Passwords can be changed, either manually via the Admin>Accounts interface or by loading password files.  However, there should be a capability which allows for generation of different kinds of passwords (e.g. "set from a list", "generate randomly", "generate according to a specified pattern", etc.) at the time accounts are generated.
   * Some proposals for what this feature should look like are documented in [Bug 1509](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1509).
   * The following bugs are related to this task and may contain useful information:  [bug 291](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=291), [bug 577](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=577), [bug 728](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=728), [bug 854](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=854), [bug 1458](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1458), [bug 1522](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1522).
+
+* **Clean up handling of Java "packages"**
+  * There are currently problems with the way PC2 handles team submissions written in Java (and probably in Kotlin as well) if the submission uses the `package` statement.  The infrastructure for supporting this needs to be cleaned up.
+  * See in particular [bug 1671](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1671) for details.
