@@ -46,5 +46,9 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
 
 * **Integrate the new EWTeam web interface project into PC2v9**
   * Students at Eastern Washington University implemented a complete replacement for the old "EWTeam" interface.  Whereas the old code was written in hodge-podge PHP, the new version uses modern web development tools including Angular, Bootstrap, and Swagger/OpenAPI.  The students demonstrated a working version of this interface at the completion of their Senior Project in May 2019.  What remains is to integrate this project into PC2v9 production code, replacing the old PHP EWTeam.
-  * 
+  * The complete student project is contained in a Git repo at http://pc2.ecs.csus.edu/git/WebTeamClient.git.
 
+* **Add support for generating account passwords**
+  * Currently when PC2 accounts are generated they have "joe" passwords (the password for account "joe" is "joe").  Passwords can be changed, either manually via the Admin>Accounts interface or by loading password files.  However, there should be a capability which allows for generation of different kinds of passwords (e.g. "set from a list", "generate randomly", "generate according to a specified pattern", etc.) at the time accounts are generated.
+  * Some proposals for what this feature should look like are documented in [Bug 1509](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1509).
+  * The following bugs are related to this task and may contain useful information:  [bug 291](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=291), [bug 577](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=577), [bug 728](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=728), [bug 854](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=854), [bug 1458](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1458), [bug 1522](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1522).
