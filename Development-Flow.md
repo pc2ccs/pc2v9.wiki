@@ -33,7 +33,7 @@ See [[Development Standards]] and [[Development Environment]] for guidelines on 
 
 * _**Commit**_ the code changes on the issue branch to the local Git repo.  (Note: it is common, and frequently desirable, to do a series of _incremental_ commits rather than waiting until everything is working; development is typically an iterative process involving repeated execution of the above steps.)
 
-#### 3. Verify that the code changes are compatible with the _current_ version of the _develop_ branch in the PC2V9 repo.
+#### 3. Verify that the code changes are compatible with the _current_ PC2V9 code stream.
 
 This step is necessary because the _develop_ branch might have been updated between the time you last sync'd your repos (local and fork) with the PC2v9 code stream.  It is important to verify that your code works with the _latest_ develop branch; otherwise a Pull Request for your code is almost certainly going to be rejected.
 
