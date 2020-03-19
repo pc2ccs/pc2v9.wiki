@@ -3,7 +3,7 @@ Submitting a [Pull Request (PR)](https://help.github.com/en/github/collaborating
 Before submitting a Pull Request, please make sure you have done the following:
 
 - [ ] Read the [[Guidelines for contributing to PC2]].
-- [ ] Tested your code using the latest development version from the PC2V9 repo (See [[Development Policies and Procedures]] for details on how to verify compatibility with the current PC2V9 develop branch.) 
+- [ ] Tested your code using the latest development version from the PC2V9 repo (See [[Development Flow]] for details on how to verify compatibility with the current PC2V9 develop branch.) 
 - [ ] Created JUnit (or similar) tests to demonstrate that your code works as intended.
 - [ ] Verified that all existing JUnit tests continue to succeed.
 - [ ] Provided appropriate *documentation* for your code.
