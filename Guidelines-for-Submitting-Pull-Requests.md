@@ -1,4 +1,4 @@
-Submitting a [Pull Request (PR)](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) is the method by which a developer notifies the PC2V9 maintainers that they have developed a bug fix or new feature that they would like included into the PC2 code stream.  It is typically the last thing done while following the [[Development Flow]].
+Submitting a [Pull Request (PR)](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) is the method by which a developer notifies the PC2V9 maintainers that a bug fix or new feature has been developed that they would like included into the PC2 code stream.  It is typically the last thing done while following the [[Development Flow]].
 
 Before submitting a Pull Request, please make sure you have done the following:
 
@@ -8,7 +8,7 @@ Before submitting a Pull Request, please make sure you have done the following:
 - [ ] Verified that all existing JUnit tests continue to succeed.
 - [ ] Provided appropriate *documentation* for your code.
 
-When creating a Pull Request, you will be presented with a template asking for the following sets of information:
+When creating a Pull Request, please provide the following information in the body of the PR:
 
 * **Description**
 
