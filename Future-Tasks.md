@@ -59,4 +59,5 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
 
 * **Provide support for setting/enforcing compilation and validation time limits**
   * The CLICS CCS specification indicates (at [this page](https://clics.ecs.baylor.edu/index.php?title=Contest_Control_System_Requirements#Automated_Judgements)) that a CCS should enforce time limits on both compilation and validation.  There needs to be a way to specify these limits in PC2 (both via a GUI and via YAML settings), and the Execution pipeline (specifically, the _Executable_ class) needs to be updated to enforce the specified limits.
+  * See [bug 1669](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1669) for additional information on this task.
 
