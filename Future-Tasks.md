@@ -2,6 +2,8 @@
 
 This page documents a number of tasks that have been previously identified as either "current bugs" or "desired enhancements", but which have never yet been entered in GitHub Issues.  Many of these tasks are suitable for new developers to tackle, while others are quite complex and probably require extensive experience with PC2v9 system internals before attempting to work on them.
 
+In some cases, a fair amount of work has already been done on the task, but that work has not been merged into any branch in the PC2v9 GitHub repo (such cases are for the most part documented in the task description).
+
 In any case, each separate task should be entered as a GitHub Issue (and should at the same time be removed from this page) before being worked on.
 
 ### Tasks
