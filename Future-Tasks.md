@@ -56,3 +56,7 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
 * **Clean up handling of Java "packages"**
   * There are currently problems with the way PC2 handles team submissions written in Java (and probably in Kotlin as well) if the submission uses the `package` statement.  The infrastructure for supporting this needs to be cleaned up.
   * See in particular [bug 1671](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1671) for details.
+
+* **Provide support for setting/enforcing compilation and validation time limits**
+  * The CLICS CCS specification indicates (at [this page](https://clics.ecs.baylor.edu/index.php?title=Contest_Control_System_Requirements#Automated_Judgements)) that a CCS should enforce time limits on both compilation and validation.  There needs to be a way to specify these limits in PC2 (both via a GUI and via YAML settings), and the Execution pipeline (specifically, the _Executable_ class) needs to be updated to enforce the specified limits.
+
