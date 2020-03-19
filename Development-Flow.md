@@ -2,28 +2,74 @@ All PC2-related projects are maintained in [Git repositories](https://git-scm.co
 
 The process of making a change (a code fix or an enhancement) to a PC<sup>2</sup> project involves a series of steps, most of which are performed by the developer making the change.  In general the steps are as follows:
 
+#### 1. Create your own copy of the PC2v9 repo (typically done just once):
+
+* [Create a GitHub fork](https://help.github.com/en/articles/fork-a-repo) of the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9).  This fork becomes a "copy" of the PC2v9 repo; it resides on the GitHub site.
+
+* [Configure an upstream repository for your fork](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/configuring-a-remote-for-a-fork).  This sets the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9) as the "upstream" repository for your GitHub fork, which allows you to keep your fork in sync with changes which may occur in the PC2V9 Git Repository.  
+
+* [Clone](https://git-scm.com/docs/git-clone) your fork of the PC2V9 GitHub repository onto your local machine (we call this the _local Git repo_): `git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`. See [this page](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository) for additional information about cloning GitHub repos.  
+
+You now have a local Git repo which has your GitHub fork as its "origin", and where your GitHub fork has the PC2v9 main repository as its "upstream" repo.  Typically, development work is done in the local Git repo and then pushed back up to your fork, followed by submitting a _Pull Request_ (see the instructions below for details).
+
+#### 2. Develop your fix or new feature on an issue branch in your local repo:
+
 * Insure there is a bug report for the work filed in the [PC2V9 Git Issues](https://github.com/pc2ccs/pc2v9/issues).
 
-* [Create a fork](https://help.github.com/en/articles/fork-a-repo) of the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9).
+* [Sync your fork with the upstream repository](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork).  This updates both your local repo and your GitHub fork with any changes which have been made in the original PC2V9 repository; this should be done periodically to insure that your fork remains up-to-date.  (Note that the preceding link talks about sync'ing with the _master_ branch, which is not something you should do; PC2V9 local clones and GitHub forks should be sync'd with the _develop_ branch.) The steps to do this are:
+  * Fetch the branches and their respective commits from the upstream repository into your local clone: `git fetch upstream`
+  * Check out the _develop_ branch in your local clone: `get checkout develop`
+  * Merge the changes from the upstream/develop branch into your local develop branch: `git merge upstream/develop`
+  * Push the updated local repo up to your PC2v9 GitHub fork: `git push`.
 
-* [Configure an upstream repository for your fork](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/configuring-a-remote-for-a-fork).  This sets the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9) as the "upstream" repository for your fork, which allows you to keep your fork in sync with changes which may occur in the PC2V9 Git Repository.  
+* Create an _issue branch_ in your local Git repo for doing the development work, and switch to that branch: `git checkout i_issue#_issue_description`. See [[Development Standards]] regarding guidelines for naming PC2v9 branches; see [[Development Policies and Procedures]] for additional details on working on issue branches.
 
-* [Sync your fork with the upstream repository](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork).  This pulls down any changes from the PC2V9 repository into your fork.  This step should be done periodically to insure that your fork remains up-to-date.  (Note however that the preceding link talks about sync'ing with the _master_ branch, which is not something you should do; PC2V9 forks should be sync'd with the _develop_ branch.)
-  
-* Using either an IDE or command-line Git, [clone](https://git-scm.com/docs/git-clone) your fork of the PC2V9 Git repository onto your local machine (we call this the _local Git repo_).
-
-* Using either an IDE or command-line Git in your local Git repo , check out the _develop branch_ and then create an _issue branch_ for doing the work, and switch to that branch. See [[Development Standards]] regarding guidelines for naming PC2v9 branches; see [[Development Policies and Procedures]] for additional details on working on issue branches.
-
-* In an IDE (such as Eclipse) develop and test the code change(s) on the branch in the local Git repo.
+* In an IDE (such as Eclipse) develop your code change(s) on the issue branch in the local Git repo.
 See [[Development Standards]] and [[Development Environment]] for guidelines on developing code for PC2v9.
 
-* Commit the code changes on the branch to the local Git repo.
+* _**Test**_ your code changes, by writing and running [JUnit](https://junit.org/junit5/) tests.  JUnit tests should be located in the **./test** folder, under the appropriate Java package.
 
-* Verify that the code changes are compatible with the current version of the _develop_ branch in the PC2V9 repo.  See [[Development Policies and Procedures]] for details on how to verify compatibility with the current PC2V9 develop branch.
+* Run all _existing_ PC2v9 JUnit tests (these will automatically present in your local repo by virtue of the fact that you forked and cloned the PC2v9 repo).  In Eclipse, the PC2v9 JUnits can be run by right-clicking on the **test** folder and selecting `RunAs > JunitTest`.
 
-* Push the _issue branch_ from your local Git repo to your GitHub fork.  (Do not merge the issue branch into either your local repo's "master" or "develop" branch; this just complicates the process.)
+* _**Commit**_ the code changes on the issue branch to the local Git repo.  (Note: it is common, and frequently desirable, to do a series of _incremental_ commits rather than waiting until everything is working; development is typically an iterative process involving repeated execution of the above steps.)
 
-* In the GitHub forked repo, submit a [Pull Request (PR)](https://help.github.com/en/articles/creating-a-pull-request). See [[Guidelines for Submitting Pull Requests]] for additional details.
+#### 3. Verify that the code changes are compatible with the _current_ version of the _develop_ branch in the PC2V9 repo.
+
+This step is necessary because the _develop_ branch might have been updated between the time you last sync'd your repos (local and fork) with the PC2v9 code stream.  It is important to verify that your code works with the _latest_ develop branch; otherwise a Pull Request for your code is almost certainly going to be rejected.
+
+* Follow the instructions above under `Sync your fork with the upstream repository` to insure your local repo and your fork are up to date.  _Be sure to note that the above instructions include switching to the **develop** branch before doing the sync._
+
+* After sync'ing as described above, switch back to your _issue branch_: `git checkout i_issue#_issue_description`.
+
+* Rebase your branch onto the tip of the develop branch: `git rebase develop`.   Rebasing moves the commits which you have made on your issue branch so that they are effectively applied "on top of" any changes which have occurred in the PC2v9 code stream (effectively, it unwinds your commits, applies any new commits from the develop branch, and then reapplies your commits on top of that).  This is how you verify that your changes are compatible with the latest PC2v9 code.
+
+* Fix any merge conflicts.  See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line) for insights into resolving merge conflicts.
+
+* Test again that all your code updates are working correctly.
+  * Rerun all of your JUnit tests.
+  * Rerun all of the existing PC2v9 JUnit tests.
+
+#### 4. Push your issue branch to your fork.
+
+**Note**: Do not _**merge**_ your issue branch into either your local repo's "master" or "develop" branch; this will cause your Pull Request to be rejected.  (_Merging_ is not the same thing as the _rebasing_ done above.)
+
+* Make sure you are still on the _issue branch_ (NOT on the "develop" branch) in your local repo (or `git checkout i_issue#_issue_description` to be sure).
+
+* Push the issue branch from your local Git repo to your GitHub fork: `git push --force`.  (The "--force" is to deal with any changes that happened because of the rebasing done above).  
+
+#### 5. Submit a Pull Request for your changes.
+
+* Go to the GitHub page for your fork.
+
+* On the "Code" tab, locate your pushed branch and click `Compare & pull request`.
+
+* Click the `base:master` dropdown and select `develop`.
+
+* Fill in the PR template. See [[Guidelines for Submitting Pull Requests]] for additional details.
+
+* Click `Create Pull Request`.
+
+See [Creating a Pull Request (PR)](https://help.github.com/en/articles/creating-a-pull-request) for additional details about GitHub Pull Requests.
 
 At this point the PC2 project maintainers will examine your PR and decide whether to accept it (i.e., to merge it into the PC2v9 code stream), or to provide feedback on the PR, or to reject it.  In any case you should at least receive some feedback from the PC2 Development Team.
 
