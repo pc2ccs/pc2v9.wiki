@@ -71,3 +71,6 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
 * **Output size limit should be per-problem**
   * Currently PC2 supports a single "output size limit" value (via a setting on the Admin Settings pane or by specifying max-output-size-K: setting in YAML).  The [CLICS CCS spec](https://clics.ecs.baylor.edu/index.php?title=Problem_format) says that output size limits should be specified in the "problem.yaml" file -- meaning, they are specified "per problem" instead of globally (one limit for all problems) as PC2 currently does.
   * PC2 should be updated to recognize the max-output-size value in problem.yaml and should maintain max output size settings for each problem.
+
+* **Add ability to "personalize" PC2 GUIs**
+  * Currently all of the images displayed on graphical user interfaces in PC2 are "hard-coded" -- they aren't changeable.  There should be a mechanism for users to provide an image (say, their own contest banner) which will then be added to various screens -- for example, the login screen.
