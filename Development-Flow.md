@@ -43,7 +43,7 @@ This step is necessary because the _develop_ branch might have been updated betw
 
 * _Rebase_ your branch onto the tip of the develop branch: `git rebase develop`.   Rebasing moves the commits which you have made on your issue branch so that they are effectively applied "on top of" any changes which have occurred in the PC2v9 code stream (effectively, it unwinds your commits, applies any new commits from the develop branch, and then reapplies your commits on top of that).  This is how you verify that your changes are compatible with the latest PC2v9 code.
 
-* Fix any merge conflicts.  See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line) for insights into resolving merge conflicts.
+* Fix any merge conflicts.  (Merge conflicts mean that there is something about your code which is incompatible with the latest PC2v9 develop branch; these issues must be fixed before you can submit your code.)  See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line) for insights into resolving merge conflicts.
 
 * Test again that all your code updates are working correctly.
   * Rerun all of your JUnit tests.
