@@ -8,7 +8,7 @@ This page presents a list of policies and practices that should be followed by a
 
 ### - Test issue fixes against the current develop head before submitting a PR.
 
-### - Do not push anything other than a specific issue branch to your fork.
+### - Except for the case of sync'ing your fork with the current PC2v9 master repo, do not push anything other than a specific issue branch to your fork.
 
 ### - Do not use features from a Java version beyond version 1.8 [1]
 
@@ -22,36 +22,10 @@ The above policies lead to a set of common procedures and practices, which are o
     
  * **Practice 2**: do not push anything up to a fork except an issue-specific "topic" ("feature") branch.  Again, this can cause the situation where multiple issues are contained in a single PR.
    
- * **Practice 3**:  Test locally against the current develop branch.  
-
-&ensp;&ensp;This refers to testing which is done _after_ the fix or new feature is deemed "working" in its own right -- it is then necessary to insure that it is compatible with any changes which may have been made to the PC2V9 main repo in the interim.  To accomplish testing against the current PC2V9 repo, it is necessary to bring down any changes in that repo, rebase your code on top of those changes, and then verify the code still works (or fix any problems).  The steps to do this are:
+ * **Practice 3**:  Test locally against the current develop branch.  This refers to testing which is done _after_ the fix or new feature is deemed "working" in its own right -- it is then necessary to insure that it is compatible with any changes which may have been made to the PC2V9 main repo in the interim.  To accomplish testing against the current PC2V9 repo, it is necessary to bring down any changes in that repo, rebase your code on top of those changes, and then verify the code still works (or fix any problems).  See [[Development Flow]] for the steps involved in doing this testing. 
   
-   &ensp;&ensp;** Sync your GitHub fork with the pc2ccs/pc2v9 repo.  See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork), but note you should use "develop" instead of "master" as the branch you are sync'ing with.  Note also that the end result of performing this sync following the instructions at the previous link will be that you will be on the _develop_ branch in your local Git repo.
-   
-   &ensp;&ensp;** Push the updated local repo up to your PC2v9 fork:``git push``.
-   
-   &ensp;&ensp;** Check out your issue branch:``git checkout b_issue#_issue_description``.
-   
-   &ensp;&ensp;** Rebase your branch onto the tip of the develop branch:``git rebase develop``.
-   
-   &ensp;&ensp;** Fix any merge conflicts. See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line) for insights into resolving merge conflicts.
-   
-   &ensp;&ensp;** Test that the results are working correctly (including running all JUnit tests).
-   
-   &ensp;&ensp;** Push the _issue branch_ to your fork:``git push --force``.  (The "--force" is to deal with any rebasing that happened because of changes pulled down when the sync was done).
-
-
- * **Practice 4**: Submit an issue-specific PR for the issue  (every issue requires its own issue-specific PR).  Steps to do this include:
+ * **Practice 4**: Submit an issue-specific PR for the issue.  Every issue requires its own issue-specific PR; do not submit PR's containing code fixes related to things not covered in the [specific PC2v9 GitHub Issue](https://github.com/pc2ccs/pc2v9/issues) identified in the issue branch.  See [[Development Flow]] for specific steps on submitting PRs;  see [[Guidelines for Submitting Pull Requests]] for additional information.
  
-   &ensp;&ensp;** Go to the GitHub page for your fork.
-   
-   &ensp;&ensp;** On the "Code" tab, locate your pushed branch and click "Compare & pull request"
-   
-   &ensp;&ensp;** Click the "base:master" dropdown and select "develop".
-   
-   &ensp;&ensp;** Fill in the PR template. See [[Guidelines for Submitting Pull Requests]] for additional details.
-   
-   &ensp;&ensp;** Click "Create Pull Request"
    
 
 ## See Also
