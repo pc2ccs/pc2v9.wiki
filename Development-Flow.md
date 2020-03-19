@@ -55,7 +55,7 @@ This step is necessary because the _develop_ branch might have been updated betw
 
 * Make sure you are still on the _issue branch_ (NOT on the "develop" branch) in your local repo (or `git checkout i_issue#_issue_description` to be sure).
 
-* Push the issue branch from your local Git repo to your GitHub fork: `git push --force`.  (The "--force" is to deal with any changes that happened because of the rebasing done above).  
+* Push the issue branch from your local Git repo to your GitHub fork: `git push --force`.  (The `--force` is to deal with any changes that happened because of the rebasing done above).  
 
 #### 5. Submit a Pull Request for your changes.
 
