@@ -22,7 +22,7 @@ You now have a local Git repo which has your GitHub fork as its "origin", and wh
   * Merge the changes from the upstream/develop branch into your local develop branch: `git merge upstream/develop`
   * Push the updated local repo up to your PC2v9 GitHub fork: `git push`.
 
-* Create an _issue branch_ in your local Git repo for doing the development work, and switch to that branch: `git checkout i_issue#_issue_description`. See [[Development Standards]] regarding guidelines for naming PC2v9 branches; see [[Development Policies and Procedures]] for additional details on working on issue branches.
+* Create an _issue branch_ in your local Git repo for doing the development work, and switch to that branch: `git checkout -b i_issue#_issue_description`. See [[Development Standards]] regarding guidelines for naming PC2v9 branches; see [[Development Policies and Procedures]] for additional details on working on issue branches.
 
 * In an IDE (such as Eclipse) develop your code change(s) on the issue branch in the local Git repo.
 See [[Development Standards]] and [[Development Environment]] for guidelines on developing code for PC2v9.
