@@ -75,3 +75,10 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
 
 * **Add ability to "personalize" PC2 GUIs**
   * Currently all of the images displayed on graphical user interfaces in PC2 are "hard-coded" -- they aren't changeable.  There should be a mechanism for users to provide an image (say, their own contest banner) which will then be added to various screens -- for example, the login screen.
+
+* **Provide support for _en masse_ rejudging of submissions**
+  * Currently the PC2 Admin or Judge can select any individual submission and "rejudge" it.  Sometimes in a contest it is desired to select a SET of submissions (e.g., "all submissions for Problem A", "all runs from Team 3", "all Java submissions", "these 12 specific submissions", etc.) and rejudge them all.  At the moment this is laborious; each submission has to be individually selected and rejudged manually.  This task would support selecting a set of submissions and rejudging them all.
+  * The implementation should include the ability to use "computer judging" (i.e., a PC2 AutoJudge) to do the rejudging, so that a person doesn't have to process each rejudged submission by hand.
+  * The task should take advantage of (or extend as necessary) the existing _run filtering_ (submission filtering) capability in the system -- allow the selection of the set of submissions which are to be rejudged by using the filter.
+  * See [Bug 1616](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1616) for the original entry of this task, along with additional information about it.
+
