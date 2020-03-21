@@ -31,6 +31,7 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
 * **Show team _stderr_ to human judges**
   * A recent fix to PC2, described in [bug 1657](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1657), appropriately removed the concatenation of a team's stderr output in the output forwarded to the validator (so that the validator only evaluates stdout, not also stderr).  Unfortunately, this now means there is no place in the system where a human judge can see the stderr output of a team's execution.
   * There should be a way for the human judge to see stderr, probably by adding another column to the Test Case output table/screen.
+  * See [Bug 990](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=990) for additional information about this task.
 
 * **Shadow Controller needs a user-selectable control for whether to convert judgement acronym to CLICS "Big5"**
   * See [bug 1642](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1642) for a detailed description of this task.
