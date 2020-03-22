@@ -18,7 +18,7 @@ You now have a local Git repo which has your GitHub fork as its "origin", and wh
 
 * [Sync your fork with the upstream repository](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork).  This updates both your local repo and your GitHub fork with any changes which have been made in the original PC2V9 repository; this should be done periodically to insure that your fork remains up-to-date.  (Note that the preceding link talks about sync'ing with the _master_ branch, which is not something you should do; PC2V9 local clones and GitHub forks should be sync'd with the _develop_ branch.) The steps to do this are:
   * Fetch the branches and their respective commits from the upstream repository into your local clone: `git fetch upstream`
-  * Check out the _develop_ branch in your local clone: `get checkout develop`
+  * Check out the _develop_ branch in your local clone: `git checkout develop`
   * Merge the changes from the upstream/develop branch into your local develop branch: `git merge upstream/develop`
   * Push the updated local repo up to your PC2v9 GitHub fork: `git push`.
 
