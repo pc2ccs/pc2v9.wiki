@@ -73,9 +73,6 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
   * Currently PC2 supports a single "output size limit" value (via a setting on the Admin Settings pane or by specifying max-output-size-K: setting in YAML).  The [CLICS CCS spec](https://clics.ecs.baylor.edu/index.php?title=Problem_format) says that output size limits should be specified in the "problem.yaml" file -- meaning, they are specified "per problem" instead of globally (one limit for all problems) as PC2 currently does.
   * PC2 should be updated to recognize the max-output-size value in problem.yaml and should maintain max output size settings for each problem.
 
-* **Add ability to "personalize" PC2 GUIs**
-  * Currently all of the images displayed on graphical user interfaces in PC2 are "hard-coded" -- they aren't changeable.  There should be a mechanism for users to provide an image (say, their own contest banner) which will then be added to various screens -- for example, the login screen.
-
 * **Provide support for _en masse_ rejudging of submissions**
   * Currently the PC2 Admin or Judge can select any individual submission and "rejudge" it.  Sometimes in a contest it is desired to select a SET of submissions (e.g., "all submissions for Problem A", "all runs from Team 3", "all Java submissions", "these 12 specific submissions", etc.) and rejudge them all.  At the moment this is laborious; each submission has to be individually selected and rejudged manually.  This task would support selecting a set of submissions and rejudging them all.
   * The implementation should include the ability to use "computer judging" (i.e., a PC2 AutoJudge) to do the rejudging, so that a person doesn't have to process each rejudged submission by hand.
