@@ -47,10 +47,6 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
   * PC2 should have a mechanism by which the Contest Administrator can run all of the judge's solutions found in a CDP (Problem Package) and verify/document that they produce the expected results.
   * Substantial work on this task has already been done and can be found on the _b_1600_cdp_test_submissions_tool_ branch in the PC2v9 ECS repository.   This task is described and discussed further at [this bug](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1600).
 
-* **Integrate the new EWTeam web interface project into PC2v9**
-  * Students at Eastern Washington University implemented a complete replacement for the old "EWTeam" interface.  Whereas the old code was written in hodge-podge PHP, the new version uses modern web development tools including Angular, Bootstrap, and Swagger/OpenAPI.  The students demonstrated a working version of this interface at the completion of their Senior Project in May 2019.  What remains is to integrate this project into PC2v9 production code, replacing the old PHP EWTeam.
-  * The complete student project is contained in a Git repo at http://pc2.ecs.csus.edu/git/WebTeamClient.git.
-
 * **Add support for generating account passwords**
   * Currently when PC2 accounts are generated they have "joe" passwords (the password for account "joe" is "joe").  Passwords can be changed, either manually via the Admin>Accounts interface or by loading password files.  However, there should be a capability which allows for generation of different kinds of passwords (e.g. "set from a list", "generate randomly", "generate according to a specified pattern", etc.) at the time accounts are generated.
   * Some proposals for what this feature should look like are documented in [Bug 1509](https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1509).
