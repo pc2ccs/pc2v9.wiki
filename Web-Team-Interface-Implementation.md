@@ -1,10 +1,10 @@
 ## Overview
 
-Prior to Version 9.7, PC&sup2; provided support for teams to use a browser for accessing the PC2 server via a project called _EWTeam_.  The EWTeam project comprises a large set of PHP pages which could be installed into an (existing) webserver and which gave access to a running PC&sup2; server using a separate component called the _JavaBridge_.  Installing and running the EWTeam requires administrator access to the existing webserver along with multiple configuration setup steps.
+Prior to Version 9.7, PC&sup2; provided support for teams to use a browser for accessing the PC2 server via a project called _EWTeam_.  The EWTeam project comprised a large set of PHP pages which could be installed into an (existing) webserver and which gave access to a running PC&sup2; server using a separate component called the _JavaBridge_.  Installing and running the EWTeam required administrator access to the existing webserver along with multiple configuration/setup steps.
 
-Since Version 9.7, PC&sup2; includes a component called the _Web Team Interface (WTI)_ which is a replacement for the EWTeam project.  The WTI project is a self-contained webserver which can be started with a single command, requires no management or access rights to a separate webserver, and requires no special configuration (although user configuration for changing certain defaults is supported). 
+Since Version 9.7, PC&sup2; includes a component called the _Web Team Interface (WTI)_ which is a replacement for the EWTeam project.  The WTI component includes a self-contained webserver which can be started with a single command, requires no management or access rights to a separate webserver, and requires no special configuration (although user configuration for changing certain defaults is supported). The WTI project is also sometimes referred to as the “WebTeamClient”.
 
-The WTI project was developed and contributed to the PC&sup2; code base by students at Eastern Washington University (EWU),  just like the older EWTeam project.  The WTI project is also sometimes referred to as the “WebTeamClient” project.  Both the EWTeam and WTI projects were done under the supervision of Professor Tom Capaul at EWU.   
+The WTI project was developed and contributed to the PC&sup2; code base by students at Eastern Washington University (EWU),  just like the older EWTeam project.    Both the EWTeam and WTI projects were done under the supervision of Professor Tom Capaul at EWU.   
 
 Instructions for installing and using the PC&sup2; Web Team Interface are given at [[Web Access]].  The current page focuses on the WTI implementation details.
 
