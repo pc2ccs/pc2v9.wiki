@@ -34,6 +34,14 @@ The Jetty server listens for connections on a port defined in the [server] secti
 
 ### Building the WTI System
 
-The complete WTI system can be rebuilt by running the [Ant](https://ant.apache.org/)file `buildWTI` located in the WTI-API project folder.  This Ant file builds both the WTI-API component and the WTI-UI component (housed in the separate EWUWebTeam project).  The build file is OS-aware and should run correctly on either a Windows system or a Unix-based system (including MacOSX).
+The complete WTI system can be rebuilt by running the [Ant](https://ant.apache.org/) file `buildWTI` located in the WTI-API project folder.  This Ant file builds both the WTI-API component and the WTI-UI component (housed in the separate EWUWebTeam project).  The build file is OS-aware and should run correctly on either a Windows system or a Unix-based system (including MacOSX).
+
+### WTI-UI (Front-end) Details
+
+To be documented...
+
+### WTI-API (Back-end) Details
+
+To be documented...
 
 
