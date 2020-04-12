@@ -9,7 +9,7 @@ The WTI project was developed and contributed to the PC&sup2; code base by stude
 Instructions for installing and using the PC&sup2; Web Team Interface are given at [[Web Access]].  The current page focuses on the WTI implementation details.
 
 
-## Implementation
+## Implementation Details
 
 ### Project Organization
 
