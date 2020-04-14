@@ -1,14 +1,16 @@
 ### Accessing PC&sup2; via a Web Browser
 
-PC&sup2; supports two different methods of allowing teams to connect to the server.  The first is the _Application Team Client_ method.  To use this approach, the PC&sup2; system must installed on each team's computer.  Teams can then connect to the PC&sup2; server (for submitting runs and clarification requests, for example) by starting the Application Team Client using the script `pc2team `found in the `./bin` folder (both Windows- and Unix-based versions of this script are provided with the system).
+PC&sup2; supports two different methods of allowing teams to connect to the server.  The first is the _Application Team Client_ method.  To use this approach, the PC&sup2; system must installed on each team's computer.
 
-An alternative is to have teams use a _web browser_ to connect to the PC&sup2; server.  Older PC&sup2; versions used a component called the _EWTeam_ to support such web access.  Using the EWTeam requires the Contest Administrator to configure and install a set of services into an existing webserver (the mechanism used to do this is discussed in the _PC&sup2; Contest Administrator's Guide_).
+An alternative is to have teams use a _web browser_ to connect to the PC&sup2; server.  Older PC&sup2; versions used a component called the _EWTeam_ to support such web access.  Using the EWTeam required the Contest Administrator to configure and install a set of services into an existing webserver (the mechanism used to do this is discussed in the _PC&sup2; Contest Administrator's Guide_).
 
-Starting with Version 9.7, PC&sup2; provides a much simpler method of supporting team access via a web brower.  A new component called the _Web Team Interface (WTI)_ was added to the system.  The WTI component provides a fully self-contained webserver which knows how to communicate with a running PC&sup2; server; all the Contest Administrator has to do is start the WTI "web team server" and teams can immediately connect to PC&sup2; using a browser.
+Starting with Version 9.7, PC&sup2; provides a much simpler method of supporting team access via a web brower.  A new component called the _Web Team Interface (WTI)_ was added to the system.  The WTI provides a fully self-contained webserver which knows how to communicate with a running PC&sup2; server; all the Contest Administrator has to do is start the WTI "web team server" and teams can immediately connect to PC&sup2; using a browser.
 
-To start the WTI web team server, go to the PC&sup2; installation folder and type the command `pc2webteamserver`.  This starts the web team server listening on a default port of 8080; teams can connect to the web team server (and thus to PC&sup2;) using a URL like `http://<ip>:8080`, where `<ip>` is the IP address of the machine on which the web team server is running.
+To start the WTI web team server, go to the PC&sup2; installation folder and type the command `./bin/pc2webteamserver`.  This starts the web team server listening on a default port of 8080; teams can connect to the web team server (and thus to PC&sup2;) using a URL like `http://<ip>:8080`, where `<ip>` is the IP address of the machine on which the web team server is running.
 
-The port used by the web team server is configurable; it can be changed from the default (8080) by editing the file `WebTeamInterface.ini` found in the PC&sup2; installation at `projects/WTI-API/build/lib` (this location may change in future versions of PC&sup2;).
+The port used by the web team server to listen for browser (team) connections is configurable; it can be changed from the default (8080) by editing the file `WebTeamInterface.ini` found in the PC&sup2; installation at `projects/WTI-API/build/lib` (this location may change in future versions of PC&sup2;).
+
+The WTI web team server communicates with the PC&sup2; server via the [[PC2v9 API]], using the PC&sup2; server port specified in the standard `pc2v9.ini` file in the startup directory (or using the default of 50002).
 
 
 
