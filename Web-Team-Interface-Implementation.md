@@ -40,7 +40,44 @@ The web team server communicates with the PC&sup2; server using the IP address a
 
 The WTI-API and WTI-UI projects are both automatically built whenever the overall PC2v9 project is built (that is, running **pc2v9/build.xml** automatically also runs the WTI-API [Ant](https://ant.apache.org/) build file, which builds both the WTI-API and WTI-UI projects).
 
-The complete WTI system can be rebuilt separately by running the Ant file `buildWTI/xml` located in the WTI-API project folder.  This Ant file builds both the WTI-API component and the WTI-UI component.  The build file is OS-aware and should run correctly on either a Windows system or a Unix-based system (including MacOSX).
+The complete WTI system can be rebuilt separately by running the Ant file `buildWTI.xml` located in the WTI-API project folder.  This Ant file builds both the WTI-API component and the WTI-UI component.  The build file is OS-aware and should run correctly on either a Windows system or a Unix-based system (including MacOSX).
+
+The `buildWTI.xml` Ant file has a default target of `build`.  The `build` target depends on (executes) additional targets in the following order (the term `${name}` refers to a _property_ defined at the top of `buildWTI.xml`):
+
+* `clean`, which removes any previously-existing `${bin}` and `${build}` directories .
+
+* `init`, which creates a _timestamp_ for the build process.
+
+* `compile`, which creates a directory `${bin}` and then compiles the Java source code in `${src}` and `${websockets}` into `${bin}`.
+
+* `merge`, which depends on a separate target `unzip` which unzips all of the **.jar** files in the WTI library (defined by `${liblocation}`) into a temp directory.  Once `unzip` is finished, `merge` then invokes a locally-defined Ant task named `merge-services` which merges all the services defined in the extracted library **.jar**s into a single set of services, stored in the same temp directory.
+
+* `collect`, which depends on a target `ngbuild` to build the WTI-UI Angular front-end code.
+  * `ngbuild` depends on (executes) target `npminstall`, which executes an OS platform-specific command (Windows or Unix) to run the command `npm install`, which installs the _**Node**_ modules required by the WTI-UI front-end code.  Once `npminstall` is finished, `ngbuild` executes an OS platform-specific command to run `npm run-script build`, which builds the WTI-UI Angular front-end code in the directory `${frontendlocation}`.
+  * Once `ngbuild` is finished, `collect` does the following:
+    * _moves_ the contents of `${frontendlocation}/dist` (which is where `ngbuild` puts the results of building the Angular front-end) to `${build}/lib/WebContent`. Normally this puts a directory `WTI-UI` in the `WebContent` folder.
+    * _copies_ the contents of `WebContent/webapp` (which is the Swagger API for the WTI-API project) to `${build}/lib/WebContent/webapp`.
+    * _copies_ the file `WebTeamInterface.ini` to `${build}/lib`.
+
+The end result of the above `build` dependencies is a collection of the following things:  
+* in `${bin}`, the compiled Java class files for the WTI project; 
+* in `${build}/lib`, a directory `WebContent` containing both the front-end and back-end web application code (in sub-directories `WTI-UI` and `webapp`, respectively), plus a copy of the `WebTeamInterface.ini` file;
+* in `${build}/temp`, a collection of the (merged) services provided by the libraries referenced by the WTI project.
+
+At this point, `build` creates a **jar** file containing all of the **.class** files from `${bin}` plus all the (merged) library services, and stores this jar file in `${build}/lib`.  The jar file includes a _manifest_ specifying `${main-class}` as the main class to be executed.  The value of property `${main-class}` as of this writing is `config.JettyConfig`, which is the entry point in the Java code which constructs and starts the Jetty server.
+
+When `build` completes, it leaves in `${build}/lib` a complete self-contained build of the WTI project, consisting of:
+* the `WebTeamInterface-x.y.jar` file.
+* the `WebTeamInterface.ini` file.
+* the `WebContent` folder containing the front- and back-end services provide by the Web Team Interface.
+
+Note that the above comprises (as of this writing) approximately **50MB**.  This includes the following:
+* 12.7MB of `com` libraries (Jackson, Google, and Sun)
+* 18.8MB of `org` libraries (aopalliance, apache, eclipse, glassfish, hamcrest, jvnet, mockito, objenesis, osgi, pescuma, and slf4j)
+* 7.9MB of `net` libraries (bytebuddy)
+* 6.8MB of PC2 code (the entire PC2 system is included, as a result of the `merge` step which merges all the libraries listed under WebContent/WEB-INF/lib, which includes pc2.jar).
+
+It seems likely that at least some of the above could be removed in order to reduce the 50MB size of the project.
 
 ### WTI-UI (Front-end) Details
 
