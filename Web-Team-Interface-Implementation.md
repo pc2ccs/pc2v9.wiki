@@ -26,15 +26,10 @@ Both WTI projects (WTI-UI and WTI-API) are housed under the **projects** directo
 The front-end (WTI-UI) code communicates with the backend (WTI-API) through the Swagger/OpenAPI interface via HTTP requests and web sockets.  The back-end Jetty services in turn invoke methods in the standard [[PC2v9 API]].
 Taken together, this means that using the WTI project involves starting a Jetty server which serves web pages to browser connections from teams, forwarding team requests via the [[PC2v9 API]] to a PC2 Server (which must also be started) and returning responses from the PC2 Server (again via the PC2v9 API) to teams’ browser sessions.
   
-In WTI terminology, the Jetty server is referred to as the _**web team server**_.  The command to start it is
+In WTI terminology, the Jetty server is referred to as the _**web team server**_.
+The web team server listens for connections on a port defined in the [server] section of a file named **WebTeamInterface.ini**, located in the web team server startup folder.  Editing the `port=` entry in that file will change the port on which the WTI web team server listens for team browser connections.
 
-`java –Djdk.crypto.KeyAgreement.legacyKDF=true –jar WebteamInterface-1.1.jar `
-
-This command must be entered in the **build/lib** folder of the WTI-API project.  However, the command is also embedded in a script named `pc2webteamserver` in the **pc2v9/bin** folder (the same folder where other standard PC&sup2; scripts reside).  Both Windows- and Unix-based versions of the script are provided in **pc2v9/bin**.  Thus, to start the WTI web team server it suffices to simply type the command `./bin/pc2webteamserver` in the PC2 home directory.
-
-The web team server listens for connections on a port defined in the [server] section of a file named WebTeamInterface.ini, located in the same WTI-API startup folder (**build/lib**).  Editing the `port=` entry in that file will change the port on which the WTI team web server listens for team browser connection.  (Note: it is likely that the WTI-API startup folder will change in the future as further integration of the WTI project with PC2v9 proceeds.)
-
-The web team server communicates with the PC&sup2; server using the IP address and port number for the PC&sup2; server specified in the **pc2v9.ini** file in the PC2 startup directory (the default is `localhost:50002`).
+The web team server communicates with the PC&sup2; server using the IP address and port number for the PC&sup2; server specified in the **pc2v9.ini** file in the PC2 startup directory (the default is `localhost:50002`).  Note: there are development plans to merge the **WebTeamInterface.ini** file entries into the standard **pc2v9.ini** file.
 
 ### Building the WTI System
 
@@ -78,6 +73,14 @@ Note that the above comprises (as of this writing) approximately **50MB**.  This
 * 6.8MB of PC2 code (the entire PC2 system is included, as a result of the `merge` step which merges all the libraries listed under WebContent/WEB-INF/lib, which includes pc2.jar).
 
 It seems likely that at least some of the above could be removed in order to reduce the 50MB size of the project.
+
+### Running the WTI Web Team Server
+
+In WTI terminology, the Jetty server is referred to as the _**web team server**_.  The command to start it is
+
+`java –Djdk.crypto.KeyAgreement.legacyKDF=true –jar WebteamInterface-1.1.jar `
+
+This command must be entered in the folder where the WTI project is unzipped.  The command is also embedded in a script named `pc2webteamserver` in the **pc2v9/bin** folder (the same folder where other standard PC&sup2; scripts reside).  Both Windows- and Unix-based versions of the script are provided in **pc2v9/bin**.  Thus, to start the WTI web team server (after unzipping it) it suffices to simply type the command `./bin/pc2webteamserver` in the PC2 home directory.
 
 ### WTI-UI (Front-end) Details
 
