@@ -28,7 +28,7 @@ Taken together, this means that using the WTI project involves starting a Jetty 
   
 In WTI terminology, the Jetty server is referred to as the _**web team server**_.  The command to start it is
 
-`java –Djdk.crypto.KeyAgreement.legacyKDF=true –jar WebteamInterface-1.0.jar `
+`java –Djdk.crypto.KeyAgreement.legacyKDF=true –jar WebteamInterface-1.1.jar `
 
 This command must be entered in the **build/lib** folder of the WTI-API project.  However, the command is also embedded in a script named `pc2webteamserver` in the **pc2v9/bin** folder (the same folder where other standard PC&sup2; scripts reside).  Both Windows- and Unix-based versions of the script are provided in **pc2v9/bin**.  Thus, to start the WTI web team server it suffices to simply type the command `./bin/pc2webteamserver` in the PC2 home directory.
 
