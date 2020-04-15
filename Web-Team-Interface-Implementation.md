@@ -40,7 +40,7 @@ The web team server communicates with the PC&sup2; server using the IP address a
 
 The complete WTI system can be rebuilt by running the [Ant](https://ant.apache.org/) file `buildWTI.xml` located in the WTI-API project folder.  This Ant file builds both the WTI-API component and the WTI-UI component.  The build file is OS-aware and should run correctly on either a Windows system or a Unix-based system (including Linux and MacOSX).
 
-The WTI-API and WTI-UI projects are both automatically built whenever the overall PC2v9 project is built.  That is, running **pc2v9/build.xml** (or **pc2v9/package.xml**, which invokes **pc2v9/build.xml**) automatically also runs the WTI-API Ant `buildWTI.xml` file, which builds both the WTI-API and WTI-UI projects.
+The WTI-API and WTI-UI projects are both automatically built whenever the overall PC2v9 project is built.  That is, running **pc2v9/build.xml** (or **pc2v9/package.xml**, which invokes **pc2v9/build.xml**) automatically also runs the  `packageWTI.xml` Ant file, which in turn invokes `buildWTI.xml`, which builds both the WTI-API and WTI-UI projects. (`packageWTI.xml` subsequently also creates **.zip** and **.tar.gz** files containing the complete WTI project; these archive files are then inserted into the packaged pc2v9 distribution by **pc2v9/package.xml**.) 
 
 The `buildWTI.xml` Ant file has a default target of `build`.  The `build` target depends on (executes) additional targets in the following order (the term `${name}` refers to a _property_ defined at the top of `buildWTI.xml`):
 
