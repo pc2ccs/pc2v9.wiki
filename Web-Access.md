@@ -8,7 +8,7 @@ Starting with Version 9.7, PC&sup2; provides a much simpler method of supporting
 
 To start the WTI web team server, go to the PC&sup2; installation folder, navigate to the ``projects`` folder, and unzip the WTI file found there to any convenient location.  In the folder where the WTI file was unzipped, type the command `./bin/pc2webteamserver`.  This starts the web team server listening on a default port of 8080; teams can connect to the web team server (and thus to PC&sup2;) using a URL like `http://<ip>:8080`, where `<ip>` is the IP address of the machine on which the web team server is running.
 
-The port used by the web team server to listen for browser (team) connections is configurable; it can be changed from the default (8080) by editing the file `WebTeamInterface.ini` found in the PC&sup2; installation at `projects/WTI-API/build/lib` (this location may change in future versions of PC&sup2;).
+The port used by the web team server to listen for browser (team) connections is configurable; it can be changed from the default (8080) by editing the file `WebTeamInterface.ini` found in the folder where the WTI project was unzipped and then restarting the web team server.
 
 The WTI web team server communicates with the PC&sup2; server via the [[PC2v9 API]], using the PC&sup2; server port specified in the standard `pc2v9.ini` file in the startup directory (or using the default of 50002).
 
