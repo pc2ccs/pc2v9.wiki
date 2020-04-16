@@ -1,7 +1,7 @@
 ## Overview
-The Web Team Interface (WTI) project provides provides the ability for teams to access a PC&sup2; Server using a web browser.  This wiki page describes the details of the two Ant files used to build and package the WTI project.  The first, `buildWTI.xml`, compiles all of the components required for the project into a "build" directory.  The second, `packageWTI.xml`, collects together the project components, along with supporting documentation, into a "distribution" directory in the form of two files:  a **.zip** file and a **.tar.gz**.
+The Web Team Interface (WTI) project provides the ability for teams to access a PC&sup2; Server using a web browser.  This wiki page describes the details of the two Ant files used to build and package the WTI project.  The first, `buildWTI.xml`, compiles all of the components required for the project into a "build" directory.  The second, `packageWTI.xml`, collects together the project components, along with supporting documentation, into a "distribution" directory in the form of two files:  a **.zip** file and a **.tar.gz**.
 
-More information on the WTI project can be found at the following wiki pages:  [[here]], [[here]], and [[here]].
+More information on the WTI project can be found at the following wiki pages:  [[Web Access]] and [[Web Team Interface Implementation]].
  
 ## buildWTI.xml
 
