@@ -59,7 +59,7 @@ The end result of the above `build` dependencies is a collection of the followin
 * in `${build.dir}`, a directory `WebContent` containing both the front-end and back-end web application code (in sub-directories `WTI-UI` and `webapp`, respectively), plus a copy of the `WebTeamInterface.ini` file;
 * in `${build.dir}/temp`, a collection of the (merged) services provided by the libraries referenced by the WTI project.
 
-At this point, `build` creates a **jar** file containing all of the **.class** files from `${bin}` plus all the (merged) library services, and stores this jar file in `${build.dir}`.  The jar file includes a _manifest_ specifying `${main-class}` as the main class to be executed.  The value of property `${main-class}` as of this writing is `config.JettyConfig`, which is the entry point in the Java code which constructs and starts the Jetty web team server.
+At this point, `build` creates a **jar** file containing all of the **.class** files from `${bin}` plus all the (merged) library services in `${build.dir}/temp`, and stores this jar file in `${build.dir}`.  The jar file includes a _manifest_ specifying `${main-class}` as the main class to be executed.  The value of property `${main-class}` as of this writing is `config.JettyConfig`, which is the entry point in the Java code which constructs and starts the Jetty web team server.
 
 When `build` completes, it deletes the `${build.dir}/temp` directory, leaving in `${build.dir}` a complete self-contained build of the WTI project, consisting of:
 * the `WebTeamInterface-x.y.jar` file.
