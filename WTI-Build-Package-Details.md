@@ -43,3 +43,10 @@ Note that the above comprises (as of this writing) approximately **50MB**.  This
 It seems likely that at least some of the above could be removed in order to reduce the 50MB size of the project.
 
 ## packageWTI.xml
+
+The `packageWTI.xml` Ant file is invoked automatically by the PC&sup2; project build file `pc2v9/build.xml` (although it can also be invoked manually).  `packageWTI.xml` has a default target `archives`.  The overall function of `archives` is to create both `.zip` and `.tar.gz` files containing the WTI "distribution" and store them in the `${dist.dir}` folder (the term `${name}` refers to a _property_ defined at the top of `packageWTI.xml` or in the imported file `buildWTI.xml`).  
+
+The `archives` target depends on (executes) target `stage_files`, which copies the files comprising a WTI distribution to `${staging.dir}`. `stage_files` in turn depends on targets `cleandist`, which removes any previous distribution files, and `build`, which is imported from `buildWTI.xml` (see above).
+
+Once `build` has finished (see above), `stage_files performs the following operations:
+* 
