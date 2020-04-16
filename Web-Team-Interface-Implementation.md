@@ -45,23 +45,23 @@ The `buildWTI.xml` Ant file has a default target of `build`.  The `build` target
 
 * `compile`, which creates a directory `${bin}` and then compiles the Java source code in `${src}` and `${websockets}` into `${bin}`.
 
-* `merge`, which depends on a separate target `unzip` which unzips all of the **.jar** files in the WTI library (defined by `${liblocation}`) into a temp directory.  Once `unzip` is finished, `merge` then invokes a locally-defined Ant task named `merge-services` which merges all the services defined in the extracted library **.jar**s into a single set of services, stored in the same temp directory.
+* `mergelibs`, which depends on a separate target `unzip` which unzips all of the **.jar** files in the WTI library (defined by `${liblocation}`) into a temp directory in `${build.dir}`.  Once `unzip` is finished, `mergelibs` then invokes a locally-defined Ant task named `merge-services` which merges all the services defined in the extracted library **.jar**s into a single set of services, stored in the same temp directory.
 
 * `collect`, which depends on a target `ngbuild` to build the WTI-UI Angular front-end code.
-  * `ngbuild` depends on (executes) target `npminstall`, which executes an OS platform-specific command (Windows or Unix) to run the command `npm install`, which installs the _**Node**_ modules required by the WTI-UI front-end code.  Once `npminstall` is finished, `ngbuild` executes an OS platform-specific command to run `npm run-script build`, which builds the WTI-UI Angular front-end code in the directory `${frontendlocation}`.
+  * `ngbuild` depends on (executes) target `npminstall`, which executes an OS platform-specific command (Windows or Unix) to run the command `npm install`, which installs the [_**Node**_](https://nodejs.org/en/) modules required by the WTI-UI front-end code.  Once `npminstall` is finished, `ngbuild` executes an OS platform-specific command to run `npm run-script build`, which builds the WTI-UI Angular front-end code in the directory `${frontendlocation}`.
   * Once `ngbuild` is finished, `collect` does the following:
-    * _moves_ the contents of `${frontendlocation}/dist` (which is where `ngbuild` puts the results of building the Angular front-end) to `${build.dir}/lib/WebContent`. Normally this puts a directory `WTI-UI` in the `WebContent` folder.
-    * _copies_ the contents of `WebContent/webapp` (which is the Swagger API for the WTI-API project) to `${build.dir}/lib/WebContent/webapp`.
-    * _copies_ the file `WebTeamInterface.ini` to `${build.dir}/lib`.
+    * _moves_ the contents of `${frontendlocation}/dist` (which is where `ngbuild` puts the results of building the Angular front-end) to `${build.dir}/WebContent`. This puts a directory `WTI-UI` in the `WebContent` folder.
+    * _copies_ the contents of `WebContent/webapp` (which is the Swagger API for the WTI-API project) to `${build.dir}/WebContent/webapp`.
+    * _copies_ the file `WebTeamInterface.ini` to `${build.dir}`.
 
 The end result of the above `build` dependencies is a collection of the following things:  
 * in `${bin}`, the compiled Java class files for the WTI project; 
-* in `${build.dir}/lib`, a directory `WebContent` containing both the front-end and back-end web application code (in sub-directories `WTI-UI` and `webapp`, respectively), plus a copy of the `WebTeamInterface.ini` file;
+* in `${build.dir}`, a directory `WebContent` containing both the front-end and back-end web application code (in sub-directories `WTI-UI` and `webapp`, respectively), plus a copy of the `WebTeamInterface.ini` file;
 * in `${build.dir}/temp`, a collection of the (merged) services provided by the libraries referenced by the WTI project.
 
-At this point, `build` creates a **jar** file containing all of the **.class** files from `${bin}` plus all the (merged) library services, and stores this jar file in `${build.dir}/lib`.  The jar file includes a _manifest_ specifying `${main-class}` as the main class to be executed.  The value of property `${main-class}` as of this writing is `config.JettyConfig`, which is the entry point in the Java code which constructs and starts the Jetty server.
+At this point, `build` creates a **jar** file containing all of the **.class** files from `${bin}` plus all the (merged) library services, and stores this jar file in `${build.dir}`.  The jar file includes a _manifest_ specifying `${main-class}` as the main class to be executed.  The value of property `${main-class}` as of this writing is `config.JettyConfig`, which is the entry point in the Java code which constructs and starts the Jetty web team server.
 
-When `build` completes, it leaves in `${build.dir}/lib` a complete self-contained build of the WTI project, consisting of:
+When `build` completes, it deletes the `${build.dir}/temp` directory, leaving in `${build.dir}` a complete self-contained build of the WTI project, consisting of:
 * the `WebTeamInterface-x.y.jar` file.
 * the `WebTeamInterface.ini` file.
 * the `WebContent` folder containing the front- and back-end services provide by the Web Team Interface.
