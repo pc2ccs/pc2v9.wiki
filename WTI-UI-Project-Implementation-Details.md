@@ -47,6 +47,7 @@ The **src/app** folder contains the main body of the WTI-UI application.  This i
   * **runs**
 
 Each of these essentially defines an Angular "submodule" (**NgModule**) implementing a specific feature of the application.
+***TODO: Add a note here on _routed pages_ ***
 
 * Also under **src/app/modules** are **core** and **shared**, which contain application-wide modules.  
   * **core** is where all the services and models which are used to communicate with the WTI-API back-end are stored (see below).
