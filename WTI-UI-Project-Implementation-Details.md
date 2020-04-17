@@ -32,7 +32,7 @@ The **src** folder contains the following:
 * **app**, a folder holding the main code of the Angular application.
 * **assets**, a folder holding assets used by the application, such as image files and font files.
 * **environments**, a folder holding TypeScript files defining both development and production _environments_.
-  * The appropriate environment should be selected when the WTI-UI project is built; see the notes in `environments.ts` for details.
+  * See the section below on environments for details.
 * **styles**, a folder holding a collection of `.css` and `.sccs` ([Sass-CSS](https://sass-lang.com/documentation/syntax)) style sheets used by the project.
 * **index.html**, the main HTML into which the Angular application inserts application code.
 * various additional TypeScript, JavaScript, and JSON files used for configuration and testing.
@@ -49,13 +49,14 @@ The **src/app** folder contains the main body of the WTI-UI application.  This i
 Each of these essentially defines an Angular "submodule" (**NgModule**) implementing a specific feature of the application.
 
 * Also under **src/app/modules** are **core** and **shared**, which contain application-wide modules.  
-  * **core** is where all the services and models which are used to communicate with the WTI-API back-end are stored.
+  * **core** is where all the services and models which are used to communicate with the WTI-API back-end are stored (see below).
   * **shared** contains components which are shared between multiple application pages.  Examples include:
     * The "About WTI" information dialog visible via a link on every WTI page
     * The application page header containing banners/logos and links to other pages
     * The application page footer containing the copyright notice and link to the "About" dialog
-    * Selector panes for displaying things like language- a problem-selection dialogs
+    * Selectors ("drop-down lists") for displaying/choosing things like language or problem
 
+### Core Services
 * In **core/services** are found services which send requests to the back-end API to get things like lists of clarifications or to submit a new clarification. Examples include:
   * **contest.service.ts**,  which defines `class ContestService extends IContestService` that provides service methods such as
     * _getLanguages()_
@@ -73,9 +74,26 @@ Each of these essentially defines an Angular "submodule" (**NgModule**) implemen
     * _startWebsocket()_
     * _stopWebsocket()_
 
-* All the above services are coded as implementations of abstractions.  Specifically, package **app/modules/core/abstract-services** contains definitions of abstract classes (e.g. `abstract class IContestService`) defining the interface required by implementations of the corresponding service.   (It's not known at this writing whether this is just a poor mixing of the Java notions of "Interface" and "Abstract Class", or whether there is something about TypeScript rules that requires it to be done this way... Said another way, research is needed to determine whether TypeScript would support an equivalent to the Java `interface` type instead of the use of an abstract class as is done here.)
+All the above services are coded as implementations of abstractions.  Specifically, folder **app/modules/core/abstract-services** contains definitions of abstract classes (e.g. `abstract class IContestService`) defining the interface required by implementations of the corresponding service.   
 
-* The above services all have _two_ implementations:  the actual service (which communicates with the WTI-API back-end) and a _mock implementation_.  The mock implementations are stored in the **core/services** directory alongside their actual-service counterparts.  Using a mock service eliminates the need to have a back-end connected to a PC2 server. "Mock mode" is controlled by an entry **useMock:** in the file **environments/environment.ts**; setting this entry **true** causes all services to use their "mock counterparts".
+(It's not known at this writing whether this is just a poor mixing of the Java notions of "Interface" and "Abstract Class", or whether there is something about TypeScript rules that requires it to be done this way... Said another way, research is needed to determine whether TypeScript would support an equivalent to the Java `interface` type instead of the use of an abstract class as is done here.)
+
+The core services all have _two_ implementations:  the actual service (which communicates with the WTI-API back-end) and a _mock implementation_.  The mock implementations are stored in the **core/services** directory alongside their actual-service counterparts.  Using a mock service eliminates the need to have a back-end connected to a PC2 server, which is very useful when doing UI development work. 
+
+"Mock mode" is controlled by an entry **useMock:** in the file **environments/environment.ts**; setting this entry **true** causes all services to use their "mock counterparts".
+
+### Additional Core Components
+
+The **app/modules/core** folder contains two additional subfolders:
+* **models**, which contains TypeScript class definitions for the basic types used in common between the front-end and backend:  `Clarification`, `ContestLanguage`, `ContestProblem`, `Submission`, etc.
+* **auth**, which contains TypeScript classes supporting application authentication services:
+  * **auth.service.ts** supports logging in through the `ITeamsService` and saving the _login token_ returned from the WTI-API back-end.
+  * **auth.interceptor.ts** intercepts all HTTP requests being sent to the back-end interface and adds the current team token as a "header" in the HTTP request.  This allows other services to make HTTP requests without having to worry about passing authentication header information in the request. The interceptor only adds header tokens if the client is currently logged in.
+  * **auth.guard.ts** defines a class `AuthGuard` which prevents accessing certain "routes" if the client is not currently logged in (see **app-routing.module.ts**, the main routing module, for examples of path routes which use `AuthGuard` to control whether the client can currently access the given path).
+
+### Environments
+
+
 
 
 Addition details to be documented...
