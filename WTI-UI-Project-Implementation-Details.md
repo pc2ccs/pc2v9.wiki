@@ -32,7 +32,7 @@ The **src** folder contains the following:
 * **app**, a folder holding the main code of the Angular application.
 * **assets**, a folder holding assets used by the application, such as image files and font files.
 * **environments**, a folder holding TypeScript files defining both development and production _environments_.
-  * See the section below on environments for details.
+See the section below on environments for details.
 * **styles**, a folder holding a collection of `.css` and `.sccs` ([Sass-CSS](https://sass-lang.com/documentation/syntax)) style sheets used by the project.
 * **index.html**, the main HTML into which the Angular application inserts application code.
 * various additional TypeScript, JavaScript, and JSON files used for configuration and testing.
