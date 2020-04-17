@@ -1,6 +1,6 @@
 ## Overview
 
-_WTI-UI_ is a Java project, contained within the PC2v9 project, that serves as the "front-end" code for the PC2v9 Web Team Interface (WTI).  WTI-UI is implemented in [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface.  This wiki page gives some details on the implementation of the WTI-UI project.
+_WTI-UI_ is a Java project, contained within the PC2v9 project, that provides the "front-end" code for the PC2v9 Web Team Interface (WTI).  WTI-UI is implemented in [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface.  This wiki page gives some details on the implementation of the WTI-UI project.  Familiarity with the basics of building single-page applications using Angular is assumed.
 
 ## Top-level Project Organization
 
