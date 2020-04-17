@@ -2,10 +2,12 @@
 The Web Team Interface (WTI) project provides the ability for teams to access a PC&sup2; Server using a web browser.  This wiki page describes the details of the two Ant files used to build and package the WTI project.  The first, `buildWTI.xml`, compiles all of the components required for the project into a "build" directory.  The second, `packageWTI.xml`, collects together the project components, along with supporting documentation, into a "distribution" directory in the form of two files:  a **.zip** file and a **.tar.gz**.
 
 More information on the WTI project can be found at the following wiki pages:  [[Web Access]] and [[Web Team Interface Implementation]].
+
+Note: in the following descriptions, a term like `${name}` refers to a _property_ with value `name` defined at the top of (or within) either `buildWTI.xml` or `packageWTI.xml`.
  
 ## buildWTI.xml
 
-The `buildWTI.xml` Ant file has a default target of `build`.  The `build` target depends on (executes) additional targets in the following order (the term `${name}` refers to a _property_ defined at the top of `buildWTI.xml`):
+The `buildWTI.xml` Ant file has a default target of `build`.  The `build` target depends on (executes) additional targets in the following order:
 
 * `clean`, which removes any previously-existing `${bin}` and `${build.dir}` directories .
 
@@ -44,15 +46,17 @@ It seems likely that at least some of the above could be removed in order to red
 
 ## packageWTI.xml
 
-The `packageWTI.xml` Ant file is invoked automatically by the PC&sup2; project build file `pc2v9/build.xml` (although it can also be invoked manually).  The default target for `packageWTI.xml` is `archives`.  The overall function of `archives` is to create both a `.zip` and a `.tar.gz` file, each containing the WTI "distribution", and store them in the `${staging.dist.dir}` folder (the term `${name}` refers to a _property_ with value `name` defined at the top of `packageWTI.xml` or in the imported file `buildWTI.xml`).  
+The `packageWTI.xml` Ant file is invoked automatically by the PC&sup2; project build file `pc2v9/build.xml` (although it can also be invoked manually).  The default target for `packageWTI.xml` is `archives`.  The overall function of `archives` is to create both a `.zip` and a `.tar.gz` file, each containing the WTI "distribution", and store them in the `${staging.dist.dir}` folder.  
 
-The `archives` target depends on (executes) target `stage_files`, which in turn depends on targets `cleandist`, which removes any previous distribution files, and `build`, which is imported from `buildWTI.xml` (see above).
+The `archives` target depends on (executes) two targets: `stage_files` followed by `gitversion`.  `stage_files` in turn depends on targets `cleandist`, which removes any previous distribution files, and `build`, which is imported from `buildWTI.xml` (see above). 
 
-Once `build` has finished (see above), `stage_files` copies the following files and folders to the `${staging.dist.dir}` staging area:
+Once `build` has finished, `stage_files` copies the following files and folders to the `${staging.dist.dir}` staging area:
 * the core WTI files (WebTeamInterface.jar, WebTeamInterface.ini, and the WebContent directory)
 * the scripts defined in the WTI project `scripts` directory
 * the WTI "User Guide" PDF
 
-Once `stage_files` has completed, `archives` makes an [antcall](https://ant.apache.org/manual/Tasks/antcall.html) to target `gzip`, which depends on (executes) target `zip`.  The `zip` target creates a **.zip** file of all the files in the distribution staging area (`${staging.dist.dir}`), then creates MD5 and SHA checksum files for the zip file, saving them also in `${staging.dist.dir}`.  Once `zip` has completed, `gzip` uses the Ant **tar** task to create a **.tar.gz** file of the staged files (the same ones as in the **.zip** file), and finishes by constructing MD5 and SHA checksum files for the .tar.gz file.
+Once `stage_files` has completed, `archives` invokes the `gitversion` dependency, which executes **git** to obtain the number of the most recent relevant Git commit in the repository and assigns that value (or a default) to property `${repo.version}`, which is used in assigning names to the output archive files (see below). 
+
+Once its `stage_files` and `gitversion` dependencies have been executed, `archives` constructs names for the output archive files and then makes an [antcall](https://ant.apache.org/manual/Tasks/antcall.html) to target `gzip`, which depends on (executes) target `zip`.  The `zip` target creates a **.zip** file of all the files in the distribution staging area (`${staging.dist.dir}`), then creates MD5 and SHA checksum files for the zip file, saving them also in `${staging.dist.dir}`.  Once `zip` has completed, `gzip` uses the Ant **tar** task to create a **.tar.gz** file of the staged files (the same ones as in the **.zip** file), and finishes by constructing MD5 and SHA checksum files for the .tar.gz file.
 
 The end result of the above is a set of **.zip**, **.tar.gz**, MD5, and SHA files in the `${staging.dist.dir}` directory.  These files comprise a downloadable/executable distribution of the WTI project.
