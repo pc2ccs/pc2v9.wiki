@@ -10,7 +10,7 @@ The WTI-UI project also contains the following top-level folders:
 * **Web App Libraries**, a link to a library of **.jar** files _in the separate **WTI-API** project_.
 * **.vscode**, a holdover from the original VSCode implementation of the EWU WebTeamClient project (from which the WTI project was extracted).
 * **e2e**, a folder containing an _end-to-end unit test_ of the WTI-UI project based on [Protractor](https://www.protractortest.org/), an end-to-end unit test scripting framework for Angular applications.
-* **FINAL DOCUMENTATION**, the complete set of documentation delivered at the end of their project by the EWU students who implemented the initial version of the Web Team Interface.
+* **Final EWU Student Documentation**, the complete set of documentation delivered at the end of their project by the EWU students who implemented the initial version of the Web Team Interface.
 
 The WTI-UI project may also contain the following folders:
 * **dist**, containing the "distribution" form of the project.
