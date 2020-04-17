@@ -60,3 +60,10 @@ Once `stage_files` has completed, `archives` invokes the `gitversion` dependency
 Once its `stage_files` and `gitversion` dependencies have been executed, `archives` constructs names for the output archive files and then makes an [antcall](https://ant.apache.org/manual/Tasks/antcall.html) to target `gzip`, which depends on (executes) target `zip`.  The `zip` target creates a **.zip** file of all the files in the distribution staging area (`${staging.dist.dir}`), then creates MD5 and SHA checksum files for the zip file, saving them also in `${staging.dist.dir}`.  Once `zip` has completed, `gzip` uses the Ant **tar** task to create a **.tar.gz** file of the staged files (the same ones as in the **.zip** file), and finishes by constructing MD5 and SHA checksum files for the .tar.gz file.
 
 The end result of the above is a set of **.zip**, **.tar.gz**, MD5, and SHA files in the `${staging.dist.dir}` directory.  These files comprise a downloadable/executable distribution of the WTI project.
+
+
+## See Also
+* [[Web Team Interface Implementation]]
+* [[Web Access]]
+* [[WTI-UI Project Implementation Details]]
+* [[WTI-API Project Implementation Details]]
