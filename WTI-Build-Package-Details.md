@@ -44,9 +44,15 @@ It seems likely that at least some of the above could be removed in order to red
 
 ## packageWTI.xml
 
-The `packageWTI.xml` Ant file is invoked automatically by the PC&sup2; project build file `pc2v9/build.xml` (although it can also be invoked manually).  `packageWTI.xml` has a default target `archives`.  The overall function of `archives` is to create both `.zip` and `.tar.gz` files containing the WTI "distribution" and store them in the `${dist.dir}` folder (the term `${name}` refers to a _property_ defined at the top of `packageWTI.xml` or in the imported file `buildWTI.xml`).  
+The `packageWTI.xml` Ant file is invoked automatically by the PC&sup2; project build file `pc2v9/build.xml` (although it can also be invoked manually).  The default target for `packageWTI.xml` is `archives`.  The overall function of `archives` is to create both a `.zip` and a `.tar.gz` file, each containing the WTI "distribution", and store them in the `${staging.dist.dir}` folder (the term `${name}` refers to a _property_ with value `name` defined at the top of `packageWTI.xml` or in the imported file `buildWTI.xml`).  
 
-The `archives` target depends on (executes) target `stage_files`, which copies the files comprising a WTI distribution to `${staging.dir}`. `stage_files` in turn depends on targets `cleandist`, which removes any previous distribution files, and `build`, which is imported from `buildWTI.xml` (see above).
+The `archives` target depends on (executes) target `stage_files`, which in turn depends on targets `cleandist`, which removes any previous distribution files, and `build`, which is imported from `buildWTI.xml` (see above).
 
-Once `build` has finished (see above), `stage_files performs the following operations:
-* 
+Once `build` has finished (see above), `stage_files` copies the following files and folders to the `${staging.dist.dir}` staging area:
+* the core WTI files (WebTeamInterface.jar, WebTeamInterface.ini, and the WebContent directory)
+* the scripts defined in the WTI project `scripts` directory
+* the WTI "User Guide" PDF
+
+Once `stage_files` has completed, `archives` makes an [antcall](https://ant.apache.org/manual/Tasks/antcall.html) to target `gzip`, which depends on (executes) target `zip`.  The `zip` target creates a **.zip** file of all the files in the distribution staging area (`${staging.dist.dir}`), then creates MD5 and SHA checksum files for the zip file, saving them also in `${staging.dist.dir}`.  Once `zip` has completed, `gzip` uses the Ant **tar** task to create a **.tar.gz** file of the staged files (the same ones as in the **.zip** file), and finishes by constructing MD5 and SHA checksum files for the .tar.gz file.
+
+The end result of the above is a set of **.zip**, **.tar.gz**, MD5, and SHA files in the `${staging.dist.dir}` directory.  These files comprise a downloadable/executable distribution of the WTI project.
