@@ -2,10 +2,12 @@
 
 _WTI-UI_ is a Java project, contained within the PC2v9 project, that serves as the "front-end" code for the PC2v9 Web Team Interface (WTI).  WTI-UI is implemented in [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface.  This wiki page gives some details on the implementation of the WTI-UI project.
 
-## Project Organization
+## Top-level Project Organization
 
-WTI-UI is an "Angular app"; most of the code for WTI-UI is written in [_**TypeScript**_](https://www.typescriptlang.org/) and contained under a top-level project folder named **src**.  The WTI-UI project also contains the following top-level folders:
-* **Web App Libraries**, a link to a library of **.jar** files _in the separate **WTI-API**_ project.
+WTI-UI is an "Angular application"; most of the code for WTI-UI is written in [_**TypeScript**_](https://www.typescriptlang.org/) and contained under a top-level project folder named **src**.  
+
+The WTI-UI project also contains the following top-level folders:
+* **Web App Libraries**, a link to a library of **.jar** files _in the separate **WTI-API** project_.
 * **.vscode**, a holdover from the original VSCode implementation of the EWU WebTeamClient project (from which the WTI project was extracted).
 * **e2e**, a folder containing an _end-to-end unit test_ of the WTI-UI project based on [Protractor](https://www.protractortest.org/), an end-to-end unit test scripting framework for Angular applications.
 * **FINAL DOCUMENTATION**, the complete set of documentation delivered at the end of their project by the EWU students who implemented the initial version of the Web Team Interface.
@@ -14,20 +16,37 @@ The WTI-UI project may also contain the following folders:
 * **dist**, containing the "distribution" form of the project.
 * **node_modules**, a collection of [node.js](https://nodejs.org/en/) modules used by the Angular code.
 
-These last two folders will only be present if the WTI-UI project has been _built_ (see [[WTI Build Package Details]] for further information about building the WTI-UI project).
+These last two folders will only be present if the WTI-UI project has been _built_.  **node_modules** will be present after the first time the project is built.  The **dist** _folder_ will be present after the first time the project is built, but depending on _how_ the project was built it may be empty (specifically, a build initiated by the **packageWTI.xml** Ant file will cause the contents of **dist** to be moved; see [[WTI Build Package Details]] for further information about building the WTI-UI project).
 
+The top-level WTI-UI project also contains, in addition to the standard Eclipse project configuration files (.classpath, .project, .gitignore, etc.), a set of configuration files for the Angular application.  These include:
+* **angular.json**, which describes the top-level organization of the Angular application (the settings and build architecture).
+* **package.json** and **package-lock.json**, which define the dependencies for the WTI-UI project
+* **tslint.json**, a set of [tslint](https://palantir.github.io/tslint/) rules for applying [linting](https://en.wikipedia.org/wiki/Lint_(software)) to the TypeScript code.
 
-## Additional Rough notes:
+Finally, the top-level WTI-UI project contains **README.md**, a general discussion of the WTI-UI project.  In particular this file contains information of interest to developers regarding running individual component tests for the Angular application.
+  
 
-* The traditional "main" for an Angular TypeScript app is **app.module.ts**; for the WTI-UI project this is found under **pc2v9/projects/WTI-UI/src/app**.
+## **src** Folder Organization
 
-* Under **src/app** is also a **modules** folder containing "application features" in separate subfolders:
+The **src** folder contains the following:
+* **app**, a folder holding the main code of the Angular application.
+* **assets**, a folder holding assets used by the application, such as image files and font files.
+* **environments**, a folder holding TypeScript files defining both development and production _environments_.
+  * The appropriate environment should be selected when the WTI-UI project is built; see the notes in `environments.ts` for details.
+* **styles**, a folder holding a collection of `.css` and `.sccs` ([Sass-CSS](https://sass-lang.com/documentation/syntax)) style sheets used by the project.
+* **index.html**, the main HTML into which the Angular application inserts application code.
+* various additional TypeScript, JavaScript, and JSON files used for configuration and testing.
+
+### **src/app** Organization
+The **src/app** folder contains the main body of the WTI-UI application.  This includes:
+* **app.module.ts**, which is the traditional "main" for an Angular TypeScript app.
+* a **modules** folder containing "application features" in separate subfolders:
   * **clarifications**
   * **login**
   * **options**
   * **runs**
 
-Each of these essentially defines an Angular "submodule" (**NgModule**) of the application.
+Each of these essentially defines an Angular "submodule" (**NgModule**) implementing a specific feature of the application.
 
 * Also under **src/app/modules** are **core** and **shared**, which contain application-wide modules.  
   * **core** is where all the services and models which are used to communicate with the WTI-API back-end are stored.
@@ -54,9 +73,9 @@ Each of these essentially defines an Angular "submodule" (**NgModule**) of the a
     * _startWebsocket()_
     * _stopWebsocket()_
 
-* All the above services are coded as implementations of abstractions.  Specifically, package **app/modules/core/abstract-services** contains definitions of abstract classes (e.g. `IContestService`) defining the interface required by implementations of the corresponding service.   (It's not known at this writing whether this is just a poor mixing of the Java notions of "Interface" and "Abstract Class", or whether there is something about TypeScript rules that requires it to be done this way... Said another way, research is needed to determine whether TypeScript would support an equivalent to the Java `interface` type.)
+* All the above services are coded as implementations of abstractions.  Specifically, package **app/modules/core/abstract-services** contains definitions of abstract classes (e.g. `abstract class IContestService`) defining the interface required by implementations of the corresponding service.   (It's not known at this writing whether this is just a poor mixing of the Java notions of "Interface" and "Abstract Class", or whether there is something about TypeScript rules that requires it to be done this way... Said another way, research is needed to determine whether TypeScript would support an equivalent to the Java `interface` type instead of the use of an abstract class as is done here.)
 
-* The above services all have _two_ implementations:  the actual service (which communicates with the WTI-API back-end) and a _mock implementation_.  The mock implementations are stored in the **core/services** directory alongside their actual-service counterparts.  using a mock service eliminates the need to have a back-end connected to a PC2 server.
+* The above services all have _two_ implementations:  the actual service (which communicates with the WTI-API back-end) and a _mock implementation_.  The mock implementations are stored in the **core/services** directory alongside their actual-service counterparts.  Using a mock service eliminates the need to have a back-end connected to a PC2 server. "Mock mode" is controlled by an entry **useMock:** in the file **environments/environment.ts**; setting this entry **true** causes all services to use their "mock counterparts".
 
 
 Addition details to be documented...
