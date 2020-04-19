@@ -106,8 +106,15 @@ One problem with specifying environment values such as **baseUrl** in an Angular
 
 The solution to this problem in the WTI project is to determine the URL, and then to embed that URL into the Angular application, _at runtime_.  "Runtime" for the WTI project is when the **WTI-API** web team server is started (see [[Web Access]] and [[WTI-API Project Implementation Details]]).  To implement this, when the web team server (the **WTI-API** project) is started it determines the IP and port on which it is running and then saves that information in a file named **appconfig.json** in the WTI-UI **assets** folder.  When the WTI-UI Angular application starts, it reads values for **baseUrl** and **websocketUrl** from this file and uses those as the actual URLs for communicating with the WTI-API back-end.
 
+## Development and Testing
 
-Additional details to be documented...
+The WTI-UI project was developed using the [Angular CLI](https://angular.io/cli) tools.  These tools provide a command line interface to Angular services including:
+
+* `ng new`, which initializes a new Angular project.
+* `ng generate`, which generates components, routes, and services for the new project.
+* `ng serve`, which runs a server to serve the application to web browsers.
+
+These tools can be a handy light-weight alternative to building and running the WTI-API project every time it is desired to test changes in the WTI-UI application during development.  The Angular CLI tools can be installed in Eclipse from the [Eclipse MarketPlace](https://marketplace.eclipse.org/content/angular-ide).
 
 
 ## See Also
