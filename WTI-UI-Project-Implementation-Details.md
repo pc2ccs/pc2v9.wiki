@@ -71,13 +71,13 @@ The **core/services** folder contains TypeScript files defining services which s
   * _submitRun(Submission)_
   * _getRuns()_
   * postClarification(NewClarification)_
-* **websocket.service.ts**, which defines `class WebsocketService extends IWebsocketService` that provided service methods such as 
+* **websocket.service.ts**, which defines `class WebsocketService extends IWebsocketService` that provides service methods such as 
   * _startWebsocket()_
   * _stopWebsocket()_
  
-All the above services are coded as implementations of abstractions.  Specifically, folder **app/modules/core/abstract-services** contains definitions of abstract classes (e.g. `abstract class IContestService`) defining the interface required by implementations of the corresponding service.   
+All the above services are coded as implementations of abstractions.  Specifically, folder **app/modules/core/abstract-services** contains definitions of abstract classes (e.g. `abstract class IContestService`) defining the interface required by implementations of the corresponding service. 
 
-(It's not known at this writing whether this is just a poor mixing of the Java notions of "Interface" and "Abstract Class", or whether there is something about TypeScript rules that requires it to be done this way... Said another way, research is needed to determine whether TypeScript would support an equivalent to the Java `interface` type instead of the use of an abstract class as is done here.)
+(Note the mixing of the Java notions of "Interface" and "Abstract Class" in the WTI-UI TypeScript code: where `IContestService` in Java would normally represent an _interface_ type, in the WTI-UI TypeScript code the file **i-contest.service.ts** for example exports `abstract class IContestService`, an abstract class that contains both abstract method definitions as well as concrete code.  In conventional Java code this would be called `abstract class AbstractContestService`.)
 
 The core services all have _two_ implementations:  the actual service (which communicates with the WTI-API back-end) and a _mock implementation_.  The mock implementations are stored in the **core/services** directory alongside their actual-service counterparts.  Using a mock service eliminates the need to have a back-end connected to a PC2 server, which is very useful when doing UI development work. 
 
