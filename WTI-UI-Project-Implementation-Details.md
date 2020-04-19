@@ -4,7 +4,7 @@ _WTI-UI_ is a Java project, contained within the PC2v9 project, that provides th
 
 ## Top-level Project Organization
 
-WTI-UI is an "Angular application"; most of the code for WTI-UI is written in [_**TypeScript**_](https://www.typescriptlang.org/) and contained under a top-level project folder named **src** (see below). The WTI-UI project also contains the following additional top-level folders:
+WTI-UI is an "Angular application"; most of the code for WTI-UI is written in [**TypeScript**](https://www.typescriptlang.org/) and contained under a top-level project folder named **src** (see below). The WTI-UI project also contains the following additional top-level folders:
 * **Web App Libraries**, a link to a library of **.jar** files _in the separate **WTI-API** project_.
 * **.vscode**, a holdover from the original VSCode implementation of the EWU WebTeamClient project (from which the WTI project was extracted).
 * **e2e**, a folder containing an _end-to-end unit test_ of the WTI-UI project based on [Protractor](https://www.protractortest.org/), an end-to-end unit test scripting framework for Angular applications.
@@ -55,24 +55,24 @@ Each of these defines an Angular module implementing a specific feature of the W
     * The application page footer containing the copyright notice and link to the "About" dialog
     * Selectors ("drop-down lists") for displaying/choosing things like language or problem
 
-### Core Services
-* In **core/services** are found services which send requests to the back-end API to get things like lists of clarifications or to submit a new clarification. Examples include:
-  * **contest.service.ts**,  which defines `class ContestService extends IContestService` that provides service methods such as
-    * _getLanguages()_
-    * _getProblems()_
-    * _getJudgements()_
-    * _getClarifications()_
-    * _getIsContestRunning()_
-  * **team.service.ts**, which defines `class TeamsService extends ITeamsService` that provides service methods such as
-    * _login(LoginCredentials)_
-    * _logout()_
-    * _submitRun(Submission)_
-    * _getRuns()_
-    * postClarification(NewClarification)_
-  * **websocket.service.ts**, which defines `class WebsocketService extends IWebsocketService` that provided service methods such as 
-    * _startWebsocket()_
-    * _stopWebsocket()_
-
+### Services Overview
+The **core/services** folder contains TypeScript files defining services which send requests to the back-end API to get things like lists of clarifications or to submit a new run. The service files include:
+* **contest.service.ts**,  which defines `class ContestService extends IContestService` that provides service methods such as
+  * _getLanguages()_
+  * _getProblems()_
+  * _getJudgements()_
+  * _getClarifications()_
+  * _getIsContestRunning()_
+* **team.service.ts**, which defines `class TeamsService extends ITeamsService` that provides service methods such as
+  * _login(LoginCredentials)_
+  * _logout()_
+  * _submitRun(Submission)_
+  * _getRuns()_
+  * postClarification(NewClarification)_
+* **websocket.service.ts**, which defines `class WebsocketService extends IWebsocketService` that provided service methods such as 
+  * _startWebsocket()_
+  * _stopWebsocket()_
+ 
 All the above services are coded as implementations of abstractions.  Specifically, folder **app/modules/core/abstract-services** contains definitions of abstract classes (e.g. `abstract class IContestService`) defining the interface required by implementations of the corresponding service.   
 
 (It's not known at this writing whether this is just a poor mixing of the Java notions of "Interface" and "Abstract Class", or whether there is something about TypeScript rules that requires it to be done this way... Said another way, research is needed to determine whether TypeScript would support an equivalent to the Java `interface` type instead of the use of an abstract class as is done here.)
@@ -95,7 +95,7 @@ The **app/modules/core** folder contains two additional subfolders:
 The files under **src/environments** define different _environments_ (that is, sets of environment variable values) for the Angular build process. The environment variables defined by the environment files include:
 * **production**, whose value (_true_ or _false_) indicates whether an Angular build is a _production build_ or a _development build_ (see below). 
 * **baseUrl**, the URL at which the WTI-UI Angular front-end application expects to access the Web Team Server (WTI-API back-end) using HTTP requests.
-* **websocketUrl**, the URL at which the WTI-UI Angular front-end application expects to access the Web Team Server (WTI-API back-end) using websockets.
+* **websocketUrl**, the URL at which the WTI-UI Angular front-end application expects to access the Web Team Server (WTI-API back-end) websockets (see below for more on the use and implementation of websockets in the project).
 * **useMock**, whose boolean value determines whether services make calls to the WTI-API back-end or instead rely on their mock counterparts (see above).
 
 Two Angular environment files exist in the WTI-UI project:  **environment.ts** and **environment.prod.ts**.  The primary difference is that the former sets **production=false** while the latter sets **production=true**. The value of **production** is checked by the main startup file **src/main.ts** prior to bootstrapping **app/app.module.ts** as described above.  Production builds use Angular's `enableProdMode`, which disables assertions and other development-mode runtime checks). 
@@ -105,6 +105,17 @@ Two Angular environment files exist in the WTI-UI project:  **environment.ts** a
 One problem with specifying environment values such as **baseUrl** in an Angular environment file is that the baseUrl becomes "hard-coded" in the Angular application.  This works fine during development when the application is running on a known computer.  However, it means that the application won't work properly when run on a different computer.
 
 The solution to this problem in the WTI project is to determine the URL, and then to embed that URL into the Angular application, _at runtime_.  "Runtime" for the WTI project is when the **WTI-API** web team server is started (see [[Web Access]] and [[WTI-API Project Implementation Details]]).  To implement this, when the web team server (the **WTI-API** project) is started it determines the IP and port on which it is running and then saves that information in a file named **appconfig.json** in the WTI-UI **assets** folder.  When the WTI-UI Angular application starts, it reads values for **baseUrl** and **websocketUrl** from this file and uses those as the actual URLs for communicating with the WTI-API back-end.
+
+## More on Services
+
+### Websockets
+Websockets are created/started during the _login_ phase -- after successful validation of login credentials -- in the `onSubmit()` method  in the **login-page.component.ts** file, which is invoked when the user clicks the **Login** button.)
+
+**TODO** add further description of websocket structure (use of tokens) and the kinds of messages that are passed via websockets...
+
+### Adding New Services
+
+**TODO** add a general description of how to add, say, a _scoreboard_ service.
 
 ## Development and Testing
 
