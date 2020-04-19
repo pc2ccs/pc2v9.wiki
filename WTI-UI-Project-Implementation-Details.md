@@ -45,11 +45,11 @@ The **src/app** folder contains the main body of the WTI-UI application.  This i
   * **options**
   * **runs**
 
-Each of these defines an Angular module implementing a specific feature of the WTI-UI single-page application. Each of these Angular modules defines a corresponding _component_ which is mapped (by the routing module, see above) from a URL element.  **clarifications**, **login**, **options**, and **runs** are the only routed modules in WTI-UI.
+Each of these defines an Angular module implementing a specific feature of the WTI-UI single-page application. Each of these Angular modules defines a corresponding _component_ which is mapped (by the routing module, see above) from a URL element.  **clarifications**, **login**, **options**, and **runs** are the only routed modules in WTI-UI.  Each of these four modules defines a **.html** template for the corresponding application page (for example, **clarifications-page.component.html**), together with a TypeScript file (for example, **clarifications-page.component.ts**) which defines the Angular _component_ for the page along with a class (for example, `class ClarificationsPageComponent`) which defines the Angular methods which operate on the corresponding page.
 
 * Also under **src/app/modules** are **core** and **shared**, which contain application-wide modules.  
   * **core** is where all the services and models which are used to communicate with the WTI-API back-end are stored (see below).
-  * **shared** contains components which are shared between multiple application pages.  Examples include:
+  * **shared** contains components which are shared between multiple application pages.  File **shared.module.ts** defines an Angular module `class SharedModule` which contains _components_ (defined in **app.modules.shared.components**) which represent components shared in common between all the SPA application pages.  Examples include:
     * The "About WTI" information dialog visible via a link on every WTI page
     * The application page header containing banners/logos and links to other pages
     * The application page footer containing the copyright notice and link to the "About" dialog
