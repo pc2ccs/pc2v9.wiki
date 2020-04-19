@@ -111,13 +111,31 @@ The solution to this problem in the WTI project is to determine the URL, and the
 ## More on Services
 
 ### Websockets
-Websockets are created/started during the _login_ phase -- after successful validation of login credentials -- in the `onSubmit()` method  in the **login-page.component.ts** file, which is invoked when the user clicks the **Login** button.)
 
-**TODO** add further description of websocket structure (use of tokens) and the kinds of messages that are passed via websockets...
+The WTI project uses websockets to pass messages back and forth between the WTI-UI front-end and the WTI-API back-end.
+Websockets are created/started on the WTI-UI side, during the _login_ phase in the `onSubmit()` method  in the **login-page.component.ts** file, which is invoked when the user clicks the **Login** button.  Upon successful validation of user login credentials, `onSubmit()` invokes the `startWebsocket()` method in the **websocket.service.ts** implementation module, creating a websocket connection between the WTI-UI front-end and the WTI-API web team server back-end. 
+
+`startWebsocket()` constructs each new `Websocket` by passing to the constructor a string which is a concatenation of the **websocketUrl** (taken from the environment, as described above) and the _auth service token_ associated with the current login.  Since every user (login) has its own unique token, each websocket connection to the WTI-API back-end has a unique name which is associated with the team login.  `startWebsocket()` then uses method `addEventListener()` on the websocket to add a listener for events of type _message_ coming from the websocket.  
+
+#### Websocket Messages
+
+Websocket messages are (always) JSON strings.  When a _message_ event is received from the websocket, the **websocket.service.ts** `handleIncomingMessage()` method is invoked.  This method parses the incoming (JSON) message, extracting the message data and forwarding it to method `incomingMessage()`, which is defined in the `WebsocketService` class's `IWebsocketService` parent class.  (The reason for putting the actual message handling in the parent class is so that the same code can be used to process messages whether the current service implementation is an actual service or a Mock service as described above.)
+
+Method `incomingMessage()` uses a `switch` statement based on the message type to process different types of messages:  runs (`test` and `judged`), `clarification`, or `contest_clock`.  The handling of each message type is defined in the corresponding service module method invoked by `incomingMessage()`. 
+
+For example, a `judged` message results in a call to the `runsUpdated.next()` method in the `ITeamsService` class.  `runsUpdated` is an [RxJS `Subject`](https://rxjs-dev.firebaseapp.com/guide/subject) -- which is just a special type of _Observable_ (in the [Observer design pattern](https://en.wikipedia.org/wiki/Observer_pattern) sense).  Objects such as the Angular `RunsPageComponent` class (defined in **runs-page-component.ts**) register (or _subscribe_) to listen for (or _observe_) updates to the `runsUpdated` Subject.  Invoking `next()` in the `runsUpdated` Subject makes a callback to method `loadRuns()` in the `RunsPageComponent` class (because `RunsPageComponent` registered `loadRuns()` as a callback method when it subscribes to the `runsUpdated` Subject in method `ngOnInit()` in **runs-page.component.ts**).  The effect is that an incoming `judged` message updates the stored list of runs for the team.
+
+`clarification` messages work analogously to `judged` messages: an incoming `clarification` message triggers an update to a `clarificationsUpdated` Subject which in turn makes a callback to a method to update the clarifications list.  (The method, in **clarifications-page.component.ts**, is incorrectly named `loadRuns()`; copy/paste strikes again.  However, it properly updates the _clarifications_ list, not the runs list.)
+
+`contest_clock` messages indicate a _change_ in the state of the contest clock.  However, they do not contain information giving the actual current state. To handle this, `incomingMessage()` makes a WTI-API call (via `ContestService.getIsContestRunning()`) to determine the current contest clock state.  It then makes a callback to a `contestClock` Subject updating the contest clock state.  This state is monitored by certain objects such as the `ProblemSelectorComponent` (the "problems drop-down list" defined in **shared/components/problem-selector/problem-selector.component.ts**), which listens for ("subscribes to") changes in the `contestClock` Subject to determine whether the list of contest problems is allowed to be displayed or not.
+
+
+Some types of messages (e.g. `judged` and `clarification`) are indications of things which a team might want to be immediately notified about -- a judgement has been received or a clarification request has been answered, for example.  In these cases `incomingMessage()` also invokes a corresponding method in the `UiHelperService` class.  These methods check to see whether the corresponding pop-up notification type is currently enabled, and if so they invoke an appropriate pop-up dialog using the Angular `MatDialog` library.
+
 
 ### Adding New Services
 
-**TODO** add a general description of how to add, say, a _scoreboard_ service.
+**TODO** add a general description of how to add, say, a _scoreboard_ service. (This should probably be done as a _separate_ wiki page...)
 
 ## Development and Testing
 
