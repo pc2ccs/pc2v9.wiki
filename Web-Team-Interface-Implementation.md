@@ -15,21 +15,23 @@ Instructions for installing and using the PC&sup2; Web Team Interface are given 
 
 The WTI project consists of two components, each of which is stored as a separate Java Project in the PC2v9 code base.  One project houses the "front-end UI" code which runs in the web browser, while the other houses the "back-end API" code which serves pages to the web browser and interfaces with the rest of the PC&sup2; system (specifically, with the PC2 Server).  The WTI project was composed into two projects like this in order to facilitate easy replacement of the front-end code while retaining the back-end API unchanged.
 
-The first Java Project comprising the WTI is named _**WTI-UI**_.  This project houses the front-end web UI, which was developed using Angular 7. The project contains not only the front-end UI code but also a collection of Angular modules for stand-alone testing of WTI-UI.
+The first Java Project comprising the WTI is named _**WTI-UI**_.  This project houses the front-end web UI, which was developed as a [single page application](https://en.wikipedia.org/wiki/Single-page_application) using [Angular 7](https://angular.io/). The project contains not only the Angular front-end UI code but also a collection of Angular modules for stand-alone testing of WTI-UI.
 
-The second Java Project comprising the WTI is named _**WTI-API**_.  This project houses the back-end API module which interfaces with the PC2v9 system.   The WTI-API project includes a [Swagger/OpenAPI](https://swagger.io/) API specification which is used by the front-end (or any replacement for it).  The WTI-API project also includes a self-contained [Jetty](https://www.eclipse.org/jetty/) webserver which serves web pages (via the Swagger API) to the front-end and invokes back-end code to access the PC2 Server. 
+The second Java Project comprising the WTI is named _**WTI-API**_.  This project houses the back-end API module which interfaces with the PC2v9 system.   The WTI-API project includes a [Swagger/OpenAPI](https://swagger.io/) API specification which is accessed by the front-end.  The WTI-API project also includes a self-contained [Jetty](https://www.eclipse.org/jetty/) webserver which serves web pages (via the Swagger API) to the front-end and invokes back-end code to access the PC2 Server. 
 
 Both WTI projects (WTI-UI and WTI-API) are housed under the **projects** directory of the **pc2v9** project.  
 
 ### Architectural Overview
 
-The front-end (WTI-UI) code communicates with the backend (WTI-API) through the Swagger/OpenAPI interface via HTTP requests and web sockets.  The back-end Jetty services in turn invoke methods in the standard [[PC2v9 API]].
+The front-end (WTI-UI) code communicates with the backend (WTI-API) primarily through the Swagger/OpenAPI interface via HTTP requests.  The back-end Jetty services invoked by these HTTP requests in turn invoke methods in the standard [[PC2v9 API]].
 Taken together, this means that using the WTI project involves starting a Jetty server which serves web pages to browser connections from teams, forwarding team requests via the [[PC2v9 API]] to a PC2 Server (which must also be started) and returning responses from the PC2 Server (again via the PC2v9 API) to teams’ browser sessions.
   
 In WTI terminology, the Jetty server is referred to as the _**web team server**_.
-The web team server listens for connections on a port defined in the [server] section of a file named **WebTeamInterface.ini**, located in the web team server startup folder.  Editing the `port=` entry in that file will change the port on which the WTI web team server listens for team browser connections.
+The web team server listens for browser connections on a port defined in the [server] section of the **pc2v9.ini** file located in the web team server startup folder.  Editing the `wtiport=` entry in that file will change the port on which the WTI web team server listens for team browser connections (the default port is 8080).
 
-The web team server communicates with the PC&sup2; server using the IP address and port number for the PC&sup2; server specified in the **pc2v9.ini** file in the PC2 startup directory (the default is `localhost:50002`).  Note: there are development plans to merge the **WebTeamInterface.ini** file entries into the standard **pc2v9.ini** file.
+The web team server communicates with the PC&sup2; server using the IP address and port number for the PC&sup2; server specified in the [client] section of the same **pc2v9.ini** file in the web team server startup directory (the default is `localhost:50002`).
+
+In addition to HTTP requests made on the web team server by the WTI-UI front-end, the WTI-UI front-end and WTI-API back-end communicate with each other via messages passed through websockets. Notifications of run (submission) results and responses to clarification requests are examples of messages passed via websockets.
 
 ### Building the WTI System
 
