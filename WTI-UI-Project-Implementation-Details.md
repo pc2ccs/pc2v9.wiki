@@ -2,6 +2,8 @@
 
 _WTI-UI_ is a Java project, contained within the PC2v9 project, that provides the "front-end" code for the PC2v9 Web Team Interface (WTI).  WTI-UI is implemented using [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface in the form of a [_single-page app (SPA)_](https://en.wikipedia.org/wiki/Single-page_application).  This wiki page gives some details on the implementation of the WTI-UI project.  Familiarity with the basics of building single-page applications using Angular is assumed.
 
+Many of the details presented in this wiki page were taken from Ethan Holman's videos "**WTI_UI_Overview.mov**" and "**WTI_UI_Services.mov**", which can be found in the WTI-API project folder at **pc2v9/projects/WTI-API/doc/Tech Doc/**.  Ethan was the primary WTI-UI developer on the EWU student team which developed the WTI project, and his contributions are gratefully acknowledged -- along with those of the rest of the student team:  Josie Isaacson, Andrew Combs, and Danielle Frodge.
+
 ## Top-level Project Organization
 
 WTI-UI is an "Angular application"; most of the code for WTI-UI is written in [**TypeScript**](https://www.typescriptlang.org/) and contained under a top-level project folder named **src** (see below). The WTI-UI project also contains the following additional top-level folders:
