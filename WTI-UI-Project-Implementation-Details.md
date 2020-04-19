@@ -79,7 +79,7 @@ All the above services are coded as implementations of abstractions.  Specifical
 
 The core services all have _two_ implementations:  the actual service (which communicates with the WTI-API back-end) and a _mock implementation_.  The mock implementations are stored in the **core/services** directory alongside their actual-service counterparts.  Using a mock service eliminates the need to have a back-end connected to a PC2 server, which is very useful when doing UI development work. 
 
-"Mock mode" is controlled by an entry **useMock:** in the file **environments/environment.ts**; setting this entry **true** causes all services to use their "mock counterparts".
+"Mock mode" is controlled by an entry **useMock:** in the current _environment_; setting this entry **true** causes all services to use their "mock counterparts".  See the section below on **Environments** for further details.
 
 ### Additional Core Components
 
@@ -92,10 +92,22 @@ The **app/modules/core** folder contains two additional subfolders:
 
 ### Environments
 
+The files under **src/environments** define different _environments_ (that is, sets of environment variable values) for the Angular build process. The environment variables defined by the environment files include:
+* **production**, whose value (_true_ or _false_) indicates whether an Angular build is a _production build_ or a _development build_ (see below). 
+* **baseUrl**, the URL at which the WTI-UI Angular front-end application expects to access the Web Team Server (WTI-API back-end) using HTTP requests.
+* **websocketUrl**, the URL at which the WTI-UI Angular front-end application expects to access the Web Team Server (WTI-API back-end) using websockets.
+* **useMock**, whose boolean value determines whether services make calls to the WTI-API back-end or instead rely on their mock counterparts (see above).
+
+Two Angular environment files exist in the WTI-UI project:  **environment.ts** and **environment.prod.ts**.  The primary difference is that the former sets **production=false** while the latter sets **production=true**. The value of **production** is checked by the main startup file **src/main.ts** prior to bootstrapping **app/app.module.ts** as described above.  Production builds use Angular's `enableProdMode`, which disables assertions and other development-mode runtime checks). 
+
+**TODO**: document the use of `ng build --prod`. (See srv/environments/environment.ts). Need to update buildWTI.xml ?
+
+One problem with specifying environment values such as **baseUrl** in an Angular environment file is that the baseUrl becomes "hard-coded" in the Angular application.  This works fine during development when the application is running on a known computer.  However, it means that the application won't work properly when run on a different computer.
+
+The solution to this problem in the WTI project is to determine the URL, and then to embed that URL into the Angular application, _at runtime_.  "Runtime" for the WTI project is when the **WTI-API** web team server is started (see [[Web Access]] and [[WTI-API Project Implementation Details]]).  To implement this, when the web team server (the **WTI-API** project) is started it determines the IP and port on which it is running and then saves that information in a file named **appconfig.json** in the WTI-UI **assets** folder.  When the WTI-UI Angular application starts, it reads values for **baseUrl** and **websocketUrl** from this file and uses those as the actual URLs for communicating with the WTI-API back-end.
 
 
-
-Addition details to be documented...
+Additional details to be documented...
 
 
 ## See Also
