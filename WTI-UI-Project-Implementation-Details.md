@@ -1,12 +1,10 @@
 ## Overview
 
-_WTI-UI_ is a Java project, contained within the PC2v9 project, that provides the "front-end" code for the PC2v9 Web Team Interface (WTI).  WTI-UI is implemented in [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface.  This wiki page gives some details on the implementation of the WTI-UI project.  Familiarity with the basics of building single-page applications using Angular is assumed.
+_WTI-UI_ is a Java project, contained within the PC2v9 project, that provides the "front-end" code for the PC2v9 Web Team Interface (WTI).  WTI-UI is implemented using [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface in the form of a [_single-page app (SPA)_](https://en.wikipedia.org/wiki/Single-page_application).  This wiki page gives some details on the implementation of the WTI-UI project.  Familiarity with the basics of building single-page applications using Angular is assumed.
 
 ## Top-level Project Organization
 
-WTI-UI is an "Angular application"; most of the code for WTI-UI is written in [_**TypeScript**_](https://www.typescriptlang.org/) and contained under a top-level project folder named **src**.  
-
-The WTI-UI project also contains the following top-level folders:
+WTI-UI is an "Angular application"; most of the code for WTI-UI is written in [_**TypeScript**_](https://www.typescriptlang.org/) and contained under a top-level project folder named **src** (see below). The WTI-UI project also contains the following additional top-level folders:
 * **Web App Libraries**, a link to a library of **.jar** files _in the separate **WTI-API** project_.
 * **.vscode**, a holdover from the original VSCode implementation of the EWU WebTeamClient project (from which the WTI project was extracted).
 * **e2e**, a folder containing an _end-to-end unit test_ of the WTI-UI project based on [Protractor](https://www.protractortest.org/), an end-to-end unit test scripting framework for Angular applications.
@@ -32,22 +30,22 @@ The **src** folder contains the following:
 * **app**, a folder holding the main code of the Angular application.
 * **assets**, a folder holding assets used by the application, such as image files and font files.
 * **environments**, a folder holding TypeScript files defining both development and production _environments_.
-See the section below on environments for details.
+See the section below on **Environments** for details.
 * **styles**, a folder holding a collection of `.css` and `.sccs` ([Sass-CSS](https://sass-lang.com/documentation/syntax)) style sheets used by the project.
 * **index.html**, the main HTML into which the Angular application inserts application code.
 * various additional TypeScript, JavaScript, and JSON files used for configuration and testing.
 
 ### **src/app** Organization
 The **src/app** folder contains the main body of the WTI-UI application.  This includes:
-* **app.module.ts**, which is the traditional "main" for an Angular TypeScript app.
+* **app.module.ts**, which is the traditional "main" for an Angular TypeScript app. This file defines an Angular module (_@NgModule_) named _AppModule_ which it exports as `class AppModule`.  This is the main WTI-UI application module.
+* **app-routing.module.ts**, which defines an Angular module `class AppRoutingModule`.  This class uses the [Angular Routing Module](https://angular.io/guide/router) to specify _Routes_ which map URL elements (such as `/login`, `/runs`, `/clarifications`, etc.) to corresponding _components_, which are the Angular elements which manage _views_ of a section of screen space. **app-routing.module.ts** also sets the _authentication requirements_ for accessing these Routes (see below).
 * a **modules** folder containing "application features" in separate subfolders:
   * **clarifications**
   * **login**
   * **options**
   * **runs**
 
-Each of these essentially defines an Angular "submodule" (**NgModule**) implementing a specific feature of the application.
-***TODO: Add a note here on _routed pages_ ***
+Each of these defines an Angular module implementing a specific feature of the WTI-UI single-page application. Each of these Angular modules defines a corresponding _component_ which is mapped (by the routing module, see above) from a URL element.  **clarifications**, **login**, **options**, and **runs** are the only routed modules in WTI-UI.
 
 * Also under **src/app/modules** are **core** and **shared**, which contain application-wide modules.  
   * **core** is where all the services and models which are used to communicate with the WTI-API back-end are stored (see below).
