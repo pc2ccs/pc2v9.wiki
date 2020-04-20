@@ -49,18 +49,38 @@ In addition, the top level of the WTI-API project contains standard Eclipse/Git 
 ### Startup Sequence
 The main entry point for the WTI-API web application is `config.JettyConfig.main(String[] args)`; this entry point (herein after referred to as just `main()`) is the entry point which is configured into the **WebTeamInterface-1.1.jar** manifest (and hence is what it executed when **WebTeamInterface-1.1.jar** is executed as a runnable **jar**).
 
-The `main()` method creates a `ServerInit` object, which instantiates a `Logging` object for handling logging and then reads the **pc2v9.ini** file to obtain configuration parameters (such as the port number on which the Jetty server should listen for browser connections).  These logging and configuration parameter values are saved in the `ServerInit` object.
+The `main()` method creates a `ServerInit` object, which instantiates a `Logging` object for handling logging and then reads the **pc2v9.ini** file to obtain configuration parameters (such as the port number on which the Jetty server should listen for browser connections and the base name to be used for naming websockets).  These logging and configuration parameter values are saved in the `ServerInit` object.
 
 Next, `main()` invokes `ServerInit` static method `updateUIAppConfig()`.  This method obtains the IP address for the machine on which it is running and then constructs URLs for HTTP and WebSocket (**ws**) connections to the machine using the local IP address along with the port and websocket name values read from the **pc2v9.ini** file.  It then saves these URLs in a file **WebContent/WTI-UI/assets/appconfig.json** where is is subsequently used by the WTI-UI project (see [[WTI-UI-Project-Implementation-Details#environments]]).
 
 Finally, `main()` invokes `WebServer.startServer()`, passing it the `ServerInit` object created above. This method creates a list of Jetty server [handlers](https://www.eclipse.org/jetty/javadoc/current/org/eclipse/jetty/server/handler/AbstractHandler.html), including
-* a `ServletContextHandler` _websocket handler_ which is initialized with WTI class `communication.WTIWebsocketMediator` as the class to which websocket connections at `ServerEndpoint("/WTISocket/{team_id}")` should be routed.
+* a `ServletContextHandler` _websocket handler_ which is initialized with WTI class `communication.WTIWebsocketMediator` as the class to which websocket requests at `ServerEndpoint("/WTISocket/{team_id}")` should be routed.
 * a `ContextHandler` _swagger handler_ which is initialized with the Web resource information found in **./WebContent/webapp**, which includes the WTI-API project Swagger interface definition JavaScript files.
 * a `ContextHandler` _webapp handler_ which is initialized with the Web resource information found in **./WebContent/WTI-UI**, which contains the assets and resources of the WTI-UI front-end project.  (Note that there is no **./WebContent/WTI-UI** folder in the WTI-API Java project; this folder structure is put into the runtime distribution by the WTI-API build process -- see [[WTI Build Package Details]] for additional information.)
-* a `ServeletContextHandler` _jersey api handler_ which 
+* a `ServletContextHandler` _jersey api handler_ which is initialized with a _Context Path_ of **/api/** and with a `ServletContainer` holding servlets for a variety of Jersey services, along with a Swagger servlet.  The net effect of this is to define the jersey api handler as a collection of servlets for handling Jersey (JAX-RS) and Swagger requests.  The jersey api handler is also initialized with a `jetty.servlet.FilterHolder` containing filtering support for [CORS}(https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
+
+`main()` then instantiates a Jetty Server listening on the specified port, sets the handler list into the Server, and starts the Server running.  The overall effect is that the Jetty server listens at the specified port for requests with the **/api/** context path and routes all such requests to the appropriate Jersey, Swagger, or websocket servlet.  
+
+The final step in `main()` is to execute `server.join()`, which has the effect of blocking until the Jetty server is terminated. 
+
+### Controllers
+...
+
+### Models
+...
+
+### Services
+...
 
 ### Websocket Message Handling
-See class `WTIWebsocketMediator`...
+Incoming websocket requests received by Jetty are routed to the `WTIWebsocketMediator` class.  This class defines four methods, each with a [Java EE Annotation](https://docs.oracle.com/javaee/7/api/javax/websocket/package-summary.html#package.description) indicating the conditions under which it is invoked:
+* **@OnOpen connect()**: this method receives the `javax.websocket.Session` and the _team-id_ associated with the newly-opened websocket and saves them in corresponding data structures.
+* **@OnMessage message()**: this method...
+* **@OnClose close()**: this method receives a `Session` and a _teamId_; it searches the current _sessions_ table for a `Session` associated with the specified _teamId_ and if such a session is found it is removed from the table.
+* **@OnWebsocketError onError()**: this method is invoked when a websocket error has occurred.  It currently just displays an error message on the console; this should be changed so that errors are logged.
+
+Various classes in the WTI-API project need to send message through websockets to remote endpoints (i.e., to a team's browser session).  This is handled by...
+
 
 
 
