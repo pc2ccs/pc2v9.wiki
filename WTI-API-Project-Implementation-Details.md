@@ -1,31 +1,37 @@
 ## Overview
 
-_WTI-API_ is a Java project, contained within the PC2v9 project, that provides the "back-end" code for the PC2v9 Web Team Interface (WTI).  The services provided by the WTI-API project are accessed by the WTI-UI project, which implements the "front-end" (browser-side) portion of the overall WTI web team interface.  
+_**WTI-API**_ is an Eclipse Java EE (Enterprise Edition) project which provides the "back-end" code for the PC2v9 [Web Team Interface (WTI)](https://github.com/pc2ccs/pc2v9/wiki/Web-Team-Interface-Implementation).  The services provided by the WTI-API project are accessed by the [WTI-UI](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details) project, which implements the "front-end" (browser-side) portion of the overall WTI web team interface.  Like the WTI-UI project, the WTI-API Java Project is housed in the **projects** folder of the **pc2v9** project.
 
-The WTI project was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge, under the direction of EWU Professor Tom Capual.  The project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
+The WTI project was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge, under the direction of EWU Professor Tom Capaul.  The project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
 
 This wiki page gives some details on the implementation of the WTI-API project, which comprises several components:
-* a [Swagger/OpenAPI](https://swagger.io/) API specification which is accessed by the WTI-UI front-end;
+* a [Swagger/OpenAPI](https://swagger.io/) API specification which defines the [REST API](https://en.wikipedia.org/wiki/Representational_state_transfer) accessible by the WTI-UI front-end;
 * a [Jetty](https://www.eclipse.org/jetty/) webserver which serves web pages (via the Swagger API) to the front-end WTI-UI project; 
-* [Jersey](https://eclipse-ee4j.github.io/jersey/), an implementation of the [JAX-RS specification](https://en.wikipedia.org/wiki/Java_API_for_RESTful_Web_Services), for handling HTTP requests made to the Jetty webserver;  
-* a set of back-end code which accesses a running PC&sup2; Server via the [[PC2v9 API]];
-* a _websockets_ package which provides support for passing messages between the WTI-UI front-end and the WTI-API back-end.
+* [Jersey](https://eclipse-ee4j.github.io/jersey/), an implementation of the [JAX-RS specification](https://en.wikipedia.org/wiki/Java_API_for_RESTful_Web_Services), for handling HTTP requests made to the Jetty webserver;
+* [Jackson](https://www.baeldung.com/jackson), a set of tools for parsing and processing [JSON](https://en.wikipedia.org/wiki/JSON);  
+* a set of back-end [_services_](#services) which listen via the [[PC2v9 API]] to a running PC&sup2; Server and forward messages via websockets from the PC&sup2; Server to the WTI-UI front-end code running in team browsers;
+* a [_websockets_](#websocket-message-handling) package which provides support for passing messages between the WTI-API back-end and the WTI-UI front-end.
 
 ## Project Environment
 
-WTI-API is implemented as a [Java EE dynamic web application](https://help.eclipse.org/2020-03/index.jsp?topic=%2Forg.eclipse.stardust.docs.wst%2Fhtml%2Fwst-integration%2Fdynamic-web-proj.html) project.  The original WTI project included the Apache Tomcat server as one of the server runtimes for the Dynamic Web Module; however, this runtime was removed after the project was completed and ported to GitHub. 
+WTI-API is implemented as a [Java EE dynamic web application](https://help.eclipse.org/2020-03/index.jsp?topic=%2Forg.eclipse.stardust.docs.wst%2Fhtml%2Fwst-integration%2Fdynamic-web-proj.html) project.  Eclipse Java EE (Enterprise Edition) Version 8 or higher is recommended when developing code for the WTI-API project. 
 
-Eclipse Java EE (Enterprise Edition) is recommended when developing code for the WTI-API project.
+The following tool versions are contained in the WTI-API project libraries:
+* Jetty - version 9.4.14 - 9.4.15
+* Swagger - version 1.5.21
+* Jackson - version 2.9.8
+* Jersey - version 2.28
+
 
 ## Top-level Project Organization
 
 The WTI-API project is organized into three primary "source code" packages:
 * **src**, which contains a folder **main** housing source for the major WTI-API components, including:
   * **config**, holding the classes used for configuring and managing the Jetty server, as well as for providing the project logging facilities
-  * **controllers**, containing ...
-  * **jerseyConfig**, which holds...
-  * **models**, containing...
-  * **services**, which holds...
+  * **controllers**, containing ... TODO
+  * **jerseyConfig**, which holds... TODO
+  * **models**, containing... TODO
+  * **services**, which holds... TODO
 * **websockets**, which houses types and classes used to support websocket communications between the WTI-UI front-end and this WTI-API back-end
 * **tests**, a collection of JUnit tests for various WTI-API components.
 
@@ -47,7 +53,7 @@ In addition, the top level of the WTI-API project contains standard Eclipse/Git 
 ## Code Details
 
 ### Startup Sequence
-The main entry point for the WTI-API web application is `config.JettyConfig.main(String[] args)`; this entry point (herein after referred to as just `main()`) is the entry point which is configured into the **WebTeamInterface-1.1.jar** manifest (and hence is what it executed when **WebTeamInterface-1.1.jar** is executed as a runnable **jar**).
+The main entry point for the WTI-API web application is `config.JettyConfig.main(String[] args)`; this entry point (herein after referred to as just `main()`) is the entry point which is configured into the **WebTeamInterface-1.1.jar** manifest (and hence is what gets executed when **WebTeamInterface-1.1.jar** is invoked as a runnable **jar**).
 
 The `main()` method creates a `ServerInit` object, which instantiates a `Logging` object for handling logging and then reads the **pc2v9.ini** file to obtain configuration parameters (such as the port number on which the Jetty server should listen for browser connections and the base name to be used for naming websockets).  These logging and configuration parameter values are saved in the `ServerInit` object.
 
@@ -57,29 +63,35 @@ Finally, `main()` invokes `WebServer.startServer()`, passing it the `ServerInit`
 * a `ServletContextHandler` _websocket handler_ which is initialized with WTI class `communication.WTIWebsocketMediator` as the class to which websocket requests at `ServerEndpoint("/WTISocket/{team_id}")` should be routed.
 * a `ContextHandler` _swagger handler_ which is initialized with the Web resource information found in **./WebContent/webapp**, which includes the WTI-API project Swagger interface definition JavaScript files.
 * a `ContextHandler` _webapp handler_ which is initialized with the Web resource information found in **./WebContent/WTI-UI**, which contains the assets and resources of the WTI-UI front-end project.  (Note that there is no **./WebContent/WTI-UI** folder in the WTI-API Java project; this folder structure is put into the runtime distribution by the WTI-API build process -- see [[WTI Build Package Details]] for additional information.)
-* a `ServletContextHandler` _jersey api handler_ which is initialized with a _Context Path_ of **/api/** and with a `ServletContainer` holding servlets for a variety of Jersey services, along with a Swagger servlet.  The net effect of this is to define the jersey api handler as a collection of servlets for handling Jersey (JAX-RS) and Swagger requests.  The jersey api handler is also initialized with a `jetty.servlet.FilterHolder` containing filtering support for [CORS}(https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
+* a `ServletContextHandler` _jersey api handler_ which is initialized with a _Context Path_ of **/api/** and with a `ServletContainer` holding servlets for a variety of Jersey services, along with a Swagger servlet.  The net effect of this is to define the jersey api handler as a collection of servlets for handling Jersey (JAX-RS) and Swagger requests.  The jersey api handler is also initialized with a `jetty.servlet.FilterHolder` containing filtering support for [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
 
-`main()` then instantiates a Jetty Server listening on the specified port, sets the handler list into the Server, and starts the Server running.  The overall effect is that the Jetty server listens at the specified port for requests with the **/api/** context path and routes all such requests to the appropriate Jersey, Swagger, or websocket servlet.  
+`startServer()` then instantiates a Jetty Server listening on the specified port, sets the handler list (created above) into the Server, and starts the Server running.  The overall effect is that the Jetty server listens at the specified port for requests having the **/api/** context path and routes all such requests to the appropriate Jersey, Swagger, or websocket servlet.  
 
-The final step in `main()` is to execute `server.join()`, which has the effect of blocking until the Jetty server is terminated. 
+The final step in `startServer()` is to execute `server.join()`, which has the effect of blocking until the Jetty server is terminated. 
 
 ### Controllers
-...
+* Abstract MainController
+  * Constructing a MainController creates two things:  a WTIWebsocket and a Logger.
+* ContestController extends MainController
+* TeamsController extends MainController
+... TODO: finish this section
 
 ### Models
-...
+... TODO: finish this section 
 
 ### Services
-...
+... TODO: finish this section
 
 ### Websocket Message Handling
+Websocket connections between the WTI-UI front-end and the WTI-API back-end are initiated during the _login_ process invoked by the WTI-UI front-end (see [WTI-UI websockets](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details#websockets)).
+
 Incoming websocket requests received by Jetty are routed to the `WTIWebsocketMediator` class.  This class defines four methods, each with a [Java EE Annotation](https://docs.oracle.com/javaee/7/api/javax/websocket/package-summary.html#package.description) indicating the conditions under which it is invoked:
 * **@OnOpen connect()**: this method receives the `javax.websocket.Session` and the _team-id_ associated with the newly-opened websocket and saves them in corresponding data structures.
-* **@OnMessage message()**: this method...
+* **@OnMessage message()**: this method... TODO: finish this section
 * **@OnClose close()**: this method receives a `Session` and a _teamId_; it searches the current _sessions_ table for a `Session` associated with the specified _teamId_ and if such a session is found it is removed from the table.
 * **@OnWebsocketError onError()**: this method is invoked when a websocket error has occurred.  It currently just displays an error message on the console; this should be changed so that errors are logged.
 
-Various classes in the WTI-API project need to send message through websockets to remote endpoints (i.e., to a team's browser session).  This is handled by...
+Various classes in the WTI-API project need to send message through websockets to remote endpoints (i.e., to a team's browser session).  This is handled by... TODO: finish this section
 
 
 
