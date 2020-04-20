@@ -1,8 +1,12 @@
 ## Overview
 
-_WTI-UI_ is a Java project, contained within the PC2v9 project, that provides the "front-end" code for the PC2v9 Web Team Interface (WTI).  WTI-UI is implemented using [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface in the form of a [_single-page app (SPA)_](https://en.wikipedia.org/wiki/Single-page_application).  This wiki page gives some details on the implementation of the WTI-UI project.  Familiarity with the basics of building single-page applications using Angular is assumed.
+_**WTI-UI**_ is an Eclipse Java project which provides the "front-end" code for the PC2v9 [Web Team Interface (WTI)](https://github.com/pc2ccs/pc2v9/wiki/Web-Team-Interface-Implementation).  The WTI-UI project utilizes services provided by the [WTI-API](https://github.com/pc2ccs/pc2v9/wiki/WTI-API-Project-Implementation-Details) project, which implements the "back-end" (server-side) portion of the overall WTI web team interface.  Like the WTI-API project, the WTI-UI Java Project is housed in the **projects** folder of the **pc2v9** project.
 
-Many of the details presented in this wiki page were taken from Ethan Holman's videos "**WTI_UI_Overview.mov**" and "**WTI_UI_Services.mov**", which can be found in the WTI-API project folder at **pc2v9/projects/WTI-API/doc/Tech Doc/**.  Ethan was the primary WTI-UI developer on the EWU student team which developed the WTI project, and his contributions are gratefully acknowledged -- along with those of the rest of the student team:  Josie Isaacson, Andrew Combs, and Danielle Frodge.
+WTI-UI is implemented using [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface in the form of a [_single-page app (SPA)_](https://en.wikipedia.org/wiki/Single-page_application).  This wiki page gives some details on the implementation of the WTI-UI project.  Familiarity with the basics of building single-page applications using Angular is necessary in order to understand many of the details of the WTI-UI implementation.
+
+The WTI project was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge, under the direction of EWU Professor Tom Capual. The project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
+
+Many of the details presented in this wiki page were taken from Ethan Holman's videos "**WTI_UI_Overview.mov**" and "**WTI_UI_Services.mov**", which can be found in the WTI-API project folder at **pc2v9/projects/WTI-API/doc/Tech Doc/**.
 
 ## Top-level Project Organization
 
