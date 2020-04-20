@@ -4,7 +4,9 @@ Prior to Version 9.7, PC&sup2; provided support for teams to use a browser to ac
 
 Since Version 9.7, PC&sup2; includes a component called the _Web Team Interface (WTI)_ which is a replacement for the EWTeam project.  The WTI includes a self-contained webserver which can be started with a single command, requires no management or access rights to a separate webserver, and requires no special configuration (although user configuration for changing certain defaults is supported). The WTI project is also sometimes referred to as the “WebTeamClient”.
 
-The WTI project was developed and contributed to the PC&sup2; code base by students at Eastern Washington University (EWU),  just like the older EWTeam project.    Both the EWTeam and WTI projects were done under the supervision of Professor Tom Capaul at EWU.   
+The WTI project was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge. Both the EWTeam and WTI projects were done under the supervision of Professor Tom Capaul at EWU.  The WTI project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
+
+   
 
 Instructions for installing and using the PC&sup2; Web Team Interface are given at [[Web Access]].  The current page focuses on the WTI implementation details.
 
