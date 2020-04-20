@@ -4,7 +4,7 @@ _**WTI-UI**_ is an Eclipse Java project which provides the "front-end" code for 
 
 WTI-UI is implemented using [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface in the form of a [_single-page app (SPA)_](https://en.wikipedia.org/wiki/Single-page_application).  This wiki page gives some details on the implementation of the WTI-UI project.  Familiarity with the basics of building single-page applications using Angular is necessary in order to understand many of the details of the WTI-UI implementation.
 
-The WTI project was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge, under the direction of EWU Professor Tom Capual. The project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
+The WTI project was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge, under the direction of EWU Professor Tom Capaul. The project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
 
 Many of the details presented in this wiki page were taken from Ethan Holman's videos "**WTI_UI_Overview.mov**" and "**WTI_UI_Services.mov**", which can be found in the WTI-API project folder at **pc2v9/projects/WTI-API/doc/Tech Doc/**.
 
