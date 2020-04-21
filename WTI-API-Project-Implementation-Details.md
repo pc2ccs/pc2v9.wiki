@@ -4,7 +4,7 @@ _**WTI-API**_ is an Eclipse Java EE (Enterprise Edition) project which provides 
 
 The WTI project was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge, under the direction of EWU Professor Tom Capaul.  The project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
 
-This wiki page gives some details on the implementation of the WTI-API project, which comprises several components:
+The WTI-API project comprises several components, including:
 * a [Swagger/OpenAPI](https://swagger.io/) API specification which defines the [REST API](https://en.wikipedia.org/wiki/Representational_state_transfer) accessible by the WTI-UI front-end;
 * a [Jetty](https://www.eclipse.org/jetty/) webserver which serves web pages (via the Swagger API) to the front-end WTI-UI project; 
 * [Jersey](https://eclipse-ee4j.github.io/jersey/), an implementation of the [JAX-RS specification](https://en.wikipedia.org/wiki/Java_API_for_RESTful_Web_Services), for handling HTTP requests made to the Jetty webserver;
@@ -14,13 +14,22 @@ This wiki page gives some details on the implementation of the WTI-API project, 
 
 ## Project Environment
 
-WTI-API is implemented as a [Java EE dynamic web application](https://help.eclipse.org/2020-03/index.jsp?topic=%2Forg.eclipse.stardust.docs.wst%2Fhtml%2Fwst-integration%2Fdynamic-web-proj.html) project.  Eclipse Java EE (Enterprise Edition) Version 8 or higher is recommended when developing code for the WTI-API project. 
+WTI-API is implemented as a [Java EE dynamic web application](https://help.eclipse.org/2020-03/index.jsp?topic=%2Forg.eclipse.stardust.docs.wst%2Fhtml%2Fwst-integration%2Fdynamic-web-proj.html) project.  Eclipse with support for Java EE (Enterprise Edition) Version 8 or higher is recommended when developing code for the WTI-API project. 
 
 The following tool versions are contained in the WTI-API project libraries:
 * Jetty - version 9.4.14 - 9.4.15
 * Swagger - version 1.5.21
 * Jackson - version 2.9.8
 * Jersey - version 2.28
+
+## Swagger/OAS API 
+
+The WTI-API project creates an Application Program Interface (API) which is accessed by the WTI-UI front-end project.  The API is documented using Swagger.  Specifically, [starting the WTI-API web team server](https://github.com/pc2ccs/pc2v9/wiki/Web-Access) (using the default settings) and then opening `http://localhost:8080/swagger` will return a Swagger web page showing the definition of the WTI-API project API endpoints.  This documents the API which the WTI-UI front-end (or any client of WTI-API) can access.  
+
+The Swagger API documentation is dynamically generated at runtime by the Swagger libraries which are attached to the project's Jetty server (see below).  Conceptually, the API is described by a file **swagger.json** (meaning, this is the file which specifies the content of the API web page displayed by opening the `http://localhost:8080/swagger` URL).  The actual **swagger.json** text can be viewed by opening `http://localhost:8080/api/swagger.json`.  
+
+Note that there is not actually any **swagger.json** file anywhere in the project.  Rather, when the Jetty server Swagger endpoints are referenced, the associated Swagger library routines scan the web app code for JAX-RS and Swagger annotations and use the resulting information to dynamically construct the Swagger API documentation.  An important characteristic of this approach is that the Swagger documentation will always be "up to date"; any changes to API endpoint code in the project will be automatically reflected in the dynamically-generated documentation.
+
 
 ## WTI-API Architecture Overview
 
@@ -31,14 +40,6 @@ The WTI-API project is organized using a [_Model-View-Controller (MVC)_](https:/
 The WTI-API startup sequence (see below) arranges that when an external client, such as the WTI-UI project, attempts to login to the WTI web team server, the server transfers control to the `login()` method of a new instance of the `TeamsController` class (thus, there is one `TeamsController` for each team login; perhaps the class would have been better named as "TeamController").  
 
 The process of instantiating a `TeamsController` includes executing the superclass (`MainController`) constructor, which creates a new `WTIWebsocket` connection between the team client and the WTI server.  
-
-## Swagger/OAS API 
-
-The WTI-API project creates an Application Program Interface (API) which is accessed by the WTI-UI front-end project.  The API is documented using Swagger.  Specifically, starting the WTI-API web team server (using the default settings) and then opening `http://localhost:8080/swagger` will return a Swagger 2.0 web page showing the definition of the WTI-API project API endpoints.  This documents the API which the WTI-UI front-end (or any client of WTI-API) can access.  
-
-The Swagger API documentation is dynamically generated at runtime by the Swagger libraries which are attached to the project's Jetty server (see below).  Conceptually, the API is described by a file **swagger.json** (meaning, this is the file which specifies the content of the API display generated by htting the `http://localhost:8080/swagger` URL).  The actual **swagger.json** text can be viewed by opening `http://localhost:8080/api/swagger.json`.  
-
-Note that there is not actually any **swagger.json** file anywhere in the project.  Rather, when the Jetty server Swagger endpoints are referenced, the associated Swagger library routines scan the web app code for JAX-RS and Swagger annotations and use the resulting information to dynamically construct the Swagger API documentation.  An important characteristic of this approach is that the Swagger documentation will always be "up to date"; any changes to API endpoint code in the project will be automatically reflected in the dynamically-generated documentation.
 
 
 ## Top-level Project Organization
