@@ -22,6 +22,14 @@ The following tool versions are contained in the WTI-API project libraries:
 * Jackson - version 2.9.8
 * Jersey - version 2.28
 
+## WTI-API Architecture Overview
+
+The WTI-API project is organized using a [_Model-View-Controller (MVC)_](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture. Conceptually the top-level controller is the class `MainController`.  However, `MainController` is abstract; it has two concrete subclasses `TeamsController` and `ContestController`.  
+
+The WTI-API startup sequence (see below) arranges that when an external client, such as the WTI-UI project, attempts to login to the WTI web team server, the server transfers control to the `login()` method of a new instance of the `TeamsController` class (thus, there is one `TeamsController` for each team login; perhaps the class would have been better named as "TeamController").  
+
+The process of instantiating a `TeamsController` includes executing the superclass (`MainController`) constructor, which creates a new `WTIWebsocket` connection between the team client and the WTI server.  
+
 
 ## Top-level Project Organization
 
@@ -50,6 +58,7 @@ The top-level project also contains the following:
 In addition, the top level of the WTI-API project contains standard Eclipse/Git files such as **.classpath**, **.project**, and **.gitignore**.  It also contains the **buildWTI.xml** and **packageWTI.xml** files used for building the project, along with the **pc2v9.ini** file used to initialize the project at runtime.  The **readme.md** file that accompanied the original EWU project is also included, although it is likely out of date.
 
 
+ 
 ## Code Details
 
 ### Startup Sequence
@@ -59,17 +68,28 @@ The `main()` method creates a `ServerInit` object, which instantiates a `Logging
 
 Next, `main()` invokes `ServerInit` static method `updateUIAppConfig()`.  This method obtains the IP address for the machine on which it is running and then constructs URLs for HTTP and WebSocket (**ws**) connections to the machine using the local IP address along with the port and websocket name values read from the **pc2v9.ini** file.  It then saves these URLs in a file **WebContent/WTI-UI/assets/appconfig.json** where is is subsequently used by the WTI-UI project (see [[WTI-UI-Project-Implementation-Details#environments]]).
 
-Finally, `main()` invokes `WebServer.startServer()`, passing it the `ServerInit` object created above. This method creates a list of Jetty server [handlers](https://www.eclipse.org/jetty/javadoc/current/org/eclipse/jetty/server/handler/AbstractHandler.html), including
+Finally, `main()` invokes `WebServer.startServer()`, passing it the `ServerInit` object created above. This method creates a list of Jetty [handlers](https://www.eclipse.org/jetty/documentation/current/embedding-jetty.html#_using_handlers), including
 * a `ServletContextHandler` _websocket handler_ which is initialized with WTI class `communication.WTIWebsocketMediator` as the class to which websocket requests at `ServerEndpoint("/WTISocket/{team_id}")` should be routed.
 * a `ContextHandler` _swagger handler_ which is initialized with the Web resource information found in **./WebContent/webapp**, which includes the WTI-API project Swagger interface definition JavaScript files.
 * a `ContextHandler` _webapp handler_ which is initialized with the Web resource information found in **./WebContent/WTI-UI**, which contains the assets and resources of the WTI-UI front-end project.  (Note that there is no **./WebContent/WTI-UI** folder in the WTI-API Java project; this folder structure is put into the runtime distribution by the WTI-API build process -- see [[WTI Build Package Details]] for additional information.)
-* a `ServletContextHandler` _jersey api handler_ which is initialized with a _Context Path_ of **/api/** and with a `ServletContainer` holding servlets for a variety of Jersey services, along with a Swagger servlet.  The net effect of this is to define the jersey api handler as a collection of servlets for handling Jersey (JAX-RS) and Swagger requests.  The jersey api handler is also initialized with a `jetty.servlet.FilterHolder` containing filtering support for [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
+* a `ServletContextHandler` _jersey api handler_ which is initialized with a _Context Path_ of **/api** and with a `ServletContainer` holding a variety of service provider class names.  The service providers in the _jersey api handler_ include:
+  * the following classes which map to the path ***/**:
+    * `org.glassfish.jersey.jackson.internal.jackson.jaxrs.json.JacksonJaxbJsonProvider`
+    * `org.glassfish.jersey.jackson.JacksonFeature`
+    * the WTI `TeamsController`
+    * the WTI `ContestController`
+  * the class `DefaultJaxrsConfig.class` which maps to the path **/swagger-core**
+  * a `jetty.servlet.FilterHolder` containing filtering support for [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
 
-`startServer()` then instantiates a Jetty Server listening on the specified port, sets the handler list (created above) into the Server, and starts the Server running.  The overall effect is that the Jetty server listens at the specified port for requests having the **/api/** context path and routes all such requests to the appropriate Jersey, Swagger, or websocket servlet.  
+The net effect of the above is to define a list of handlers for the various WTI end-points.
+
+`startServer()` then instantiates a Jetty Server listening on the specified port, sets the handler list into the Server, and starts the Server running.  The overall effect is that the Jetty server listens at the specified port for requests having the **/api/** context path and routes all such requests to the appropriate Jersey, Swagger, or websocket servlet.  
 
 The final step in `startServer()` is to execute `server.join()`, which has the effect of blocking until the Jetty server is terminated. 
 
 ### Controllers
+
+The WTI-API project is 
 * Abstract MainController
   * Constructing a MainController creates two things:  a WTIWebsocket and a Logger.
 * ContestController extends MainController
