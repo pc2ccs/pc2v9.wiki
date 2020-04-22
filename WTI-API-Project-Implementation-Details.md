@@ -37,7 +37,7 @@ Note that there is not actually any **swagger.json** file anywhere in the projec
 
 The WTI-API project is organized using a [_Model-View-Controller (MVC)_](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture. The WTI-API startup sequence (see below) arranges that when an external client (such as the WTI-UI project) references the **/teams/login** endpoint in the WTI web team server, the server transfers control to the `login()` method of a new instance of the `TeamsController` class (thus, there is one `TeamsController` for each team login; perhaps the class would have been better named as "TeamController").  
 
-TODO:  figure out whether it's true that there is a separate controller for each team.  On the one hand, the "connections" hashmap holding the pc2 server connections is static (hence, class-wide) in MainController -- so why would there need to be separate controllers?  On the other hand, the "client" field holding the wtiwebsocket is ALSO static -- so if there was only one controller wouldn't each new websocket overwrite the previous one?   (It _appears_ that once the MainController constructor creates the WTIWebsocket and saves it in the (static) "client" field, the TeamController subclass immediately passes "client" to method `subscription()`, where the client reference is then copied into several new Service instances. It's not clear whether the actual static client field value is ever needed again before it is overwritten by the next login; so perhaps the cached references in those Service objects make it unnecessary to worry about "client" being overwritten.  Except that this seems like pretty poor coding...)   The real question is:  how does Jersey handle the mapping to the `login()` method -- does it instantiate a new TeamController on each connection, or not?
+TODO:  figure out whether it's true that there is a separate controller for each team.  The real question is:  how does Jersey handle the mapping to the `login()` method -- does it instantiate a new TeamController on each connection, or not?
 
 Constructing a `TeamsController` includes creation of a new websocket connection between the team client and the WTI server. The controller's `login()` method then creates a connection to a running PC&sup2; server and logs in to the PC&sup2; system via the [[PC2V9 API]], using the credentials provided by the team. The controller saves the websocket and PC2 Server connection information for subsequent use.
 
@@ -52,15 +52,13 @@ When one of the WTI-API _service classes_ registered as a contest listener with 
 Note that how the client deals with the message is up to the client code, but typically (for example in the case of the WTI-UI client code) it examines the message data then makes a call to the appropriate WTI-API endpoint to obtain additional information related to the message.  For example, a "run XX has been judged" message sent to the client's websocket will cause the WTI-UI client code to request runs from the WTI-API **/teams/run** endpoint, search through the returned runs for the specified run XX, and display the updated status of run XX to the team.  (See [WTI-UI Websocket Messages](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details#websocket-messages) for further details.)
 
 
-  
-
-
 ## Top-level Project Organization
 
 The WTI-API project is organized into three primary "source code" packages:
-* **src**, which contains a folder **main** housing source for the major WTI-API components, including:
+* **src**, which contains a folder **main** housing source for the major WTI-API components, including the following subfolders:
   * **config**, holding the classes used for configuring and managing the Jetty server, as well as for providing the project logging facilities
-  * **controllers**, containing ... TODO
+  * **controllers**, containing an abstract `MainController` class and its two concrete subclasses `TeamsController` and `ContestController`.  
+  * **emptyObjs**, comprised of empty "template" classes for `IProblem` and `ILanguage` implementations.
   * **jerseyConfig**, which holds... TODO
   * **models**, containing... TODO
   * **services**, which holds _callback service routines_ which are invoked by the PC&sup2; server (via the [[PC2v9 API]]. ... TODO: add more detail?
@@ -113,7 +111,14 @@ The final step in `startServer()` is to execute `server.join()`, which has the e
 
 ### Controllers
 
+_Controllers_ are classes which implement the "controller" function in the MVC architecture.  
+
 Conceptually the top-level controller is the class `MainController`.  However, `MainController` is abstract; it has two concrete subclasses `TeamsController` and `ContestController`.
+
+`TeamsController` acts as the MVC controller for functions related to individual teams, such as login/logout, run submission, and clarification submission.  `ContestController` is the MVC controller for operations related to fetching information about the contest itself, such as languages, problems, judgement types, and contest state. 
+`MainController` contains the features shared between the two types of concrete controllers -- for example, a HashMap mapping team ids to their PC&sup2; server connection sessions.
+
+HTTP requests on WTI-API endpoints are routed to either the `TeamsController` or the `ContestController` based on whether the endpoint represents a team-specific request or a contest-information request.
 
 The process of instantiating a `TeamsController` includes executing the superclass (`MainController`) constructor, which creates a new `WTIWebsocket` connection between the team client and the WTI server.  
 
@@ -132,6 +137,9 @@ TeamsController registers _listeners_ with the PC&sup2; server using the followi
 		teamCon.addContestConfigurationUpdateListener(new ConfigurationService(teamId, client));
 	}
 ```
+
+On the one hand, the "connections" hashmap holding the pc2 server connections is static (hence, class-wide) in MainController -- so why would there need to be separate controllers?  On the other hand, the "client" field holding the wtiwebsocket is ALSO static -- so if there was only one controller wouldn't each new websocket overwrite the previous one?   (It _appears_ that once the MainController constructor creates the WTIWebsocket and saves it in the (static) "client" field, the TeamController subclass immediately passes "client" to method `subscription()`, where the client reference is then copied into several new Service instances. It's not clear whether the actual static client field value is ever needed again before it is overwritten by the next login; so perhaps the cached references in those Service objects make it unnecessary to worry about "client" being overwritten.  Except that this seems like pretty poor coding...)   
+
 ... TODO: finish this section
 
 ### Models
