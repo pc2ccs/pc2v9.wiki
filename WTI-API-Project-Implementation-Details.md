@@ -94,13 +94,13 @@ Finally, `main()` invokes `WebServer.startServer()`, passing it the `ServerInit`
 * a `ServletContextHandler` _websocket handler_ which is initialized with WTI class `communication.WTIWebsocketMediator` as the class to which websocket requests at `ServerEndpoint("/WTISocket/{team_id}")` should be routed.
 * a `ContextHandler` _swagger handler_ which is initialized with the Web resource information found in **./WebContent/webapp**, which includes the WTI-API project Swagger interface definition JavaScript files.
 * a `ContextHandler` _webapp handler_ which is initialized with the Web resource information found in **./WebContent/WTI-UI**, which contains the assets and resources of the WTI-UI front-end project.  (Note that there is no **./WebContent/WTI-UI** folder in the WTI-API Java project; this folder structure is put into the runtime distribution by the WTI-API build process -- see [[WTI Build Package Details]] for additional information.)
-* a `ServletContextHandler` _jersey api handler_ which is initialized with a _Context Path_ of **/api** and with a `ServletContainer` holding a variety of service provider class names.  The service providers in the _jersey api handler_ include:
-  * the following classes which map to the path ***/**:
+* a `ServletContextHandler` _jersey api handler_ which is initialized with a _Context Path_ of **/api** and with a set of `Servlets` including:
+  * a `ServletContainer` holding a variety of service provider class names (places where Jersey should look for resources implementing path endpoints).  The service providers in the `ServletContainer` include the following classes which map to the path **/***:
     * `org.glassfish.jersey.jackson.internal.jackson.jaxrs.json.JacksonJaxbJsonProvider`
     * `org.glassfish.jersey.jackson.JacksonFeature`
     * the WTI `TeamsController`
     * the WTI `ContestController`
-  * the class `DefaultJaxrsConfig.class` which maps to the path **/swagger-core**
+  * a `Servlet` containing the Swagger class `DefaultJaxrsConfig` which maps to the path **/swagger-core**
   * a `jetty.servlet.FilterHolder` containing filtering support for [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
 
 The net effect of the above is to define a list of handlers for the various WTI end-points.
