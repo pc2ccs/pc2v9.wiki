@@ -13,7 +13,7 @@ Many of the details presented in this wiki page were taken from Ethan Holman's v
 WTI-UI is an "Angular application"; most of the code for WTI-UI is written in [**TypeScript**](https://www.typescriptlang.org/) and contained under a top-level project folder named **src** (see below). The WTI-UI project also contains the following additional top-level folders:
 * **Web App Libraries**, a link to a library of **.jar** files _in the separate **WTI-API** project_.
 * **.vscode**, a holdover from the original VSCode implementation of the EWU WebTeamClient project (from which the WTI project was extracted).
-* **e2e**, a folder containing an _end-to-end unit test_ of the WTI-UI project based on [Protractor](https://www.protractortest.org/), an end-to-end unit test scripting framework for Angular applications.
+* **e2e**, a folder containing an _end-to-end unit test_ of the WTI-UI project based on [Protractor](https://www.protractortest.org/), an end-to-end unit test scripting framework for Angular applications. Note that in order to run the **e2e** test it is necessary to install Protractor (see the above link for further information).
 * **Final EWU Student Documentation**, the complete set of documentation delivered at the end of their project by the EWU students who implemented the initial version of the Web Team Interface.
 
 The WTI-UI project may also contain the following folders:
