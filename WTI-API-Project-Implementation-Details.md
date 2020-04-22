@@ -111,6 +111,7 @@ The final step in `startServer()` is to execute `server.join()`, which has the e
 
 ### Controllers
 
+#### Controller Organization
 _Controllers_ are classes which implement the "controller" function in the MVC architecture.  Conceptually the top-level controller is the class `MainController`.  However, `MainController` is abstract; it has two concrete subclasses `TeamsController` and `ContestController`.
 
 `TeamsController` acts as the MVC controller for functions related to individual teams, such as login/logout, run submission, and clarification submission.  `ContestController` is the MVC controller for operations related to fetching information about the contest itself, such as languages, problems, judgement types, and contest state. 
@@ -121,7 +122,26 @@ Because this HashMap is static it is shared between all instances of the (concre
 
 (Note: it appears that a **new** `logger` is created each time a `MainController` is instantiated (meaning, each time a `TeamsController` or `ContestController` is instantiated).  Since `logger` is static, this appears to mean each new controller is overwriting the previous logger instance if `TeamsController` or `ContestController` is instantiated more than once.  This needs to be investigated further in the code...)
 
-HTTP requests on WTI-API endpoints are routed to either the `TeamsController` or the `ContestController` based on whether the endpoint represents a team-specific request or a contest-information request.
+The `TeamsController` class is annotated with `@Path("teams")`, which means that HTTP references to paths beginning with **/api/teams** are routed to a `TeamsController` object.  Similarly,  the `@Path("contest")` annotation on the `ContestController` class causes references to paths beginning with **/api/contest** to be routed to a `ContestController` object.  (Note:  the more conventional notation for these annotations would be `@Path("/teams")` and `@Path("/contest")`; the existing code works because the Jersey _context path_ is initialized to **/api/** -- i.e., with a trailing slash.)
+
+Certain _methods_ within `TeamsController` and `ContestController` are also annotated with `@GET` or `@POST` annotations and with `@Path` annotations (for example method `TeamsController.login()` has the annotations `@POST` and `@Path("/login")`; method `ContestController.languages()` has the annotations `@GET` and `@Path("/languages")`).  These annotations make these methods what are sometimes called _"sub-resources"_, and they act as expected:  an HTTP reference to a path with the corresponding value transfers to the corresponding method (for example, an HTTP POST specifying path **/api/teams/login** transfers to the `TeamsController.login()` method; an HTTP GET specifying path **/api/contest/languages** transfers to the `ContestController.languages()` method).
+
+Certain controller methods also have additional annotations.  For example, the `TeamsController.login()` method is annotated thusly:
+
+``` java
+	@ApiOperation(value = "User login",
+	notes = "Creates a new session to WTI API. Once successfully created, users have access to all of WTI featues available within system.",
+	response = LoginRequestModel.class,  //should this be LoginResponseModel ??
+	responseContainer = "List")
+	@ApiResponses({
+		@ApiResponse(code = 200, message = "Returned if the login is valid", response = LoginResponseModel.class), 
+		@ApiResponse(code = 401, message = "Returned if invalid credentials are supplied", response = ServerErrorResponseModel.class)
+	})
+```
+
+Annotations of this type are [Swagger annotations](https://github.com/swagger-api/swagger-core/wiki/Annotations-1.5.X).  They allow the Swagger libraries embedded within the WIT-API project to detect the methods that constitute the _Swagger API_ defined by the project.
+
+#### Controller Details
 
 The process of instantiating a `TeamsController` includes executing the abstract superclass (`MainController`) constructor, which creates a new `WTIWebsocket` connection between the team client and the WTI server.  This websocket is subsequently stored in each of the service objects (found in the **services** package) which is created during execution of the `login()` method in the `TeamsController`.  
 
