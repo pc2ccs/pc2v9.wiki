@@ -37,7 +37,7 @@ Note that there is not actually any **swagger.json** file anywhere in the projec
 
 The WTI-API project is organized using a [_Model-View-Controller (MVC)_](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture. The WTI-API startup sequence (see below) arranges that when an external client (such as the WTI-UI project) references the **/teams/login** endpoint in the WTI web team server, the server transfers control to the `login()` method of a new instance of the `TeamsController` class (thus, there is one `TeamsController` for each team login; perhaps the class would have been better named as "TeamController").  
 
-TODO:  figure out whether it's true that there is a separate controller for each team.  The real question is:  how does Jersey handle the mapping to the `login()` method -- does it instantiate a new TeamController on each connection, or not?
+TODO:  figure out whether it's true that there is a separate controller for each team login (and if not, update the preceding paragraph).  The real question is:  how does Jersey handle the mapping to the `login()` method -- does it instantiate a new TeamController on each connection, or not?
 
 Constructing a `TeamsController` includes creation of a new websocket connection between the team client and the WTI server. The controller's `login()` method then creates a connection to a running PC&sup2; server and logs in to the PC&sup2; system via the [[PC2V9 API]], using the credentials provided by the team. The controller saves the websocket and PC2 Server connection information for subsequent use.
 
@@ -47,7 +47,7 @@ Once the login sequence has completed, the controller returns a response to the 
 
 The startup sequence (again, see below) also arranges that when a team subsequently makes a POST to an API endpoint such as **/teams/run** (to submit a run) or to **/teams/clarification** (to submit a clarification request), such references transfer to the appropriate `TeamsController` method (e.g. `submitRun()` or `submitClarification()`). These methods use the provided key to look up the team's connection to the PC&sup2; server and then invoke the corresponding PC&sup2; server method via the PC2v9 API. 
 
-When one of the WTI-API _service classes_ registered as a contest listener with the PC&sup2; server receives a callback from the server, it constructs a message identifying the type of callback (e.g. "run XX has been judged" or "clarification YY has been answered") and sends that message to the team client via the corresponding websocket.  
+When one of the WTI-API _service classes_ registered as a contest listener with the PC&sup2; server receives a callback from the PC&sup2; server, it constructs a message identifying the type of callback (e.g. "run XX has been judged" or "clarification YY has been answered") and sends that message to the team client via the corresponding websocket.  
 
 Note that how the client deals with the message is up to the client code, but typically (for example in the case of the WTI-UI client code) it examines the message data then makes a call to the appropriate WTI-API endpoint to obtain additional information related to the message.  For example, a "run XX has been judged" message sent to the client's websocket will cause the WTI-UI client code to request runs from the WTI-API **/teams/run** endpoint, search through the returned runs for the specified run XX, and display the updated status of run XX to the team.  (See [WTI-UI Websocket Messages](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details#websocket-messages) for further details.)
 
@@ -59,9 +59,9 @@ The WTI-API project is organized into three primary "source code" packages:
   * **config**, holding the classes used for configuring and managing the Jetty server, as well as for providing the project logging facilities
   * **controllers**, containing an abstract `MainController` class and its two concrete subclasses `TeamsController` and `ContestController`.  
   * **emptyObjs**, comprised of empty "template" classes for `IProblem` and `ILanguage` implementations.
-  * **jerseyConfig**, which holds... TODO
-  * **models**, containing... TODO
-  * **services**, which holds _callback service routines_ which are invoked by the PC&sup2; server (via the [[PC2v9 API]]. ... TODO: add more detail?
+  * **jerseyConfig**, which holds classes to handle exceptions which occur in Jersey when using Jackson to perform JSON mapping.
+  * **models**, containing descriptions of the model objects (the data types) which make up the model components manipulated by the controllers in the MVC architecture.
+  * **services**, which holds _callback service routines_ which are invoked by the PC&sup2; server (via the [[PC2v9 API]] and which send messages via websockets to the team clients.
 * **websockets**, which houses types and classes used to support websocket communications between the WTI-UI front-end and this WTI-API back-end
 * **tests**, a collection of JUnit tests for various WTI-API components.
 
@@ -111,23 +111,21 @@ The final step in `startServer()` is to execute `server.join()`, which has the e
 
 ### Controllers
 
-_Controllers_ are classes which implement the "controller" function in the MVC architecture.  
-
-Conceptually the top-level controller is the class `MainController`.  However, `MainController` is abstract; it has two concrete subclasses `TeamsController` and `ContestController`.
+_Controllers_ are classes which implement the "controller" function in the MVC architecture.  Conceptually the top-level controller is the class `MainController`.  However, `MainController` is abstract; it has two concrete subclasses `TeamsController` and `ContestController`.
 
 `TeamsController` acts as the MVC controller for functions related to individual teams, such as login/logout, run submission, and clarification submission.  `ContestController` is the MVC controller for operations related to fetching information about the contest itself, such as languages, problems, judgement types, and contest state. 
-`MainController` contains the features shared between the two types of concrete controllers -- for example, a HashMap mapping team ids to their PC&sup2; server connection sessions.
+`MainController` contains the features shared between the two types of concrete controllers -- for example, a HashMap mapping team ids to their PC&sup2; server connection sessions.  "Team ids" are `UUID`s which are unique for each team.
+Because this HashMap is static it is shared between all instances of the (concrete subclasses of) `MainController`.
+
+`MainController` also contains two other static fields: `client` and `logger`.  Both of these are initialized by `MainController`'s constructor (meaning, whenever a concrete subclass is instantiated).  `logger`is initialized with a new `config.Logging` object (which uses a `java.util.logging.Logger` object to handle logging). `client` is initialized with with a new `WTIWebsocket`, which is the server-side websocket connection point accessed by clients when they construct websocket connections to the WTI-API web team server.
+
+(Note: it appears that a **new** `logger` is created each time a `MainController` is instantiated (meaning, each time a `TeamsController` or `ContestController` is instantiated).  Since `logger` is static, this appears to mean each new controller is overwriting the previous logger instance if `TeamsController` or `ContestController` is instantiated more than once.  This needs to be investigated further in the code...)
 
 HTTP requests on WTI-API endpoints are routed to either the `TeamsController` or the `ContestController` based on whether the endpoint represents a team-specific request or a contest-information request.
 
-The process of instantiating a `TeamsController` includes executing the superclass (`MainController`) constructor, which creates a new `WTIWebsocket` connection between the team client and the WTI server.  
+The process of instantiating a `TeamsController` includes executing the abstract superclass (`MainController`) constructor, which creates a new `WTIWebsocket` connection between the team client and the WTI server.  This websocket is subsequently stored in each of the service objects (found in the **services** package) which is created during execution of the `login()` method in the `TeamsController`.  
 
-* Abstract MainController
-  * Constructing a MainController creates two things:  a WTIWebsocket and a Logger.
-* ContestController extends MainController
-* TeamsController extends MainController
-
-TeamsController registers _listeners_ with the PC&sup2; server using the following method:
+TeamsController registers _listeners_ with the PC&sup2; server using the following method (found in the `MainController` parent class).  Parameter _teamCon_ is the `IContest` object representing the PC2 contest, while _teamId_ is the unique UUID associated by the `login()` method with each logged-in team.  _client_ is the websocket connection which each service used to send messages to the team client.
 
 ```java
 	protected void subscription(Contest teamCon, String teamId) {
@@ -137,32 +135,22 @@ TeamsController registers _listeners_ with the PC&sup2; server using the followi
 		teamCon.addContestConfigurationUpdateListener(new ConfigurationService(teamId, client));
 	}
 ```
-
-On the one hand, the "connections" hashmap holding the pc2 server connections is static (hence, class-wide) in MainController -- so why would there need to be separate controllers?  On the other hand, the "client" field holding the wtiwebsocket is ALSO static -- so if there was only one controller wouldn't each new websocket overwrite the previous one?   (It _appears_ that once the MainController constructor creates the WTIWebsocket and saves it in the (static) "client" field, the TeamController subclass immediately passes "client" to method `subscription()`, where the client reference is then copied into several new Service instances. It's not clear whether the actual static client field value is ever needed again before it is overwritten by the next login; so perhaps the cached references in those Service objects make it unnecessary to worry about "client" being overwritten.  Except that this seems like pretty poor coding...)   
-
-... TODO: finish this section
-
-### Models
-... TODO: finish this section 
+The effect of this is to connect a listener for each kind of service to the PC&sup2; server; when the PC&sup2; server calls back to the service listener that service uses the "client" websocket to forward a corresponding message to the team client.
 
 ### Services
-... TODO: finish this section
+
+The **services** package primarily contains classes for handling callbacks received from the PC&sup2; server. Each of these service classes (`ClarificationService`, `ConfigurationService`, `RunsService`, and `TestRunService`) essentially does the same thing:  construct a JSON message containing information received from the PC&sup2; server and send that message to the client via the client websocket.
+
+The **services** package also contains a utility class `FileService` which is used by the `TeamsController` to map files between the WTI-API data model `File` type and the file representations used in PC&sup2;.
 
 ### Websocket Message Handling
 Websocket connections between the WTI-UI front-end and the WTI-API back-end are initiated during the _login_ process invoked by the WTI-UI front-end (see [WTI-UI websockets](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details#websockets)).
 
 Incoming websocket requests received by Jetty are routed to the `WTIWebsocketMediator` class.  This class defines four methods, each with a [Java EE Annotation](https://docs.oracle.com/javaee/7/api/javax/websocket/package-summary.html#package.description) indicating the conditions under which it is invoked:
-* **@OnOpen connect()**: this method receives the `javax.websocket.Session` and the _team-id_ associated with the newly-opened websocket and saves them in corresponding data structures.
-* **@OnMessage message()**: this method... TODO: finish this section
+* **@OnOpen connect()**: this method receives the `javax.websocket.Session` and the _team-id_ associated with the newly-opened websocket and saves them in a global (static) table (actually, a `Set`) named `sessions`.
+* **@OnMessage message()**: this method receives a `Session`, a String _message_, and a _teamId_; it formats the message as a JSON object, looks in the `sessions` table for a websocket session associated with the specified team, and sends the message to the team's websocket.
 * **@OnClose close()**: this method receives a `Session` and a _teamId_; it searches the current _sessions_ table for a `Session` associated with the specified _teamId_ and if such a session is found it is removed from the table.
 * **@OnWebsocketError onError()**: this method is invoked when a websocket error has occurred.  It currently just displays an error message on the console; this should be changed so that errors are logged.
-
-Various classes in the WTI-API project need to send message through websockets to remote endpoints (i.e., to a team's browser session).  This is handled by... TODO: finish this section
-
-
-
-
- 
 
 
 ## See Also
