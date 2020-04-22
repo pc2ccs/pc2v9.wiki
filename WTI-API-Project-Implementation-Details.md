@@ -55,7 +55,7 @@ Note that how the client deals with the message is up to the client code, but ty
 ## Top-level Project Organization
 
 The WTI-API project is organized into three primary "source code" packages:
-* **src**, which contains a folder **main** housing source for the major WTI-API components, including the following subfolders:
+* **src**, which contains a folder **main** housing source for the major WTI-API components, organized into the following subfolders:
   * **config**, holding the classes used for configuring and managing the Jetty server, as well as for providing the project logging facilities
   * **controllers**, containing an abstract `MainController` class and its two concrete subclasses `TeamsController` and `ContestController`.  
   * **emptyObjs**, comprised of empty "template" classes for `IProblem` and `ILanguage` implementations.
