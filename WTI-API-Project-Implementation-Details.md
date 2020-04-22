@@ -70,7 +70,7 @@ The top-level project also contains the following:
 * a set of libraries holding library packages used by both the WTI-API front-end and the WTI-UI back-end projects.
 * **build** and **dist** folders used during the WTI-API build process for creating distributable versions of the project.  (Note that **build** and/or **dist** may be empty, depending on whether and how the WTI-API project has been _built_ on the current system.  See [[WTI Build Package Details]] for additional information).
 * **demo**, a folder holding the final "demo" version of the WTI project by the EWU student team (which may still be relevant because it may include efforts at demoing the not-completed support for _Test Runs_ in the WTI system).
-* **doc**, a folder containing both the current WTI project documentation and the set of documentation developed by the EWU students during their project.
+* **doc**, a folder containing both the current WTI project documentation and the set of documentation developed by the EWU students during their project.  The **doc/User Manual** folder contains current user-level documentation.  Note however that the content in the **doc/Tech Docs** folder is (mostly) documentation from the original EWU student project and is out of date with respect to the current state of the project.
 * **scripts**, holding the Windows and Unix scripts used to start the WTI web team server.
 * **testfiles**, which contains a collection of "HelloWorld" programs in several languages used for testing the WTI system.
 * **WebContent**, a folder holding the "dynamic web content" for the WTI project. This includes the following sub-folders:
