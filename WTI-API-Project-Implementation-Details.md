@@ -35,9 +35,7 @@ Note that there is not actually any **swagger.json** file anywhere in the projec
 
 ## WTI-API Architecture Overview
 
-The WTI-API project is organized using a [_Model-View-Controller (MVC)_](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture. The WTI-API startup sequence (see below) arranges that when an external client (such as the WTI-UI project) references the **/teams/login** endpoint in the WTI web team server, the server transfers control to the `login()` method of a new instance of the `TeamsController` class (thus, there is one `TeamsController` for each team login; perhaps the class would have been better named as "TeamController").  
-
-TODO:  figure out whether it's true that there is a separate controller for each team login (and if not, update the preceding paragraph).  The real question is:  how does Jersey handle the mapping to the `login()` method -- does it instantiate a new TeamController on each connection, or not?
+The WTI-API project is organized using a [_Model-View-Controller (MVC)_](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture. The WTI-API startup sequence (see below) arranges that when an external client (such as the WTI-UI project) references the **/api/teams/login** endpoint in the WTI web team server, the server transfers control to the `login()` method of the `TeamsController` class.  
 
 Constructing a `TeamsController` includes creation of a new websocket connection between the team client and the WTI server. The controller's `login()` method then creates a connection to a running PC&sup2; server and logs in to the PC&sup2; system via the [[PC2V9 API]], using the credentials provided by the team. The controller saves the websocket and PC2 Server connection information for subsequent use.
 
@@ -105,7 +103,7 @@ Finally, `main()` invokes `WebServer.startServer()`, passing it the `ServerInit`
 
 The net effect of the above is to define a list of handlers for the various WTI end-points.
 
-`startServer()` then instantiates a Jetty Server listening on the specified port, sets the handler list into the Server, and starts the Server running.  The overall effect is that the Jetty server listens at the specified port for requests having the **/api/** context path and routes all such requests to the appropriate Jersey, Swagger, or websocket servlet.  
+`startServer()` then instantiates a Jetty Server listening on the specified port, sets the handler list into the Server, and starts the Server running.  The overall effect is that the Jetty server listens at the specified port for requests having the **/api** context path and routes all such requests to the appropriate Jersey, Swagger, or websocket servlet.  
 
 The final step in `startServer()` is to execute `server.join()`, which has the effect of blocking until the Jetty server is terminated. 
 
@@ -122,7 +120,7 @@ Because this HashMap is static it is shared between all instances of the (concre
 
 (Note: it appears that a **new** `logger` is created each time a `MainController` is instantiated (meaning, each time a `TeamsController` or `ContestController` is instantiated).  Since `logger` is static, this appears to mean each new controller is overwriting the previous logger instance if `TeamsController` or `ContestController` is instantiated more than once.  This needs to be investigated further in the code...)
 
-The `TeamsController` class is annotated with `@Path("teams")`, which means that HTTP references to paths beginning with **/api/teams** are routed to a `TeamsController` object.  Similarly,  the `@Path("contest")` annotation on the `ContestController` class causes references to paths beginning with **/api/contest** to be routed to a `ContestController` object.  (Note:  the more conventional notation for these annotations would be `@Path("/teams")` and `@Path("/contest")`; the existing code works because the Jersey _context path_ is initialized to **/api/** -- i.e., with a trailing slash.)
+The `TeamsController` class is annotated with `@Path("/teams")`, which means that HTTP references to paths beginning with **/api/teams** are routed to a `TeamsController` object.  Similarly,  the `@Path("/contest")` annotation on the `ContestController` class causes references to paths beginning with **/api/contest** to be routed to a `ContestController` object.  
 
 Certain _methods_ within `TeamsController` and `ContestController` are also annotated with `@GET` or `@POST` annotations and with `@Path` annotations (for example method `TeamsController.login()` has the annotations `@POST` and `@Path("/login")`; method `ContestController.languages()` has the annotations `@GET` and `@Path("/languages")`).  These annotations make these methods what are sometimes called _"sub-resources"_, and they act as expected:  an HTTP reference to a path with the corresponding value transfers to the corresponding method (for example, an HTTP POST specifying path **/api/teams/login** transfers to the `TeamsController.login()` method; an HTTP GET specifying path **/api/contest/languages** transfers to the `ContestController.languages()` method).
 
