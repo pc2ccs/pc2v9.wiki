@@ -170,6 +170,30 @@ Incoming websocket requests received by Jetty are routed to the `WTIWebsocketMed
 * **@OnClose close()**: this method receives a `Session` and a _teamId_; it searches the current _sessions_ table for a `Session` associated with the specified _teamId_ and if such a session is found it is removed from the table.
 * **@OnWebsocketError onError()**: this method is invoked when a websocket error has occurred.  It currently just displays an error message on the console; this should be changed so that errors are logged.
 
+### JUnits
+
+The WTI-API project contains a number of JUnits, found in the **WTI-API/test** folder.  The JUnit tests fall into two categories, each contained in the corresponding folder under **test**:
+* **controllers** -- tests for checking the `ContestController` and `TeamsController` classes.
+* **websockets** -- tests for verifying proper operation of websocket communication between the WTI server and clients.
+
+In addition, the **test** folder contains the following:
+* **utils**, a set of _controller injection_ classes which are used by the **controllers** JUnit tests (see below).
+* **suites**, which defines a suite of tests to be run using the [JUnit4 Suite](https://junit.org/junit4/javadoc/latest/org/junit/runners/Suite.html) capability.  (It's not clear why the defined suite contains only tests that are _also_ run as part of the **controllers** tests; you'd have to ask the original EWU student project implementers...)
+
+#### Controller Injection in JUnit Tests
+
+One of the difficulties with running JUnit tests for the WTI-API project is that nearly all WTI-API functions require access to a running PC&sup2; server.  This means that in order to run JUnit tests it would normally be necessary to first start up a PC&sup2; server with a fully-configured contest.
+
+To avoid this, the WTI-API JUnit tests create a _**mock**_ PC&sup2; server connection, using [Mockito](https://site.mockito.org/).  The ``setup()`` method in each `ContestController` JUnit test constructs a `ContestControllerInjection` object which contains a Mockito mock PC&sup2; server connection and includes a set of Mockito mock contest classes (for example, an `ILanguage` object, an `IProblems` object, and all of the other classes which a `ServerConnection` would need to access in a real PC&sup2; contest).  
+
+This `ContestControllerInjection` object is then "injected" (using Java [Reflection](https://www.oracle.com/technical-resources/articles/java/javareflection.html)) by the `setup()` method into the `ContestController` which will be invoked by the JUnit test methods which run following `setup()`.  (More accurately, it is injected into the `MainController` class which is the parent class of `ContestController`.)  Each JUnit test which is testing some function of the `ContestController` is then responsible for configuring the "mock contest" classes with the data which the test would like to be returned from a real PC&sup2; server (if such a server was running).
+
+Once a JUnit test has properly configured the (mock) contest, then when the test invokes a `ContestController` method the controller will access the _mock_ PC&sup2; server connection and use it to fetch _mock_ contest data, which it returns to the JUnit test method.  In this way JUnits can perform full testing of the controllers without the need for having an actual PC&sup2; server running.
+
+The JUnits which test the `TeamsController` methods operate the same as above:  their `setup()` method injects a mock server connection (with a mock contest) into the `TeamsController` class, and each JUnit test configures the (mock) contest as required prior to invoking `TeamsController` methods.
+
+Note that one awkward feature of the implementation of the above is that in order to give the JUnit tests access to the appropriate _controller injection_ class, _the JUnits are defined as subclasses of the corresponding controller injection class_.  Together with the fact that the mock contest fields defined in the injection classes have `protected` access, this allows the JUnits to directly access the corresponding mock contest fields.  This is a bit of a misuse of inheritance and should probably be refactored at some future point...
+
 
 ## See Also
 
