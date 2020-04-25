@@ -2,15 +2,15 @@ This page presents a list of policies and practices that should be followed by a
 
 ## Development Policies
 
-### - All development work must be done off a fork.
+* All development work must be done off a fork.
 
-### - Every issue (bug fix or new feature) must be done on its own _separate_ issue branch.
+* Every issue (bug fix or new feature) must be done on its own _separate_ issue branch.
 
-### - Test issue fixes against the current develop head before submitting a PR.
+* Test issue fixes against the current develop head before submitting a PR.
 
-### - Except for the case of sync'ing your fork with the current PC2v9 master repo, do not push anything other than a specific issue branch to your fork.
+* Except for the case of sync'ing your fork with the current PC2v9 master repo, do not push anything other than a specific issue branch to your fork.
 
-### - Do not use features from a Java version beyond version 1.8 [1]
+* Do not use features from a Java version beyond version 1.8 [1]
 
 ## Approval Policies
 
