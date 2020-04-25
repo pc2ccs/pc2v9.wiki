@@ -1,6 +1,6 @@
 This page presents a list of policies and practices that should be followed by all PC2V9 contributors.  Note that since we believe in the policy of [eating your own dog food](https://en.wikipedia.org/wiki/Eating_your_own_dog_food), these policies and practices apply equally to the PC2 Development Team (the maintainers of the PC2 Git repo) as well as to contributing developers.
 
-## Policies
+## Development Policies
 
 ### - All development work must be done off a fork.
 
@@ -12,6 +12,20 @@ This page presents a list of policies and practices that should be followed by a
 
 ### - Do not use features from a Java version beyond version 1.8 [1]
 
+## Approval Policies
+
+* Only changes submitted via a GitHub [Pull Request](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/about-pull-requests) will be considered for merging into the PC&sup2; code stream.
+
+* PR's are always (only) merged to the **develop** branch.  (The only time things are merged to the **master** branch is when a new "Release Candidate" is being created.)
+
+* PR's require review and approval by _at least two committers_ in order to be merged. (A _committer_ is a person who has write-access to the PC2 Git repository and thus can "commit" changes to it.)  Committers who review a PR and believe it should be approved as-is should explicitly state in their review a note to the effect "I approve this PR".
+
+* PR's may be returned by reviewers to the submitter with requests for changes; in that case it is incumbent upon the _submitter_ to resolve whatever issues are noted in order to obtain approval from at least two committers.
+
+* For PR's submitted by committers, the following additional rules apply:
+  * The PR submitter, who is implicitly assumed to approve, constitutes one of the two required approving committers; hence it requires at least one _other_ committer to approve merging such a PR.
+  * Just as with PR's submitted by other developers, a PR submitted by a committer which receives reviews that request changes makes it incumbent upon the _submitter_ to work to resolve the issues identified in the review to the point where at least one other committer agrees to approve.
+  * A PR which has been submitted by a committer and which has zero reviews after 3 weeks may be self-approved by the submitter for merging to **develop**.  
 ***
 
 ## Typical Development Procedures
