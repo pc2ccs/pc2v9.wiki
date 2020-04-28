@@ -4,12 +4,12 @@ From the external point of view, PC2v9 consists of a collection of different _mo
 
 The PC2v9 system defines the following module types:
 
-* [[Administrator module]] - Configure and control contest 
-* [[Team module]] - Submit [[run]]s and [[clarification]]s
-* [[Judge module]] - Judge [[run]]s [[submission]]s and answer [[clarification]]s
-* [[Server module]] - Store all contest data, send data to all modules.
-* [[Scoreboard module]] - Display [[Contest Standings]] and send [[Notification]]s
-* [[Event Feed module]]- Event Feeder server and web services module
+* [[Administrator Client]] - allows the Contest Administrator to configure and control contest 
+* [[Team Client]] - allows a team to send [[submissions]] (also called [[run]]s) and [[clarification]]s to the judges
+* [[Judge Client]] - judges [[submissions]] ([[run]]s) and provides for answering [[clarification]]s
+* [[Server module]] - stores all contest data, handles communication between clients modules.
+* [[Scoreboard Client]] - displays [[Contest Standings]] and send [[Notification]]s
+* [[Event Feed Client]]- a _services_ module which provides event feed, web server, and [[shadow CCS]] functions
 
 It is also possible for developers to create additional modules;  see [[Creating a Custom Module]] for details.
 
