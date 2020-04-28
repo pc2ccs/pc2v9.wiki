@@ -16,7 +16,7 @@ In order for PC2v9 to understand how to communicate with a Custom Validator the 
 * the [[PC2v9 Validator Interface]], and
 * the [CLICS Validator Interface](https://clics.ecs.baylor.edu/index.php/Output_validator).
 
-A Custom Validator may use either interface.  The  _Problem Definition GUI_ and the [[YAML Contest Configuration]] file both include the ability to specify which of the two validator interfaces a Custom Validator will be using.
+A Custom Validator may use either interface.  The  **Problems** tab on the PC&sup2; [[Administrator Client]] GUI and the [[YAML Contest Configuration]] file both include the ability to specify which of the two validator interfaces a Custom Validator will be using.
 
 In summary, the process of adding a Custom Output Validator to PC2v9 requires:
 
