@@ -20,7 +20,7 @@ The following table shows the recent public releases of PC2v9.
 ## Availability
 
 See [this page](http://pc2.ecs.csus.edu/pc2code.html) to download the latest
-version of [[PC&sup2;]]
+version of [[PC&sup2;]]   **NOTE** the preceding download link has been or soon will be deprecated; instead use [this new link](https://github.com/pc2ccs/pc2ccs.github.io) to download PC&sup2;.
 
 ## Support
 
