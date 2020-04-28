@@ -75,6 +75,7 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
       * [Testing during development](https://github.com/pc2ccs/pc2v9/wiki/Development-Environment#testing), including [[Unit Testing]]
     * [[Development Flow]], a detailed list of the steps which a developer should follow when fixing bugs or proposing new features
     * [[Development Policies and Procedures]], a set of policies and procedures which we expect all developers (including ourselves) to follow
+    * [[Guidelines for Submitting Pull Requests]]
     * [[Continuous-Integration-and-Deployment (CI-CD)]], detailed description of how the PC&sup2; Continuous Integration and Deployment pipeline works
     * [[PC2 Project Organization]], a description of the top-level organization of the (set of) Eclipse projects comprising the PC2v9 system
     * [[PC2v9 Source Code]], a description of each of the Java "packages" comprising the PC2v9 source code
