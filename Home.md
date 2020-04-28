@@ -14,6 +14,8 @@ The [[PC2 User's Wiki]] contains pages primarily of interest to Contest Administ
 The [[PC2 Developer's Wiki]] focuses primarily on information intended for those who are interested 
 in understanding the PC&sup2; code and/or contributing bug fixes and enhancements to the PC&sup2; system.
 
+A complete "Table of Contents" for the PC2 Wiki can be found at [[Contents]].
+
 The home page for PC&sup2; can be found [here](http://www.ecs.csus.edu/pc2/); the latest version of PC&sup2; can be downloaded from [this page](http://www.ecs.csus.edu/pc2/pc2code.html).  PC&sup2; is free to download and use.
 
 If you have any questions send e-mail to the PC&sup2; Team at: **_pc2@ecs.csus.edu_**.
