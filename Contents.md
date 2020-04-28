@@ -68,7 +68,11 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
   * [[PC2 Developer's Notes]], which contains links to pages on 
     * [[Guidelines for Contributing to PC2]]
     * [[Development Standards]], a detailed list of expectations for developer coding standards and practices 
-    * [[Development Environment]], a set of descriptions about how the system is organized and how distributions are generated and tested
+    * [[Development Environment]], a set of descriptions about how the system is organized and how distributions are generated and tested, including sections on
+      * [Building the system](https://github.com/pc2ccs/pc2v9/wiki/Development-Environment#building-the-system)
+      * [Creating a distributable version of the system](https://github.com/pc2ccs/pc2v9/wiki/Development-Environment#distributions)
+      * [Automated Continuous Integration/Deployment](https://github.com/pc2ccs/pc2v9/wiki/Development-Environment#automatic-building-of-distributions)
+      * [Testing during development](https://github.com/pc2ccs/pc2v9/wiki/Development-Environment#testing), including [[Unit Testing]]
     * [[Development Flow]], a detailed list of the steps which a developer should follow when fixing bugs or proposing new features
     * [[Development Policies and Procedures]], a set of policies and procedures which we expect all developers (including ourselves) to follow
     * [[Continuous-Integration-and-Deployment (CI-CD)]], detailed description of how the PC&sup2; Continuous Integration and Deployment pipeline works
