@@ -42,6 +42,7 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
         * [[WTI UI Project Implementation Details]]
         * [[WTI API Project Implementation Details]]
         * [[WTI Build Package Details]]
+      * [[Contest Clock]], which describes various things about how PC&sup2; manages "contest time"
       * [[Technical Debts]], a list of "technical deficits" -- places that should be fixed/improved in the code.
       * [[Evil Programs]], a description of PC2V9 sample submissions designed to cause a [[Security Violation]].
       * [[Exit Code]], an overview of what OS exit codes are and how they different between platforms.
