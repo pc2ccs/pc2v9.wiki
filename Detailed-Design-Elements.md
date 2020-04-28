@@ -44,7 +44,7 @@ There are similar methods in `InternalContest` for accessing and manipulating ot
 ### Packet
 
 The `Packet` class defines the types of packets which move over a network between PC2v9 [[Modules]].
-See the separate [[Packet]] article for details.
+See the separate [[PC2 Packets]] article for details.
 
 ### RunResultFilesList
 
