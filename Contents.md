@@ -1,4 +1,12 @@
-This page attempts to provide an organizational overview of the PC&sup2; wiki.  It provides links to all of the pages within the Wiki, arranged hierarchically by subject.  While it's possible that some pages (especially newly-added pages) might be missing from this list, an effort is made to keep the list "current".
+## Introduction
+
+This page attempts to provide an organizational overview of the PC&sup2; wiki -- that is, to act as a sort of "Table of Contents" for the wiki, while recognizing that wikis are inherently not well-suited to "top-down organization/explanation".  
+
+The page provides links to all of the pages within the PC&sup2; Wiki, arranged hierarchically by subject.  While it's possible that some pages (especially newly-added pages) might be missing from this list, an effort is made to keep the list "current".
+
+The PC&sup2; Wiki is conceptually divided into two major sections:  the [PC2 User's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-User%27s-Wiki) and the [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27s-Wiki); these are described below.
+
+## PC2 User's Wiki
 
 The [PC2 User's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-User%27s-Wiki) has numerous pages documenting a variety of user-interest topics including things like
   * [Using a web browser to access PC2](https://github.com/pc2ccs/pc2v9/wiki/Web-Access) 
@@ -13,7 +21,9 @@ The [PC2 User's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-User%27s-Wiki) ha
   * the [[PC2v9-API]]
   * background and historical information such as [[PC2 Recent Releases]] and [[PC2 Release History]]
 
-The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27s-Wiki) has even more pages, documenting things like
+## PC2 Developer's Wiki
+
+The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27s-Wiki) contains pages documenting things like
 
   * [[PC2 Design]], which in turn contains pages on 
 
