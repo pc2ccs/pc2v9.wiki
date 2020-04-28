@@ -14,6 +14,10 @@ When creating a Pull Request, please provide the following information in the bo
 
 Please enter a complete description of what your Pull Request (code) does -- what it is intended to add to PC^2 and/or what it fixes.
 
+* **Test Steps**
+
+Please provide a complete list of step-by-step procedures which can be followed to test your PR.  (If the PC&sup2; maintainers cannot figure out how to properly and fully test your code, your PR is going to be rejected; you should provide detailed steps explaining the process which can be used to verify that your code works as described.)
+
 * **Issue**
 
 Please enter the existing PC2V9 GitHub Issue number, using a format such as `fixes #x`, where 'x' is the issue number.
