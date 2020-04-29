@@ -24,7 +24,7 @@ The [PC2 User's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-User%27s-Wiki) ha
 
 ## PC2 Developer's Wiki
 
-The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27s-Wiki) contains pages documenting things like
+The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27s-Wiki) contains the following pages:
 
   * [[PC2 Design]], which in turn contains pages on 
 
@@ -33,29 +33,6 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
     * [[Modules]], a description of the organization of PC2 into different components such as
       * the [[Administrator Client]] 
     * [MVC Details](https://github.com/pc2ccs/pc2v9/wiki/PC2-MVC-Details), a description of how the _Model/View/Controller_ pattern is used in PC&sup2;
-    * [PC2 Code Details](https://github.com/pc2ccs/pc2v9/wiki/PC2-Details), which contains links to over a dozen low-level design articles:
-
-      * [[PC2v9 Module Startup]], a description of the code flow when a PC² module is started.
-      * [[Transport Layer]], which covers details on how PC&sup2; modules communicate using [[PC2 Packets]].
-      * [[PC2V9 Run Execution]], a description of how the system actually executes submissions from teams.
-      * [[CLICS Validator Implementation]], a description of how PC2V9 supports the CLICS Validator specification.
-      * [[Web Team Interface Implementation]], giving implementation details about how the components of the EWU "Web Team Interface" works, including:
-        * [[WTI UI Project Implementation Details]]
-        * [[WTI API Project Implementation Details]]
-        * [[WTI Build Package Details]]
-      * [[Contest Clock]], which describes various things about how PC&sup2; manages "contest time"
-      * [[Technical Debts]], a list of "technical deficits" -- places that should be fixed/improved in the code.
-      * [[Evil Programs]], a description of PC2V9 sample submissions designed to cause a [[Security Violation]].
-      * [[Exit Code]], an overview of what OS exit codes are and how they different between platforms.
-      * [[Creating a Custom Module]], an explanation of how to create custom PC2v9 modules with arbitrary characteristics.
-      * [[Using the PC2v9 API to Start a Contest]], which explains what its title describes.
-      * [[Notes on YAML Loading]], which provides some details about how PC2v9 handles loading contest configurations via YAML files.
-      * [[Test Case Results Table]], which gives a narrative explanation of how the Judge's Test Results Table is populated.
-      * [[Detailed Design Elements]], which gives insight into a select set of low-level classes and interfaces.
-      * [[Realm.properties]] - a configuration file for managing access to PC2v9 web services such as the [[Event Feed]]
-      * [[Replay Contest Submissions]], an explanation of how a previous contest can be "re-run".
-      * [[Undocumented Features]], which describes a collection of, well, features that are (otherwise) undocumented -- shortcuts that might make life easier and so forth.
-    * [[Detailed Design Elements]], about additional low-level detailed design elements making up the PC2v9 code.
     * [[Validators]], a page which gives an overview of what _Validators_ are and how they are used in PC2v9, and which includes links to related pages including:
       * [[Input Validators]] (what they are and how they work)
       * [[Output Validators]] (what they are and how they work)
@@ -67,6 +44,7 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
     * [[Realm.properties]], information on configuring access to the PC2 webserver which provides access to things like the Event Feed.
     * [[Notes on YAML Loading]], which explains a few quirks related to [[YAML Contest Configuration]] files.
     * [[Sample Contests]], an explanation of the _sample contests_ which are built into PC2v9.
+
   * [[PC2 Developer's Notes]], which contains links to pages on 
     * [[Guidelines for Contributing to PC2]]
     * [[Development Standards]], a detailed list of expectations for developer coding standards and practices 
@@ -83,3 +61,31 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
     * [[PC2v9 Source Code]], a description of each of the Java "packages" comprising the PC2v9 source code
     * [[Hints on Using Eclipse]], a set of notes which will (hopefully) make developers' lives easier, and 
     * [[Notes on Debugging]], a set of hints intended to help developers.
+
+  * [PC2 Details](https://github.com/pc2ccs/pc2v9/wiki/PC2-Details), which contains links to dozens of low-level design articles, including:
+
+    * [[PC2v9 Module Startup]], a description of the code flow when a PC² module is started.
+    * [[Transport Layer]], which covers details on how PC&sup2; modules communicate using [[PC2 Packets]].
+    * [[PC2V9 Run Execution]], a description of how the system actually executes submissions from teams.
+    * [[CLICS Validator Implementation]], a description of how PC2V9 supports the CLICS Validator specification.
+    * [[Web Team Interface Implementation]], giving implementation details about how the components of the EWU "Web Team Interface" works, including:
+      * [[WTI UI Project Implementation Details]]
+      * [[WTI API Project Implementation Details]]
+      * [[WTI Build Package Details]]
+      * [[Web Team Interface Upgrades]], a list of upgrade tasks waiting to be implemented
+    * [[Contest Clock]], which describes various things about how PC&sup2; manages "contest time"
+    * [[Technical Debts]], a list of "technical deficits" -- places that should be fixed/improved in the code.
+    * [[Evil Programs]], a description of PC2V9 sample submissions designed to cause a [[Security Violation]].
+    * [[Exit Code]], an overview of what OS exit codes are and how they different between platforms.
+    * [[Creating a Custom Module]], an explanation of how to create custom PC2v9 modules with arbitrary characteristics.
+    * [[Using the PC2v9 API to Start a Contest]], which explains what its title describes.
+    * [[Notes on YAML Loading]], which provides some details about how PC2v9 handles loading contest configurations via YAML files.
+    * [[Test Case Results Table]], which gives a narrative explanation of how the Judge's Test Results Table is populated.
+    * [[Detailed Design Elements]], which gives insight into a select set of low-level classes and interfaces.
+    * [[Realm.properties]] - a configuration file for managing access to PC2v9 web services such as the [[Event Feed]]
+    * [[Replay Contest Submissions]], an explanation of how a previous contest can be "re-run".
+    * [[Undocumented Features]], which describes a collection of, well, features that are (otherwise) undocumented -- shortcuts that might make life easier and so forth.
+    * [[Detailed Design Elements]], about additional low-level detailed design elements making up the PC2v9 code.
+
+  * [[Future Tasks]], a list of tasks which potential PC² developers are invited to examine for possible interest. 
+
