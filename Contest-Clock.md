@@ -33,8 +33,17 @@ A typical use of manual contest clock start/stop is when it is desired to insert
 
 ### Setting up Automated Start
 
-A PC&sup2; contest can be configured to “automatically start” when a specified date/time has arrived.  Automatic starting is handled via the combined action of several different classes. This is done using the same **Configure Contest > Times**  
+A PC&sup2; contest can be configured to “automatically start” when a specified date/time has arrived. This is done by pressing the **Edit Start Schedule** button on the Administrator's **Configure Contest > Times** tab.  This displays the following dialog: 
 
-To begin with, classes `ui.AdministratorView` and `ui.ServerView` both add instances of class ui.ContestTimesPane to the “Times” tab in their respective JTable displays.  ui.ContestTimesPane displays a grid with one row for each site in the contest, along with a set of buttons for managing “time” at whichever site row in the grid is currently selected.  One of the buttons is “Edit”, which supports editing of the time information for the selected site by popping up a new instance of class ui.EditContestTimeFrame containing an instance of class ui.EditContestTimePane, which looks like the following:
-If the user enters a future date and time in the “Scheduled Start Time” field, checks the “Start Contest Automatically” box, and clicks “Update”, the following things related to automatic contest starting happen in method handleUpate()  (that is, the Action handler for the Update button) in class EditContestTimePane:
+[[/images/ScheduledStartTimeScreen.png]]
+
+The widgets in this dialog can be used to remove any previously-set "scheduled start time" (in which case the contest will not start automatically), or to configure the contest to start any time from "now" forward.  Clicking **Update** will then configure the contest to start at the specified time.
+
+### Automated Starting via Web Interface
+
+* TBD
+
+## See Also:
+
+[[Contest Clock Control Implementation Details]]
 
