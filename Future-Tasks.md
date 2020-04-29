@@ -8,6 +8,10 @@ In any case, each separate task should be entered as a GitHub Issue (and should 
 
 ### Tasks
 
+* **Add upgrades and fixes to the [[WTI web team interface]] project.**
+    * xxx
+
+  
 * **Add a way to submit CDP judge's submissions**
     * This issue is described in considerable detail in the old PC2 "Bugzilla" system, specifically at https://pc2.ecs.csus.edu/bugzilla/show_bug.cgi?id=1334.
     * Considerable development work on this has already been done under the above Bugzilla bug, and (probably) already had code incorporated into the current (GitHub) system -- just not made visible to any user.
