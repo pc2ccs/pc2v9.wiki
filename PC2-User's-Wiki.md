@@ -3,6 +3,7 @@ Welcome to the main page for the PC2 User's Wiki! This section of the [PC2 Wiki]
 The PC2 User's Wiki contains a variety of pages, including:
 
 * [[Web Access]], which contains information on how to set up PC&sup2; so that teams can access it via a browser.
+* [[Contest Clock]], a description of how PC&sup2; allows the Contest Administrator to manage contest time. 
 * [[Validators]], an explanation of what a _validator_ in a programming contest is and how they are used.
 * [[Input Validators]], which describes what "Input Format Validators" are and how they are useful.
 * [[Output Validators]], which describes what "Output Validators" are, when they are required, and how they are useful.
