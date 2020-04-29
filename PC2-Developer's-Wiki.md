@@ -8,5 +8,7 @@ The PC2 Developer's Wiki is organized into different sections, each of which in 
 
 * The [[PC2 Details]] section contains a variety of articles on miscellaneous low-level design and implementation notes about the PC2V9 system.
 
+* [[Future Tasks]], a list of tasks which potential PC&sup2; developers are invited to examine for possible interest.  Contributions welcome!
+
 
 
