@@ -25,11 +25,11 @@ Entering the desired values for **Contest Length**, **Current Elapsed Time**, an
 
 Note that the above dialog also contains a **Stop contest automatically** checkbox; checking this will cause the contest to stop when the contest clock counts down to zero (leaving it unchecked allows the contest to continue running, meaning that teams can continue to send in submissions).  
 
-Once the contest clock values are set, pressing the "Start" button on **Configure Contest > Times** screen starts the contest by starting the contest clock running (counting down). The contest clock can be manually stopped by pressing the "Stop" button on the same screen.  The **Start All** and **Stop All** buttons on that same screen can be used to simultaneously control the clocks at all sites in a [Multi-Site contest](https://github.com/pc2ccs/pc2v9/wiki/Multi-site-Support) contest.
+Once the contest clock values are set, pressing the "Start" button on **Configure Contest > Times** screen starts the contest by starting the contest clock running (counting down). The contest clock can be manually stopped by pressing the "Stop" button on the same screen.  The **Start ALL** and **Stop ALL** buttons on that same screen can be used to simultaneously control the clocks at all sites in a [Multi-Site contest](https://github.com/pc2ccs/pc2v9/wiki/Multi-site-Support) contest.
 
 A typical use of manual contest clock start/stop is when it is desired to insert a "break" into the contest -- for example, a lunch or snack break during which time the contest is considered "suspended".  No time elapses on the contest clock during the time the contest is stopped; when teams return from the break and the contest clock is started again the contest clock has exactly the same "remaining contest time" as it had at the moment it was stopped, regardless of how much real time elapsed in the mean time.
 
-## Automated Starting of the Contest Clock
+## Automated Clock Control
 
 ### Setting up Automated Start
 
