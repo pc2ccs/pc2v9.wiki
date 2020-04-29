@@ -10,6 +10,7 @@ The PC&sup2; Wiki is conceptually divided into two major sections:  the [PC2 Use
 
 The [PC2 User's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-User%27s-Wiki) has numerous pages documenting a variety of user-interest topics including things like
   * [Using a web browser to access PC2](https://github.com/pc2ccs/pc2v9/wiki/Web-Access) 
+  * [[Contest Clock]], a description of how PC&sup2; allows the Contest Administrator to manage contest time. 
   * What [Validators](https://github.com/pc2ccs/pc2v9/wiki/Validators) are and how they work, including both 
     * [[Input-Validators]] and 
     * [[Output Validators]], which comprise several types:
