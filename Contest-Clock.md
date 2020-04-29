@@ -19,7 +19,7 @@ In a [Multi-Site contest](https://github.com/pc2ccs/pc2v9/wiki/Multi-site-Suppor
 
 Configuring the contest clock is done via the **Configure Contest > Times** tab on the [[Administrator Client]].  Selecting a site row in the **Times** table and pressing the **Edit** button will display the following _Edit Contest Time_ dialog:
 
-![EditTimeDialog](wiki/images/EditTimeScreen.png)
+[[/images/EditTimeScreen.png]]
 
 pressing the "Start" button on that screen starts the contest by starting the contest clock running (counting down).
 The contest clock can be manually stopped (meaning the contest is stopped) by pressing the "Stop" button on the same screen.  
