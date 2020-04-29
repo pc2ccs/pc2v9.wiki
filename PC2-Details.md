@@ -17,3 +17,4 @@ This is the **PC2 Details** section of the [[PC2 Developer's Wiki]].  It contain
 * [[Realm.properties]] - a configuration file for managing access to PC2v9 web services such as the [[Event Feed]]
 * [[Replay Contest Submissions]], an explanation of how a previous contest can be "re-run".
 * [[Undocumented Features]], which describes a collection of, well, features that are (otherwise) undocumented -- shortcuts that might make life easier and so forth.
+* [[Detailed Design Elements]], containing miscellaneous additional low-level design details.
