@@ -2,8 +2,6 @@ This page documents upgrades and fixes which are needed for the [[Web Team Inter
 
 ## High Priority Tasks
 
-* WTI has no way to display the current Scoreboard.
-
 * WTI shouldn't attempt to start a PC2 server (it appears maybe it does this...)
 
 * Add a confirmation dialog to the "logout" button (currently, accidentally clicking "Logout" simply throws the user out).
