@@ -4,6 +4,8 @@ This page documents upgrades and fixes which are needed for the [[Web Team Inter
 
 * WTI should enforce submission file size limit in WTI-UI front-end code.  (It *may* already do this, but I don't think so...)
 
+* WTI should display the current contest time (contest clock) on the team screen.
+
 * WTI shouldn't attempt to start a PC2 server (it appears maybe it does this...)
 
 * Add a confirmation dialog to the "logout" button (currently, accidentally clicking "Logout" simply throws the user out).
