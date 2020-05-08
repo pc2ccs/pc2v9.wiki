@@ -59,7 +59,7 @@ If the job continues, it next executes a series commands as follows:
 * Insure that the PC&sup2; private SSH key for accessing GitHub is contained in the **.ssh** folder on the GitLab machine.
 * Set configuration parameters for the **user.name** and **user.email** global Git parameters.
 * Use _apt-get_ to install [httpie]() (a tool for doing command-line HTTP operations) and [jq](https://stedolan.github.io/jq/) (a tool for command-line JSON processing, similar to [sed](https://www.gnu.org/software/sed/manual/sed.html)) on the platform.
-* Use [sed](https://www.gnu.org/software/sed/manual/sed.html) to extract the PC&sup2; VERSION number out of the just-built distribution.
+* Use [sed](https://www.gnu.org/software/sed/manual/sed.html) to construct a PC&sup2; VERSION number out of the just-built distribution.
 * Use Git to clone the _pc2ccs/builds.git_ repo from GitHub onto the local machine.
 * Adds a new release item to the local builds.git repo, then pushes it back to the GitHub **builds** repo.
 * Uses _httpie_ to execute an HTTP POST via the [GitHub API](https://developer.github.com/v3/). This posts a new _release_, tagged with the PC&sup2; version number, in the **/releases** folder of the PC&sup2; GitHub **builds** repo.
@@ -67,7 +67,20 @@ If the job continues, it next executes a series commands as follows:
 
 This completes the upload of the release artifacts to GitHub.
 
- 
+#### Job: Push Nightly to GitHub
+
+This job is nearly identical to the [Push Release to GitHub job](https://github.com/pc2ccs/pc2v9/wiki/Continuous-Integration-and-Deployment-%28CI-CD%29/_edit#job-push-release-to-github).  The _differences_ are as follows:
+
+* This job starts with a rule which checks whether the current build was committed to the **develop** branch (instead of the **master** branch).  If not, the job terminates.
+* The Git configuration **user.email** address is different (the **Push Release** job uses "pc2@ecs.csus.edu" while this job uses "bot@pc2.ccs.icpc.global". [2]
+* Whereas the **Push Release** job clones the GitHub **builds.git** repo (into which it pushes the tagged release and its artifacts), this job clones and uses the **night-builds.git** GitHub repo.
+* This job uses a slightly different form for the tag which it assigns to the release which it pushes to the GitHub repo.
+*  Whereas the **Push Release** job uses the pattern ***.tar.gz** when selecting artifacts to upload, this job uses the pattern ***.gz**.  (The difference thus being that the **Push Release** job will only upload **tar** gzipped files while this job will upload _all_ gzipped files; it's not clear whether there's a good reason for this or not.)
+
+In all other respects the **Push Nightly to GitHub** job is identical to the **Push Release to GitHub** job.
+
 
 ---------
 [1] _Stages_ in a GitLab CI/CD pipeline run _serially_ (that is, one after the other); the `.gitlab-ci.yml` file specifies the order in which stages are to be executed.  _Jobs_ within a given _stage_ can (and typically do) run in _parallel_, on separate virtual machines designed for that purpose.
+
+[2] As of this writing (May 2020), the domain **pc2.ccs.icpc.global** has yet to be created...
