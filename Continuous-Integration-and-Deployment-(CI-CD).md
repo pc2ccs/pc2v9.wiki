@@ -79,7 +79,7 @@ This job is nearly identical to the [Push Release to GitHub job](https://github.
 
 * This job starts with a rule which checks whether the current build was committed to the **develop** branch (instead of the **master** branch).  If not, the job terminates.
 * Whereas the **Push Release** job clones the GitHub **builds** repo (into which it pushes the tagged release and its artifacts), this job clones and uses the **night-builds** GitHub repo.
-* This job uses a slightly different form for the tag which it assigns to the release which it pushes to the GitHub repo.
+* This job uses a slightly different form for the tag which it assigns to the release which it pushes to the GitHub repo. (The job uses precisely the same `sed` command to build the VERSION string as that used in the **Push Release to Github** job, but this job then uses that VERSION string to generate a different variable **TAG_NAME** for the release.)
 *  Whereas the **Push Release** job uses the pattern ***.tar.gz** when selecting artifacts to upload, this job uses the pattern ***.gz**.  (The difference thus being that the **Push Release** job will only upload **tar** gzipped files while this job will upload _all_ gzipped files; it's not clear whether there's a good reason for this or not.)
 
 In all other respects the **Push Nightly to GitHub** job is identical to the **Push Release to GitHub** job.
