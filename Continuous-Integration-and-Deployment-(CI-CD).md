@@ -3,12 +3,14 @@ The open-source version of PC2V9 is housed at [**GitHub**](https://github.com) i
 [**PC2V9 repository**](https://github.com/pc2ccs/pc2v9)
 under the [**pc2ccs organization**](https://github.com/pc2ccs). 
 When any change is checked into the PC2V9 repo (whether on the master branch or any other branch)
-a new "build" of the system is automatically generated.  However, the build process currently does not take place on GitHub.
+a new "build" of the system is automatically generated.  However, the build process does not take place on GitHub.
 
 Instead, there is an equivalent [pc2ccs project](https://gitlab.com/pc2ccs) on [GitLab](https://gitlab.com).
-The GitLab project constantly monitors the PC2V9 project on GitHub, and whenever a change is committed it pulls a copy of the updated GitHub repo to GitLab and then invokes a [GitLab Continuous Integration/Deployment](https://docs.gitlab.com/ee/ci/) (CI/CD) pipeline to perform a build. 
+The GitLab project constantly monitors the PC2V9 project on GitHub, and whenever a change is committed it pulls a copy of the updated GitHub repo to GitLab and then invokes a [GitLab Continuous Integration/Deployment](https://docs.gitlab.com/ee/ci/) (CI/CD) [pipeline](https://docs.gitlab.com/ee/ci/pipelines/) to perform a build. 
 
-The PC2V9 GitLab CI/CD pipeline is controlled by a configuration file named `.gitlab-ci.yml`; this file is part of the PC2V9 repository (on both GitHub and GitLab). The file contains [GitLab YAML instructions](https://docs.gitlab.com/ee/ci/yaml/) which build the system from source, run a series of JUnit tests, package the resulting files into a "PC&sup2; Distribution Release", and copy the distribution release to the appropriate location on the [PC&sup2; github.io website](https://pc2ccs.github.io/), from which PC&sup2; releases can be downloaded. (As a backup, the distribution release is also copied to the [PC2 TUG page](https://pc2.ecs.csus.edu/pc2tug.join.html) on the [older PC&sup2; website](https://pc2.ecs.csus.edu/) maintained in the [College of Engineering & Computer Science](https://www.csus.edu/college/engineering-computer-science/) infrastructure at [CSUS](https://www.csus.edu/).)  
+The PC2V9 GitLab CI/CD pipeline is controlled by a configuration file named `.gitlab-ci.yml`; this file is part of the PC2V9 repository (on both GitHub and GitLab). The file contains [GitLab YAML instructions](https://docs.gitlab.com/ee/ci/yaml/) which build the system from source, run a series of JUnit tests, package the resulting files into a "PC&sup2; Distribution Release", and copy the distribution release to the appropriate **builds** repository within the PC2CCS project on GitHub.  (As a backup, the distribution release is also copied to the [PC2 TUG page](https://pc2.ecs.csus.edu/pc2tug.join.html) on the [older PC&sup2; website](https://pc2.ecs.csus.edu/) maintained in the [College of Engineering & Computer Science](https://www.csus.edu/college/engineering-computer-science/) infrastructure at [CSUS](https://www.csus.edu/).)  
+
+The PC&sup2; GitLab pipeline also invokes a tool called [Hugo](https://gohugo.io/) to generate a new version of the [PC&sup2; GitHub website](https://pc2ccs.github.io/) containing updated references to the newly-built release; see the separate wiki article on [[Building the PC2 GitHub Website]] for details.
 
 ## CI/CD Details
 
@@ -19,12 +21,13 @@ Initially, an "access token" was generated under the PC2CCS group on GitLab, fol
 ### Build Stage
 
 The **build** stage runs in a single GitLab "job" named "**job-build**".  This job runs a series of scripts which do the following:
-* Run [_apt-get_](https://linux.die.net/man/8/apt-get) to update the OS platform configuration and to install [Apache _**Ant**_](https://ant.apache.org/).
+* Run [_apt-get_](https://linux.die.net/man/8/apt-get) to update the OS platform configuration and to install [Apache _**Ant**_](https://ant.apache.org/) and [git](https://git-scm.com/) on the platform.
 * Run _**ant**_ on the PC&sup2; `package.xml` file. This command does the following things:
   * Compiles all the PC&sup2; project source (including the source for sub-projects such as the [Web Team Interface(WTI)](https://github.com/pc2ccs/pc2v9/wiki/Web-Team-Interface-Implementation)).
   * Runs all the project-defined [JUnits](https://junit.org/junit4/).
   * Creates a set of _distribution artifacts_ (**.zip**, **.jar**, **.gz**, and **.txt** files) in a folder named **dist**.
-* Writes a job-specific ID (called *CI_JOB_ID*) to the **dist** folder (for use in the subsequent _deploy_ stage)
+
+The build stage then writes a job-specific ID (called *CI_JOB_ID*) to the **dist** folder (for use in the subsequent _deploy_ stage)
 
 ### Deploy Stage
 The **deploy** stage comprises three separate _jobs_, each of which runs independently (that is, in parallel with the others).  The three jobs in the **deploy** stage are named:
@@ -42,7 +45,9 @@ The purpose of this job (as mentioned above) is to push a backup copy of the new
 * Constructs a variable *BUILD_JOB_ID* holding the GitLab job id saved during the build stage.
 * Uses _curl_ to invoke a script named `grabgitlabartifacts.cgi` residing on the PC&sup2; ECS machine, passing to the script the AUTHKEY and the URL back to the GitLab location containing the artifacts for the specified BUILDNUMBER and BUILD_JOB_ID.
 
-At this point the `grabgitlabartifacts.cgi` script, which is stored in the `cgi-bin` folder on the ECS machine (at
+At this point the **Push to ECS at CSUS** job finishes.  However, the operations which it has triggered continue. 
+
+Specifically, `grabgitlabartifacts.cgi` script, which is stored in the `cgi-bin` folder on the ECS machine (at
 [https://pc2.ecs.csus.edu/cgi-bin/grabgitlabartifacts.cgi](https://pc2.ecs.csus.edu/cgi-bin/grabgitlabartifacts.cgi)) 
 uses the provided access token and URL to fetch the build artifacts from GitLab, copy them to a new "build page" housed in a folder named as the build number under the [ECS GitLab Builds page](https://pc2.ecs.csus.edu/pc2tug/builds/gitlab/), and also adds a new entry pointing to the new build page onto the [ECS GitLab Builds page](https://pc2.ecs.csus.edu/pc2tug/builds/gitlab/v9.allgitlabbuilds.php), completing the backup.
 
@@ -57,13 +62,13 @@ the Git commit that triggered this build was a commit on the GitHub _**master**_
 
 If the job continues, it next executes a series commands as follows:
 * Insure that the PC&sup2; private SSH key for accessing GitHub is contained in the **.ssh** folder on the GitLab machine.
-* Set configuration parameters for the **user.name** and **user.email** global Git parameters.
+* Set values for the **user.name** and **user.email** global Git parameters.  The **user.name** value is **PC2 bot**.  Currently, the **user.email** address is _pc2@troyspaws.com_; this is planned to change to _pc2@pc2.ccs.icpc.global_ if/when approval for that domain is obtained. [2]
 * Use _apt-get_ to install [httpie]() (a tool for doing command-line HTTP operations) and [jq](https://stedolan.github.io/jq/) (a tool for command-line JSON processing, similar to [sed](https://www.gnu.org/software/sed/manual/sed.html)) on the platform.
 * Use [sed](https://www.gnu.org/software/sed/manual/sed.html) to construct a PC&sup2; VERSION number out of the just-built distribution.
-* Use Git to clone the _pc2ccs/builds.git_ repo from GitHub onto the local machine.
-* Adds a new release item to the local builds.git repo, then pushes it back to the GitHub **builds** repo.
-* Uses _httpie_ to execute an HTTP POST via the [GitHub API](https://developer.github.com/v3/). This posts a new _release_, tagged with the PC&sup2; version number, in the **/releases** folder of the PC&sup2; GitHub **builds** repo.
-* Executes a "for loop" which uses _httpie_ to copy (POST) each **.zip**, **.tar.gz**, and (if it exists) **sha256.txt** and **sha512.txt** file to the **/assets** folder under the **/releases** folder for the current release on the PC&sup2; **builds** repo.   
+* Use Git to clone the **pc2ccs/builds.git** repo from GitHub onto the local machine.
+* Add a new release item to the local **builds.git** repo, then push it back to the GitHub **builds** repo.
+* Use _httpie_ to execute an HTTP POST via the [GitHub API](https://developer.github.com/v3/). This posts a new _release_, tagged with the PC&sup2; version number, in the **/releases** folder of the PC&sup2; GitHub **builds** repo.
+* Execute a "for loop" which uses _httpie_ to copy (POST) each **.zip**, **.tar.gz**, and (if it exists) **sha256.txt** and **sha512.txt** file to the **/assets** folder under the **/releases** folder for the current release on the PC&sup2; **builds** repo.   
 
 This completes the upload of the release artifacts to GitHub.
 
@@ -72,8 +77,7 @@ This completes the upload of the release artifacts to GitHub.
 This job is nearly identical to the [Push Release to GitHub job](https://github.com/pc2ccs/pc2v9/wiki/Continuous-Integration-and-Deployment-%28CI-CD%29/_edit#job-push-release-to-github).  The _differences_ are as follows:
 
 * This job starts with a rule which checks whether the current build was committed to the **develop** branch (instead of the **master** branch).  If not, the job terminates.
-* The Git configuration **user.email** address is different (the **Push Release** job uses "pc2@ecs.csus.edu" while this job uses "bot@pc2.ccs.icpc.global". [2]
-* Whereas the **Push Release** job clones the GitHub **builds.git** repo (into which it pushes the tagged release and its artifacts), this job clones and uses the **night-builds.git** GitHub repo.
+* Whereas the **Push Release** job clones the GitHub **builds** repo (into which it pushes the tagged release and its artifacts), this job clones and uses the **night-builds** GitHub repo.
 * This job uses a slightly different form for the tag which it assigns to the release which it pushes to the GitHub repo.
 *  Whereas the **Push Release** job uses the pattern ***.tar.gz** when selecting artifacts to upload, this job uses the pattern ***.gz**.  (The difference thus being that the **Push Release** job will only upload **tar** gzipped files while this job will upload _all_ gzipped files; it's not clear whether there's a good reason for this or not.)
 
