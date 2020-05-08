@@ -16,7 +16,7 @@ The PC&sup2; GitLab pipeline also invokes a tool called [Hugo](https://gohugo.io
 
 The CI/CD process for building and deploying a PC&sup2; distribution release to the PC&sup2; webpages runs in a [GitLab _**pipeline**_](https://docs.gitlab.com/ee/ci/pipelines/) driven by the commands (YAML statements) in the `.gitlab-ci.yml` file. This file defines the process as being split into multiple [GitLab pipeline _**jobs**_](https://docs.gitlab.com/ee/ci/pipelines/) run in three sequential _**stages**_:  the _**build**_ stage, the _**deploy**_ stage, and the _**update website**_ stage.[1]  These stages and their jobs run on a GitLab Ubuntu Linux platform using OpenJDK 8 Java.
 
-Initially, an "access token" was generated under the PC2CCS group on GitLab, following the instructions given at [this GitLab page](https://gitlab.com/profile/personal_access_tokens) (note that accessing the PC2CCS GitLab page to generate/manipulate things such as access tokens requires GitLab PC2CCS login credentials).  The access token was then copied to the [GitLab PC2CCS settings](https://gitlab.com/pc2ccs/pc2v9/-/settings/ci_cd), under _Variables_, using the name **AUTHKEY**.  This **AUTHKEY** is then used to allow the GitLab jobs to access the GitHub PC&sup2; repository.
+Initially, several "access tokens" were generated under the PC2CCS group on GitLab, following the instructions given at [this GitLab page](https://gitlab.com/profile/personal_access_tokens) (note that accessing the PC2CCS GitLab page to generate/manipulate things such as access tokens requires GitLab PC2CCS login credentials).  The access tokens were then saved as _Variables_ under the [GitLab PC2CCS settings](https://gitlab.com/pc2ccs/pc2v9/-/settings/ci_cd). Access tokens saved ahead of time in this manner include **AUTHKEY**, used to access the PC&sup2; ECS repository; **GITHUB_TOKEN**, used during HTTP accesses to the GitHub PC&sup2; repository; and **SSH_PRIVATE_KEY**, used during `git clone` operations which clone PC&sup2; GitHub repositories onto the GitLab machine.
 
 ### Build Stage
 
@@ -62,6 +62,7 @@ the Git commit that triggered this build was a commit on the GitHub _**master**_
 
 If the job continues, it next executes a series commands as follows:
 * Insure that the PC&sup2; private SSH key for accessing GitHub is contained in the **.ssh** folder on the GitLab machine.
+* Use the program `ssh-keyscan` to fetch the _github.com_ SSH public key and store it in the local **known_hosts** file.
 * Set values for the **user.name** and **user.email** global Git parameters.  The **user.name** value is **PC2 bot**.  Currently, the **user.email** address is _pc2@troyspaws.com_; this is planned to change to _pc2@pc2.ccs.icpc.global_ if/when approval for that domain is obtained. [2]
 * Use _apt-get_ to install [httpie]() (a tool for doing command-line HTTP operations) and [jq](https://stedolan.github.io/jq/) (a tool for command-line JSON processing, similar to [sed](https://www.gnu.org/software/sed/manual/sed.html)) on the platform.
 * Use [sed](https://www.gnu.org/software/sed/manual/sed.html) to construct a PC&sup2; VERSION number out of the just-built distribution.
