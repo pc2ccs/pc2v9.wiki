@@ -96,7 +96,7 @@ The next part of **update website** operates analogously to the **deploy** jobs 
 * Run HomeBrew (using the command `brew`) to install the [Hugo](https://gohugo.io/) website framework construction tool.
 * Execute a Python script named `populate-releases` which populates the JSON files used by Hugo with information on the currently available releases.
 * Clones the [PC&sup2; GitHub.io website repository](https://github.com/pc2ccs/pc2ccs.github.io) onto the local machine in a folder named **website**.
-* Runs Hugo, which reads the contents of the **website** folder and uses the template information therein to update the (local) website contents.
+* Changes to the **website/public** folder and runs Hugo in that folder.  Hugo reads the contents of the folder and uses the template information therein to update the (local) website contents.
 * Runs **sed** to fix references to "&" in various HTML files in the local website files.
 * Commits all the changed website files to the (local) git repository and then pushes the changes back to the pc2ccs/github.io repository.
 
