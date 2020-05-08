@@ -14,9 +14,9 @@ The PC&sup2; GitLab pipeline also invokes a tool called [Hugo](https://gohugo.io
 
 ## CI/CD Details
 
-The CI/CD process for building and deploying a PC&sup2; distribution release to the PC&sup2; webpages runs in a [GitLab _**pipeline**_](https://docs.gitlab.com/ee/ci/pipelines/) driven by the commands (YAML statements) in the `.gitlab-ci.yml` file. This file defines the process as being split into multiple [GitLab _**jobs**_](https://docs.gitlab.com/ee/ci/pipelines/) comprising two _**stages**_:  the _**build**_ stage and the _**deploy**_ stage.[1]  These stages and their jobs run on a GitLab Ubuntu Linux platform using OpenJDK 8 Java.
+The CI/CD process for building and deploying a PC&sup2; distribution release to the PC&sup2; webpages runs in a [GitLab _**pipeline**_](https://docs.gitlab.com/ee/ci/pipelines/) driven by the commands (YAML statements) in the `.gitlab-ci.yml` file. This file defines the process as being split into multiple [GitLab _**jobs**_](https://docs.gitlab.com/ee/ci/pipelines/) run in three sequential _**stages**_:  the _**build**_ stage, the _**deploy**_ stage, and the _**update website**_ stage.[1]  These stages and their jobs run on a GitLab Ubuntu Linux platform using OpenJDK 8 Java.
 
-Initially, an "access token" was generated under the PC2CCS group on GitLab, following the instructions given at [this GitLab page](https://gitlab.com/profile/personal_access_tokens) (note that accessing the PC2CCS GitLab page to generate/manipulate things such as access tokens requires GitLab PC2CCS login credentials).  The access token was then copied to the [GitLab PC2CCS settings](https://gitlab.com/pc2ccs/pc2v9/-/settings/ci_cd), under _Variables_, using the name **AUTHKEY**.  This **AUTHKEY** is then used to allow the GitLab stages to access the GitHub PC&sup2; repository.
+Initially, an "access token" was generated under the PC2CCS group on GitLab, following the instructions given at [this GitLab page](https://gitlab.com/profile/personal_access_tokens) (note that accessing the PC2CCS GitLab page to generate/manipulate things such as access tokens requires GitLab PC2CCS login credentials).  The access token was then copied to the [GitLab PC2CCS settings](https://gitlab.com/pc2ccs/pc2v9/-/settings/ci_cd), under _Variables_, using the name **AUTHKEY**.  This **AUTHKEY** is then used to allow the GitLab jobs to access the GitHub PC&sup2; repository.
 
 ### Build Stage
 
@@ -30,7 +30,7 @@ The **build** stage runs in a single GitLab "job" named "**job-build**".  This j
 The build stage then writes a job-specific ID (called *CI_JOB_ID*) to the **dist** folder (for use in the subsequent _deploy_ stage)
 
 ### Deploy Stage
-The **deploy** stage comprises three separate _jobs_, each of which runs independently (that is, in parallel with the others).  The three jobs in the **deploy** stage are named:
+The **deploy** stage comprises three separate _jobs_, each of which runs independently (that is, in parallel with the others).  The **deploy** stage jobs run only after the **build** stage has completed.  The three jobs in the **deploy** stage are named:
 * **push to ECS at CSUS**
 * **push release to GitHub**
 * **push nightly to GitHub**
@@ -82,6 +82,25 @@ This job is nearly identical to the [Push Release to GitHub job](https://github.
 *  Whereas the **Push Release** job uses the pattern ***.tar.gz** when selecting artifacts to upload, this job uses the pattern ***.gz**.  (The difference thus being that the **Push Release** job will only upload **tar** gzipped files while this job will upload _all_ gzipped files; it's not clear whether there's a good reason for this or not.)
 
 In all other respects the **Push Nightly to GitHub** job is identical to the **Push Release to GitHub** job.
+
+### Update Website Stage
+
+Once all the jobs in the **deploy** stage have completed, the GitLab pipeline runs a stage named **website** (a clearer name might be **update-website**, since that's what happens in this stage).  The **website** stage contains a single _job_, whose name actually _is_ **update website**.  
+
+Like the **deploy** stage jobs, the **update website** job starts by checking to see what branch the commit which generated the current build occurred on.  If the branch was either **develop** OR **master**, the job continues; otherwise it terminates without doing anything else.
+
+The next part of **update website** operates analogously to the **deploy** jobs described above:  it updates the SSH key store (with a private key allowing access to the [PC&sup2; github.io website](https://pc2ccs.github.io/)) along with updating the Git **user.name** and **user.email** values.  After that, **update website** does the following things:
+
+* Invoke a **bash** shell to execute a **curl** command to install a package manager tool called [HomeBrew](https://github.com/Homebrew).
+* Run HomeBrew (using the command `brew`) to install the [Hugo](https://gohugo.io/) website framework construction tool.
+* Execute a Python script named `populate-releases` which populates the JSON files used by Hugo with information on the currently available releases.
+* Clones the [PC&sup2; GitHub.io website repository](https://github.com/pc2ccs/pc2ccs.github.io) onto the local machine in a folder named **website**.
+* Runs Hugo, which reads the contents of the **website** folder and uses the template information therein to update the (local) website contents.
+* Runs **sed** to fix references to "&" in various HTML files in the local website files.
+* Commits all the changed website files to the (local) git repository and then pushes the changes back to the pc2ccs/github.io repository.
+
+The effect of this job is to update all of the files defining the PC&sup2; github.io web site; refreshing any web page in that site will cause it to display links to the newly-created release.
+
 
 
 ---------
