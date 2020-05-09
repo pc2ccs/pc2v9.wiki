@@ -85,7 +85,7 @@ icon: fas fa-home
 This table, which comes from the **/content/_index.md** file, causes Hugo to add a left-nav bar item named **Home** which links to the **_index.md** page.   See the Hugo documentation for further information on exactly how this table is used by Hugo.
 
 ---------
-[1] It is important to understand that, while the PC&sup2; github.io website actually exists as a separate repository which is visible in the **pc2ccs** organization (specifically, it is the repository https://github.com/pc2ccs/pc2ccs.github.io), one should NOT clone that repository nor attempt to edit any files within it.  This is because _that repository is dynamically regenerated, each time a PC&sup2; "build" occurs_.  The proper way to update the PC&sup2; github.io website is to edit files under **/website** in the **pc2v9** repository.
+[1] It is important to understand that, while the PC&sup2; github.io website actually exists as a separate repository which is visible in the **pc2ccs** organization (specifically, it is the repository https://github.com/pc2ccs/pc2ccs.github.io), one should NOT clone that repository nor attempt to edit any files within it.  This is because _that repository is dynamically regenerated, each time a PC&sup2; "build" occurs_.  The proper way to update the PC&sup2; github.io website is to use a _branch_ to edit files under **/website** in the **pc2v9** repository and then push those branch changes to the **pc2v9** repo.  Pushing the changes will initiate a [[Continuous Integration and Deployment (CI CD)]] build, which will regenerate the website.
 
 
     
