@@ -37,7 +37,12 @@ See [[Development Standards]] and [[Development Environment]] for guidelines on 
 
 This step is necessary because the _develop_ branch might have been updated between the time you last sync'd your repos (local and fork) with the PC2v9 code stream.  It is important to verify that your code works with the _latest_ develop branch; otherwise a Pull Request for your code is almost certainly going to be rejected.
 
-* Follow the instructions above under `Sync your fork with the upstream repository` to insure your local repo and your fork are up to date.  _Be sure to note that the above instructions include switching to the **develop** branch before doing the sync._
+* Follow the instructions above under `Sync your fork with the upstream repository` to insure your local repo and your fork are up to date.  _Be sure to note that the above instructions include switching to the **develop** branch before doing the sync._   The steps to do this (from above) are:
+```
+git fetch upstream
+git checkout develop
+git merge upstream/develop
+```
 
 * After sync'ing as described above, switch back to your _issue branch_: `git checkout i_issue#_issue_description`.
 
