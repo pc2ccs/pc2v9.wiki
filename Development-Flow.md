@@ -1,22 +1,28 @@
 All PC2-related projects are maintained in [Git repositories](https://git-scm.com/book/en/v1/Git-Basics-Getting-a-Git-Repository).  This article describes how a fix or new feature is added to a project in PC2.
 
-The process of making a change (a code fix or an enhancement) to a PC<sup>2</sup> project involves a series of steps, most of which are performed by the developer making the change.  In general the steps are as follows:
+The process of making a change (a code fix or an enhancement) to PC<sup>2</sup> involves a series of steps, most of which are performed by the developer proposing the change.  In general the steps are as follows:
 
 #### 1. Create your own copy of the PC2v9 repo (typically done just once):
 
-* [Create a GitHub fork](https://help.github.com/en/articles/fork-a-repo) of the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9).  This fork becomes a "copy" of the PC2v9 repo; it resides on the GitHub site.
+* [Create a GitHub account](https://github.com/join) if you don't already have one.
 
-* [Configure an upstream repository for your fork](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/configuring-a-remote-for-a-fork).  This sets the [PC2V9 Git Repository](https://github.com/pc2ccs/pc2v9) as the "upstream" repository for your GitHub fork, which allows you to keep your fork in sync with changes which may occur in the PC2V9 Git Repository.  
+* [Create a GitHub fork](https://help.github.com/en/articles/fork-a-repo) of the PC2v9 Git repository.  A fork can be created by going to the [PC2v9 GitHub repository](https://github.com/pc2ccs/pc2v9) and clicking the **Fork** icon in the upper right corner.  This fork becomes a "copy" of the PC2v9 repo; the fork resides in your account on the GitHub site and is implicitly linked to the PC2v9 repository (that is, the PC2v9 repository is the "origin" repo for your fork).
 
-* [Clone](https://git-scm.com/docs/git-clone) your fork of the PC2V9 GitHub repository onto your local machine (we call this the _local Git repo_): `git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`. See [this page](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository) for additional information about cloning GitHub repos.  
+* [Clone](https://git-scm.com/docs/git-clone) your fork of the PC2v9 GitHub repository onto your local machine (we call this the _local Git repo_).  The command-line instruction to do this will look like: `git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`.  Alternatively, the cloning can be done in Eclipse using the _Clone a Git Repository_ icon in the _Git Repositories_ "view" (this assumes you have installed the Eclipse _**Egit**_ plugin).   Your local Git repo will have your GitHub fork as its "origin" repo.  See [this page](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository) for additional information about cloning GitHub repos.
 
-You now have a local Git repo which has your GitHub fork as its "origin", and where your GitHub fork has the PC2v9 main repository as its "upstream" repo.  Typically, development work is done in the local Git repo and then pushed back up to your fork, followed by submitting a _Pull Request_ (see the instructions below for details).
+* Configure the PC2v9 repository as the "upstream" repository for your clone. (The term "upstream" here refers to the repository which is _upstream from the **origin** repository_ -- that is, the repository which is the "origin repo for _your clone's origin repo_".)  Setting the "upstream" for your clone allows you to keep your clone and your fork in sync with changes which may occur in the PC2v9 Git Repository.  Note the following with respect to configuring the upstream repository:
+  * The command-line instruction to set the upstream for your local clone is `git remote add upstream https://github.com/pc2ccs/pc2v9`.  
+  * In Eclipse, setting the upstream can be done by right-clicking on the local repository in the _Git Repositories_ view and using the **Add Entry** function to add new entries for **remote.upstream.fetch** and **remote.upstream.url**.   
+  * The Eclipse _Egit_ Git plugin sometimes uses the term _upstream_ to refer to the _origin_ repository.  (For example, the Eclipse Egit menu item "**Push to Upstream**" actually means "push to **origin**".)  Do not confuse this usage of the term _upstream_ with the _upstream remote_ being added to your clone in this step.
+  * See [this page](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/configuring-a-remote-for-a-fork) for additional information about configuring upstream repositories for forks.
+
+After completing the above steps you will have a local Git repo which has your GitHub fork as its "origin", where your GitHub fork has the PC2v9 main repository as _its_ "origin" repo, and where your local clone has the PC2v9 main repo as its "upstream".  Typically, development work is done in the local Git repo and then pushed back up to your fork, followed by submitting a _Pull Request_ (see the instructions below for details).
 
 #### 2. Develop your fix or new feature on an issue branch in your local repo:
 
 * Insure there is a bug report for the work filed in the [PC2V9 Git Issues](https://github.com/pc2ccs/pc2v9/issues).
 
-* [Sync your fork with the upstream repository](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork).  This updates both your local repo and your GitHub fork with any changes which have been made in the original PC2V9 repository; this should be done periodically to insure that your fork remains up-to-date.  (Note that the preceding link talks about sync'ing with the _master_ branch, which is not something you should do; PC2V9 local clones and GitHub forks should be sync'd with the _develop_ branch.) The steps to do this are:
+* [Sync your fork with the upstream repository](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork).  This updates both your local repo and your GitHub fork with any changes which have been made in the original PC2v9 repository; this should be done periodically to insure that your fork remains up-to-date.  (Note that the preceding link talks about sync'ing with the _master_ branch, which is not something you should do; PC2v9 local clones and GitHub forks should be sync'd with the _develop_ branch.) The steps to sync your fork with the upstream repo are:
   * Fetch the branches and their respective commits from the upstream repository into your local clone: `git fetch upstream`
   * Check out the _develop_ branch in your local clone: `git checkout develop`
   * Merge the changes from the upstream/develop branch into your local develop branch: `git merge upstream/develop`
