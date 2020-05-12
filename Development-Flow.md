@@ -25,7 +25,7 @@ After completing the above steps you will have a local Git repo which has your G
 
 #### 2. Develop your fix or new feature on an issue branch in your local repo:
 
-* Insure there is a bug report for the work filed in the [PC2V9 Git Issues](https://github.com/pc2ccs/pc2v9/issues).
+* Insure there is a bug (issue) report for the work filed in the [PC2V9 Git Issues](https://github.com/pc2ccs/pc2v9/issues).
 
 * [Sync your fork with the upstream repository](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/syncing-a-fork).  This updates both your local repo and your GitHub fork with any changes which have been made in the original PC2v9 repository; this should be done periodically to insure that your fork remains up-to-date.  (Note that the preceding link talks about sync'ing with the _master_ branch, which is not something you should do; PC2v9 local clones and GitHub forks should be sync'd with the _develop_ branch.) The steps to sync your fork with the upstream repo are:
   * Fetch the branches and their respective commits from the upstream repository into your local clone: `git fetch upstream`
