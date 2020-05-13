@@ -33,9 +33,13 @@ After completing the above steps you will have a local Git repo which has your G
   * Merge the changes from the upstream/develop branch into your local develop branch: `git merge upstream/develop`
   * Push the updated local repo up to your PC2v9 GitHub fork: `git push`.
 
-* Create an _issue branch_ in your local Git repo for doing the development work, and switch to that branch: `git checkout -b i_issue#_issue_description`. See [[Development Standards]] regarding guidelines for naming PC2v9 branches; see [[Development Policies and Procedures]] for additional details on working on issue branches.
+* Create an _issue branch_ in your local Git repo for doing the development work, and switch to that branch.  
+   * The command-line statement for creating and switching to ("checking out") a new branch is: `git checkout -b branchName`. 
+   * In Eclipse (with Egit installed) this can be done by right-clicking on the project and selecting **Team > Switch To > New branch** and entering the branch name.  You should also check the boxes "**Check out new branch**" and "**Configure upstream for push and pull**" (recall from above that Egit references to "upstream" are actually references to "origin").
 
-* In an IDE (such as Eclipse) develop your code change(s) on the issue branch in the local Git repo.
+   Branch names should be of the form _**i_issue#_issue_description**_.  See [[Development Standards]] regarding further guidelines for naming PC2v9 branches; see [[Development Policies and Procedures]] for additional details on working on issue branches.
+
+* Develop your code change(s) on the issue branch in the local Git repo (for example, using an IDE such as Eclipse).
 See [[Development Standards]] and [[Development Environment]] for guidelines on developing code for PC2v9.
 
 * _**Test**_ your code changes, by writing and running [JUnit](https://junit.org/junit5/) tests.  JUnit tests should be located in the **./test** folder, under the appropriate Java package.
