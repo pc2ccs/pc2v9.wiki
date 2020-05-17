@@ -1,8 +1,6 @@
 ## Overview
 
-PC&sup2; uses [GitHub Pages](https://pages.github.com/) to build its [github.io website](https://pc2ccs.github.io/).  
-
-The PC&sup2; github.io website is a set of static web pages which are dynamically created (updated) 
+The PC&sup2; [github.io website](https://pc2ccs.github.io/) is a set of static web pages which are dynamically created (updated) 
 each time a new "build" is created.  That is, each time an update is pushed to either the "develop" or "master" branch, a new (set of) web pages is built.
 
 Building the web pages is done by a tool called [Hugo](https://gohugo.io/).  Hugo is invoked as one of the steps in the PC&sup2; [[Continuous Integration and Deployment (CI CD)]] process, which is controlled by the file _.gitlab-ci.yml_.  (Specifically, this file gets executed (on [GitLab](https://gitlab.com/)) each time a GitHub change invokes the PC&sup2; GitLab build pipeline, and the file contains an invocation of Hugo as one of its stages.)
