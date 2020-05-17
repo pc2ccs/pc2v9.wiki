@@ -16,13 +16,12 @@ in understanding the PC&sup2; code and/or contributing bug fixes and enhancement
 
 A complete "Table of Contents" for the PC2 Wiki can be found at [[Contents]].
 
-The home page for PC&sup2; can be found [here](http://www.ecs.csus.edu/pc2/); the latest version of PC&sup2; can be downloaded from [this page](http://www.ecs.csus.edu/pc2/pc2code.html).  PC&sup2; is free to download and use.
+The home page for PC&sup2; can be found [here](https://pc2ccs.github.io/); the latest version of PC&sup2; can be downloaded from [this page](https://pc2ccs.github.io/current/).  PC&sup2; is open source and free to download and use; see the [License file](https://github.com/pc2ccs/pc2v9/blob/develop/LICENSE.TXT) for information regarding terms of use.
 
 If you have any questions send e-mail to the PC&sup2; Team at: **_pc2@ecs.csus.edu_**.
 
 If you have a request for an enhancement (or to report a bug) visit the [PC&sup2; GitHub Issues page](https://github.com/pc2ccs/pc2v9/issues/new/choose).
-
-If you have questions look at the [Troubleshooting](https://undefined.url.com) article for answers and other information.  
+ 
 
 
 
