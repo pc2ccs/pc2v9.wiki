@@ -82,6 +82,14 @@ icon: fas fa-home
 ```
 This table, which comes from the **/content/_index.md** file, causes Hugo to add a left-nav bar item named **Home** which links to the **_index.md** page.   See the Hugo documentation for further information on exactly how this table is used by Hugo.
 
+### Webpage Post-processing
+
+As described above, Hugo creates a set of static HTML pages.  These pages are contained in files all named **index.html** - one for each website page.  The main website page (the "home page") **index.html** file is stored at the root of the website structure, while additional web page **index.html** files are stored in subfolders corresponding to the page name.  (For example, Hugo creates files **current/index.html**, **all-builds/index.html**, and **previous/index.html** corresponding respectively to the static web pages for the _Current Downloads_, _All Builds_, and _Previous Stable Downloads_ pages.)
+
+Following creation of the web page **index.html** files, and prior to pushing those files from GitLab to the **pc2ccs.github.io** website, the [[Continuous Integration and Deployment (CI CD)]] process controlled by the _.gitlab-ci.yml_ file applies an additional _post-processing_ step to the **index.html** files: it runs [**sed**](https://www.gnu.org/software/sed/) on them to replace occurences of the string `&amp;` with a single `&` character.  This is necessary to correct the rendering of certain character strings (for example, the string `PC&sup2;`, which is expected to be rendered as "PC&sup2;").  Hugo expands the `&` character in `PC&sup2;` to `&amp;`; this post-processing step restores it to a single `&` character.
+
+This means that if a new web page is added under **/content**, that web page folder and file name should be added to the `sed` post-processing command in the _.gitlab-ci.yml_ file. Otherwise, literals using HTML "ampersand character codes" will not be rendered properly on the page.
+
 ---------
 [1] It is important to understand that, while the PC&sup2; github.io website actually exists as a separate repository which is visible in the **pc2ccs** organization (specifically, it is the repository https://github.com/pc2ccs/pc2ccs.github.io), one should NOT clone that repository nor attempt to edit any files within it.  This is because _that repository is dynamically regenerated, each time a PC&sup2; "build" occurs_.  The proper way to update the PC&sup2; github.io website is to use a _branch_ to edit files under **/website** in the **pc2v9** repository and then push those branch changes to the **pc2v9** repo.  Pushing the changes will initiate a [[Continuous Integration and Deployment (CI CD)]] build, which will regenerate the website.
 
