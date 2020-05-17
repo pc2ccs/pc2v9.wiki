@@ -7,7 +7,7 @@ Building the web pages is done by a tool called [Hugo](https://gohugo.io/).  Hug
 
 Hugo reads a set of files under the folder **pc2v9/website** to determine what the content of the web pages should be and how the pages should be formatted. Details of the complete Hugo directory structure under **/website** can be found [here](https://gohugo.io/getting-started/directory-structure/), but the following are the most relevant for the PC&sup2; website:
 
-* **/content** : contains [Markdown](https://guides.github.com/features/mastering-markdown/) files describing the basic content of each of the main PC&sup2; website pages. _These are the files that one would edit to change the basic contest of a given web page._[1]  Content pages (Markdown files) for the website currently include:
+* **/content** : contains [Markdown](https://guides.github.com/features/mastering-markdown/) files describing the basic content of each of the main PC&sup2; website pages. _These are the files that one would edit to change the basic content of a given web page._[1]  Content pages (Markdown files) for the website currently include:
   * **_index.md**: the main "home page" for the website.
   * **all-builds.md**: a page containing links to PC&sup2; builds in chronological order.
   * **current.md**: a page with links to the most recent **stable public release**, **next release candidate**, and **most recent nightly** builds. This page also contains a link for downloading the current PC&sup2; Contest Administrator's Guide.
