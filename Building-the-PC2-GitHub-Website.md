@@ -97,9 +97,23 @@ The process of _creating new web pages_ and/or _updating existing web pages_ is 
 
 One way to accomplish this would be to submit a _Pull Request (PR)_ (see [[Guidelines for Submitting Pull Requests]]) and then have this PR be merged into the PC&sup2; code stream, causing the [[Continuous Integration and Deployment (CI CD)]] process to use Hugo to generate a new website (along with a new PC&sup2; distribution).   However, _this would be counter to the PC&sup2; [[Development Flow]]_, which requires that changes be _tested **before**_ they are merged into the PC&sup2; code stream.
 
-The alternative is to directly invoke Hugo on your local machine to generate a (local copy of the) website, and then to view the changes in the local website.  The first step to do this is as follows:
+The alternative is to directly invoke Hugo on your local machine to generate a (local copy of the) website, and then to view the changes in the local website.  In order to do this it is first necessary to pull the changes into your local Git repository.  
+
+### Obtaining the changes locally
+
+If the changes are part of a PC&sup2; GitHub _Pull Request_ which you have been asked to review, pulling the changes onto your local machine can be done as follows:
+- on the GitHub PR page, click the "**Check out locally**" drop-down box.  This should show a list of the Git commands which need to be executed in your local Git repo to fetch the changes locally.  Note: the commands can be copied to your clipboard by clicking the little "copy to clipboard" icon next to the drop-down list of commands.
+- In your local Git repository, execute each of the specified commands.  This will create a local branch containing the updated code.
+
+If you don't see a "**Check out locally**" button in the GitHub PR, you may be able to determine the necessary commands by going to the "**Merge Pull Request**" block in the GitHub PR and clicking on the text **_command line instructions_**.  This should display two sets of commands:  one set to pull the changes down to your machine, and a second set which would be used if you were going to _push_ changes back up to GitHub.  Use the first set of instructions, labeled **Step 1**, to pull the changes to your local machine (do not execute the second set of **Step 2** instructions).
+
+### Updating the local changes
+
+Once the code for the changes has been loaded into your local Git repository, the next step is the following:
 
 - From the **pc2v9** directory, execute the **./website/scripts/populate-releases.py** Python3 script (this requires having Python3 on your machine).  This script updates the JSON release information which Hugo uses in building the website pages.
+
+### Generating new website pages
 
 The next step is to use Hugo to generate the updated website pages.  There are two approaches which can be used:
 - generate the pages and then install them into an existing webserver (from where they can be viewed using any browser);  
@@ -110,7 +124,7 @@ The first approach has the advantage that you will be able to view the website p
 
 The second approach has the advantage that no "external" webserver is needed; Hugo will supply an embedded webserver which serves the pages to your browser.  The _disadvantage_ of this approach is that certain minor differences (related to display of HTML `&` literals; see below) may occur between the pages served by the Hugo embedded webserver and the way those pages will actually look when served by an external webserver.
 
-### Serving Webpages from an external WebServer
+#### Serving Webpages from an external WebServer
 The following steps are used to generate and view the website exactly as it will appear when served by a webserver.
 
 - From the **website** directory, run Hugo (execute the command `hugo` in the **website** folder).  (This requires having Hugo on your machine; see https://gohugo.io/getting-started/installing/)).  This causes Hugo to generate the website pages in a new folder named **public** under the **website** folder.
@@ -123,7 +137,7 @@ The following steps are used to generate and view the website exactly as it will
 - Open a browser to the URL for the root (**index.html**) page for the website being served by the webserver.
 - Use the browser to navigate around the website verifying the changes.
  
-### Serving Webpages from an internal Hugo WebServer
+#### Serving Webpages from an internal Hugo WebServer
 
 Instead of using the `hugo` command, an alternative way to examine the effects of website changes is to change to the **website** folder and execute the command `hugo server`.   This causes Hugo to build the website pages _in memory_ and then _run a webserver to serve them_. The Hugo webserver listens by default for connections on port **1313**; opening a browser to that port will display the "Home page" of the website and allow navigation around the website.  Note that the **./website/scripts/populate-releases.py** Python3 script should still be run prior to running Hugo, regardless of whether you use `hugo` or `hugo server`.
 
