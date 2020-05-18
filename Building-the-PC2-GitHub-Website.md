@@ -141,7 +141,14 @@ The following steps are used to generate and view the website exactly as it will
  
 #### Serving Webpages from an internal Hugo WebServer
 
-Instead of using the `hugo` command, an alternative way to examine the effects of website changes is to change to the **website** folder and execute the command `hugo server`.   This causes Hugo to build the website pages _in memory_ and then _run a webserver to serve them_. The Hugo webserver listens by default for connections on port **1313**; opening a browser to that port will display the "Home page" of the website and allow navigation around the website.  Note that the **./website/scripts/populate-releases.py** Python3 script should still be run prior to running Hugo, regardless of whether you use `hugo` or `hugo server`.
+Instead of using the `hugo` command, which generates web pages that must then be installed into a webserver, it is possible to use Hugo to both _generate_ the web pages and to also _serve them to a browser_.  The steps to do this are:
+
+- Change to the **website** folder.
+- Execute the command `hugo server`.   
+- Open a browser to the URL `http://localhost:1313`.  This opens the "Home page" of the website.
+- Use the browser to navigate around the website verifying the changes.
+
+The above commands cause Hugo to build the website pages _in memory_ and then _run an internal webserver to serve them_. The Hugo webserver listens by default for connections on port **1313**; opening a browser to that port will display the "Home page" of the website and allow navigation around the website.  Note that the **./website/scripts/populate-releases.py** Python3 script should still be run prior to running Hugo, regardless of whether you use `hugo` or `hugo server`.
 
 There are certain advantages to using `hugo server` (rather than `hugo`) to examine website changes.  In particular, the webserver created by `hugo server` _listens for any changes to the website files and automatically rebuilds the site when changes occur_.  This means it is not necessary to reexecute the `hugo` command for every change.
 
