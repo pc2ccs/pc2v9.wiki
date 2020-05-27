@@ -34,9 +34,11 @@ A number of PC&sup2; classes which use `DefaultScoringAlgorithm` to obtain curre
 
 Many other PC&sup2; classes, however, take the XML document string which is returned by `DefaultScoringAlgorithm.getStandings()` and apply [XSL Transformations (XSLT)](https://www.w3schools.com/xml/xsl_intro.asp) to it.  These are transformations which are used, for example, to transform XML into some corresponding formatted HTML representation. XSL Transformations use [XSL (e**X**tensible **S**tylesheet **L**anguage)](https://www.w3.org/Style/XSL/WhatIsXSL.html) _style sheets_ to specify how a given XML document is to be transformed.
 
-In PC&sup2; the process of applying XSL Transformations to XML standings in order to generate formatted HTML output is encapsulated in class `ScoreboardCommon`.  This class contains a public method `generateOutput()`, to which are passed (1) an XML document (String) containing the current standings, (2) the name of a directory (folder) containing XSL style sheets for each of the HTML scoreboard pages to be produced, and (3) the name of the directory where the transformed (output) HTML files are to be placed.  
+PC&sup2; classes which use XSLT and XSL style sheets to transform XML standings into HTML in this way include `ScoreboardModule`, `ScoreboardView`, and `StandingsHTMLPane`.  The first two of these (which are the primary classes which generate the public and private HTML scoreboard pages) use class `ScoreboardCommon` to perform the XSL transformation.  (The exception is the class `StandingsHTMLPane`; see below.)  
 
-PC&sup2; classes which use XSLT and XSL style sheets to transform  XML standings in this way include `ScoreboardModule` and `ScoreboardView`.  (In other words, these classes fetch current standings from an instance of `DefaultScoringAlgorithm` and pass the returned XML to an instance of `ScoreboardCommon.generateOutput()`.)  The default location for the corresponding XSL files is the folder `data/xsl` in the PC&sup2; installation folder; the output folder to which the transformed results are written is specified by the code which invokes `ScoreboardCommon.generateOutput()`.
+The `ScoreboardCommon` class contains a public method `generateOutput()`, which receives (1) an XML document (String) containing the current standings, (2) the name of a directory (folder) containing XSL style sheets for each of the HTML scoreboard pages to be produced, and (3) the name of the directory where the transformed (output) HTML files are to be placed.  
+
+In other words, the `ScoreboardModule` and `ScoreboardView` classes fetch current standings from an instance of `DefaultScoringAlgorithm` and pass the returned XML to an instance of `ScoreboardCommon.generateOutput()`, along with specifications for where to find the XSL style sheet files defining the transformations and for where to put the transformed (HTML) result. The default location for the XSL files is the folder `data/xsl` in the PC&sup2; installation folder.  The output folder to which the transformed results are written is either the location specified by the configuration property for the JUDGE (private) HTML pages or the location specified by the configuration property for the PUBLIC pages (the choice is determined by the code which invokes `ScoreboardCommon.generateOutput()`.
 
 ** Description here of how `ScoreboardCommon.generateOutput()` works...
 
@@ -60,6 +62,9 @@ Method `generateOutput()` first obtains the current _scoring properties_ for the
 * xxx
 
 `ScoreboardModule.generateOutput()` is also invoked by the listeners which were added during `ScoreboardModule` initialization; this is what causes contest standings (for example, the public and private HTML page files) to be updated when something changes in the contest.
+
+### StandingsHTMLPane
+**(This class does not use `ScoreboardCommon` to perform its XML Transformation...)
 
 
 ## See Also
