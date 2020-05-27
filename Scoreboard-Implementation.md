@@ -30,15 +30,20 @@ In addition, a given instance of `DefaultScoringAlgorithm` can be configured via
 Following the above filtering rules,  `getStandings()` ranks all teams according to number of problems solved, then within that category according to "penalty points" (computed by multiplying the number of "NO" runs on solved problems by the Penalty Points value specified in the contest configuration).  Ties at this point are ranked according to earliest time of last solution (with ties at that level broken alphabetically by team name). 
 
 ## Standings Transformations
+### Transformations Overview
 A number of PC&sup2; classes which use `DefaultScoringAlgorithm` to obtain current contest standings use the XML standings returned by `getStandings()` directly.  Classes which operate like this include `api.implementation.GenerateStandings`, `exports.ccs.ResultsFile`, `ui.StandingsPane`, and multiple classes in package **core.report**.
 
 Many other PC&sup2; classes, however, take the XML document string which is returned by `DefaultScoringAlgorithm.getStandings()` and apply [XSL Transformations (XSLT)](https://www.w3schools.com/xml/xsl_intro.asp) to it.  These are transformations which are used, for example, to transform XML into some corresponding formatted HTML representation. XSL Transformations use [XSL (e**X**tensible **S**tylesheet **L**anguage)](https://www.w3.org/Style/XSL/WhatIsXSL.html) _style sheets_ to specify how a given XML document is to be transformed.
 
-PC&sup2; classes which use XSLT and XSL style sheets to transform XML standings into HTML in this way include `ScoreboardModule`, `ScoreboardView`, and `StandingsHTMLPane`.  The first two of these (which are the primary classes which generate the public and private HTML scoreboard pages) use class `ScoreboardCommon` to perform the XSL transformation.  (The exception is the class `StandingsHTMLPane`; see below.)  
+### Invoking Transformations
+
+PC&sup2; classes which use XSLT and XSL style sheets to transform XML standings into HTML include `ScoreboardModule`, `ScoreboardView`, and `StandingsHTMLPane`.  The first two of these (which are the primary classes which generate the public and private HTML scoreboard pages) use class `ScoreboardCommon` to perform the XSL transformation.  (The exception is the class `StandingsHTMLPane`; see below.)  
 
 The `ScoreboardCommon` class contains a public method `generateOutput()`, which receives (1) an XML document (String) containing the current standings, (2) the name of a directory (folder) containing XSL style sheets for each of the HTML scoreboard pages to be produced, and (3) the name of the directory where the transformed (output) HTML files are to be placed.  
 
 In other words, the `ScoreboardModule` and `ScoreboardView` classes fetch current standings from an instance of `DefaultScoringAlgorithm` and pass the returned XML to an instance of `ScoreboardCommon.generateOutput()`, along with specifications for where to find the XSL style sheet files defining the transformations and for where to put the transformed (HTML) result. The default location for the XSL files is the folder `data/xsl` in the PC&sup2; installation folder.  The output folder to which the transformed results are written is either the location specified by the configuration property for the JUDGE (private) HTML pages or the location specified by the configuration property for the PUBLIC pages (the choice is determined by the code which invokes `ScoreboardCommon.generateOutput()`.
+
+### Performing Transformations
 
 ** Description here of how `ScoreboardCommon.generateOutput()` works...
 
