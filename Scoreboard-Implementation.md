@@ -30,8 +30,19 @@ In addition, a given instance of `DefaultScoringAlgorithm` can be configured via
 
 Following the above filtering rules,  `getStandings()` ranks all teams according to number of problems solved, then within that category according to "penalty points" (computed by multiplying the number of "NO" runs on solved problems by the Penalty Points value specified in the contest configuration).  Ties at this point are ranked according to earliest time of last solution (with ties at that level broken alphabetically by team name). 
 
+## Standings Transformations
+A number of PC&sup2; classes which use `DefaultScoringAlgorithm` to obtain current contest standings use the XML standings returned by `getStandings()` directly.  Classes which operate like this include `api.implementation.GenerateStandings`, `exports.ccs.ResultsFile`, `ui.StandingsPane`, and multiple classes in package **core.report**.
 
-## Modules Which Use `DefaultScoringAlgorithm`
+Many other PC&sup2; classes, however, take the XML document string which is returned by `DefaultScoringAlgorithm.getStandings()` and apply [XSL Transformations (XSLT)](https://www.w3schools.com/xml/xsl_intro.asp) to it.  These are transformations which are used, for example, to transform XML into some corresponding formatted HTML representation. XSL Transformations use [XSL (e**X**tensible **S**tylesheet **L**anguage)](https://www.w3.org/Style/XSL/WhatIsXSL.html) _style sheets_ to specify how a given XML document is to be transformed.
+
+In PC&sup2; the process of applying XSL Transformations to XML standings in order to generate formatted HTML output is encapsulated in class `ScoreboardCommon`.  This class contains a public method `generateOutput()`, to which are passed (1) an XML document (String) containing the current standings, (2) the name of a directory (folder) containing XSL style sheets for each of the HTML scoreboard pages to be produced, and (3) the name of the directory where the transformed (output) HTML files are to be placed.  
+
+PC&sup2; classes which use XSLT and XSL style sheets to transform  XML standings in this way include `ScoreboardModule` and `ScoreboardView`.  (In other words, these classes fetch current standings from an instance of `DefaultScoringAlgorithm` and pass the returned XML to an instance of `ScoreboardCommon.generateOutput()`.)  The default location for the corresponding XSL files is the folder `data/xsl` in the PC&sup2; installation folder; the output folder to which the transformed results are written is specified by the code which invokes `ScoreboardCommon.generateOutput()`.
+
+** Description here of how `ScoreboardCommon.generateOutput()` works...
+
+
+## Modules Details
 ### ScoreboardModule
 Logging in to a _scoreboard_ account and specifying **--nogui** on the command line instantiates a `ScoreboardModule`. This class initializes itself with two instances of `DefaultScoringAlgorithm` -- one named `algo` for computing private (complete) standings and a second named `algoFrozen` for computing public standings which respect any configured scoreboard freeze period.  The class initialization also includes creating an instance of class `ScoreboardCommon`, named `scoreboardCommon`, which is used to perform most of the work which all scoreboard computations have in common.
 
