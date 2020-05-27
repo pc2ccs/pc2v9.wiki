@@ -4,9 +4,8 @@ As described at [[Scoreboard Viewing]], PC&sup2; contains a variety of places wh
 * Standings listings which appear on a variety of PC&sup2; interactive displays such as the **Admin** and **Scoreboard** modules.
 * Output files which contain standings data suitable for uploading and processing by external tools.
 
-Each of the above types of standings information can be generated from a number of different locations in the PC&sup2; code.  
+Each of the above types of standings information can be generated from a number of different locations in the PC&sup2; code.  One such place is the class `ScoreboardModule`, which is instantiated when a user logs into a _scoreboard_ account specifying "**--nogui**" on the command line.   Once it is running, `ScoreboardModule` outputs updated HTML page files (both the public and private sets) whenever a potential-standings-changing event occurs. (Events which can potentially cause a standings change include changes in the problem set, account information, submission judgments, and certain other contest configuration items.)
 
-One such place is the class `ScoreboardModule`, which is instantiated when a user logs into a _scoreboard_ account specifying "**--nogui**" on the command line.   Once it is running, `ScoreboardModule` outputs updated HTML page files (both the public and private sets) whenever a potential-standings-changing event occurs. (Events which can potentially cause a standings change include changes in the problem set, account information, submission judgments, and certain other contest configuration items.)
 `ScoreboardModule` also updates the contents of output files `results.xml` and `pc2export.dat` containing exported standings information.
 
 Another class which generates both public and private HTML files is `ScoreboardView`, which is displayed when an _interactive_ login using a _scoreboard_ account occurs.  Any change in contest standings causes `ScoreboardView` to automatically update both the public and private HTML pages.
