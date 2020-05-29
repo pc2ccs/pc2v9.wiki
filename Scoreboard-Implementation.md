@@ -45,7 +45,7 @@ In other words, the `ScoreboardModule` and `ScoreboardView` classes fetch curren
 
 ### Performing Transformations
 
-See [[Scoreboard Configuration]] and [[Scoreboard Transformations]] for a details on how Scoreboard Transformations are specified and executed using XSL Transformations.
+See [[Scoreboard HTML Configuration]] and [[Scoreboard HTML Transformations]] for a details on how Scoreboard Transformations are specified and executed using XSL Transformations.
 
 ## Module Details
 ### ScoreboardModule
