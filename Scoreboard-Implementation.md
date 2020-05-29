@@ -35,7 +35,7 @@ A number of PC&sup2; classes which use `DefaultScoringAlgorithm` to obtain curre
 
 Many other PC&sup2; classes, however, take the XML document string which is returned by `DefaultScoringAlgorithm.getStandings()` and apply [XSL Transformations (XSLT)](https://www.w3schools.com/xml/xsl_intro.asp) to it.  These are transformations which are used, for example, to transform XML into some corresponding formatted HTML representation. XSL Transformations use [XSL (e**X**tensible **S**tylesheet **L**anguage)](https://www.w3.org/Style/XSL/WhatIsXSL.html) _style sheets_ to specify how a given XML document is to be transformed.
 
-### Applying Transformations
+### Invoking Transformations
 
 PC&sup2; classes which use XSLT and XSL style sheets to transform XML standings into HTML include `ScoreboardModule`, `ScoreboardView`, and `StandingsHTMLPane`.  The first two of these (which are the primary classes which generate the public and private HTML scoreboard pages) use class `ScoreboardCommon` to perform the XSL transformation.  (The exception is the class `StandingsHTMLPane`; see below.)  
 
@@ -49,21 +49,21 @@ See [[Scoreboard Configuration]] and [[Scoreboard Transformations]] for a detail
 
 ## Module Details
 ### ScoreboardModule
-Logging in to a _scoreboard_ account and specifying **--nogui** on the command line instantiates a `ScoreboardModule`. This class initializes itself with two instances of `DefaultScoringAlgorithm` -- one named `algo` for computing private (complete) standings and a second named `algoFrozen` for computing public standings which respect any configured scoreboard freeze period.  The class initialization also includes creating an instance of class `ScoreboardCommon`, named `scoreboardCommon`, which is used to perform most of the work which all scoreboard computations have in common.
+Logging in to a _scoreboard_ account and specifying **--nogui** on the command line instantiates a `ScoreboardModule`. This class initializes itself with two instances of `DefaultScoringAlgorithm` -- one named `algo` for computing private (complete) standings and a second named `algoFrozen` for computing public standings which respect any configured scoreboard freeze period.  The class initialization also includes creating an instance of class `ScoreboardCommon` which is used to perform most of the work which scoreboard computations have in common.
 
 The class which instantiates the `ScoreboardModule` is expected to invoke its `setContestAndController()` method.  This method in turn invokes method `startScoreboard()`, which does the following:
-* set the `obeyFreeze` flag in the `algoFrozen` instance of `DefaultScoringAlgorithm` to true.
+* set the `obeyFreeze` flag in the `algoFrozen` instance of `DefaultScoringAlgorithm` to true.  This provides `ScoreboardModule` with two instances of `DefaultScoringAlgorithm`: one to compute private (current, actual) standings and a second whose results take into account any "scoreboard freeze" period.
 * determine the location of `xslDir`, a directory containing [XSL](https://www.w3.org/Style/XSL/) directives for transforming XML documents.
 * add listeners for contest events, including changes in contest time, accounts, problems, languages, submissions ("runs" in PC&sup2; terminology), and contest settings.
-* invokes local method `generateOutput()`.
 
-Method `generateOutput()` first obtains the current _scoring properties_ for the contest, then invokes `getStandings()` in the `algo` instance of `DefaultScoringAlgorithm`, passing to it the current contest and scoring properties and getting back the XML for the (actual, complete, non-freeze-respecting) contest standings.  This XML string is then passed to another local method named `generateOutput(String)`, which does the following:
+Once the above initialization is completed, `ScoreboardModule` invokes local method `generateOutput()`. This method first obtains the current _scoring properties_ for the contest, then invokes `getStandings()` in the `algo` instance of `DefaultScoringAlgorithm`, passing to it the current contest and scoring properties and getting back the XML for the (actual, complete, non-freeze-respecting) contest standings.  This XML string is then passed to another local method named `generateOutput(String)`, which does the following:
 
 * obtain from the contest scoring properties the location (folder) where the "judges" (a.k.a. "private") HTML scoreboard pages should be stored.
 * invoke the `scoreboardCommon` method `generateOutput()`, passing to it the (private, complete) XML standings string, the location of the XSL directory, and the location of the (private) output HTML folder.  The `ScoreboardCommon.generateOutput()` method uses these values to produce the HTML output for the (private) scoreboard pages.
-* invoke the `scoreboardCommon` method `generateResults()` method, passing to it the private XML standings string and the location of the XSL directory, along with the current contest model and controller.  Method `generateResults()` uses this information to generate "results" information in the current folder (which results can subsequently be used, for 
+* invoke the `scoreboardCommon` method `generateResults()` method, passing to it the private XML standings string and the location of the XSL directory, along with the current contest model and controller.  Method `generateResults()` uses this information to generate "results" information in the current folder (which results can subsequently be used, for exporting current standings).
 * obtain from the scoring properties the location where the "public" HTML scoreboard pages should be stored.
-* xxx
+* invoke method `getStandings()` in the `algofrozen` instance of `DefaultScoringAlgorithm`, obtaining from it a (filtered, public) view of the standings.
+* again invoke the `scoreboardCommon` method `generateOutput()`, passing to it the (public) XML standings string, the location of the XSL directory, and the location of the (public) output HTML folder.  The `ScoreboardCommon.generateOutput()` method uses these values to produce the HTML output for the (public) scoreboard pages.
 
 `ScoreboardModule.generateOutput()` is also invoked by the listeners which were added during `ScoreboardModule` initialization; this is what causes contest standings (for example, the public and private HTML page files) to be updated when something changes in the contest.
 
