@@ -86,8 +86,16 @@ The `ScoreboardView.generateOutput()` method operates almost identically to the 
 * obtain from the scoring properties the location where the "public" HTML scoreboard pages should be stored.
 * invoke method `getStandings()` in the `algofrozen` instance of `DefaultScoringAlgorithm`, obtaining from it a (filtered, public) view of the standings.
 * again invoke the `scoreboardCommon` method `generateOutput()`, passing to it the (public) XML standings string, the location of the XSL directory, and the location of the (public) output HTML folder.  The `ScoreboardCommon.generateOutput()` method uses these values to produce the HTML output for the (public) scoreboard pages.
+
+
 ### StandingsHTMLPane
-**(This class does not use `ScoreboardCommon` to perform its XML Transformation...)
+
+When the `AdministratorView` class is initialized (specifically, when `AdministratorView.setContestAndController()` is invoked), it constructs a new `StandingsHTMLPane()` and adds it to the Administrator view.  The instance of `StandingsHTMLPane()` is initialized with a _style sheet_ specification of `full.xsl`.  Initialization also registers listeners which respond to changes in Accounts, Problems, Submissions (Runs), and various other contest properties by invoking `StandingsHTMLPane.refreshStandings()`.  Initialization also includes creation of an instance of `DefaultScoringAlgorithm`.
+
+When `refreshStandings` is invoked (due to a change in one of the listened-for properties), it invokes `DefaultScoringAlgorithm.getStandings()` to obtain the XML string for the (current, actual) contest standings.  At this point, unlike `ScoreboardModule` and `ScoreboardView` (which use `ScoreboardCommon` to process the standings), `StandingsHTMLPane` invokes its own `transformAndDisplay()` method, passing it the XML standings and the previously-specified _style sheet_ name.
+
+Method `transformAndDisplay` constructs an instance of class `core.util.XSLTransformer` and passes to it the XML standings string and the XSL style sheet to be used to transform the XML string into HTML.   The returned (transformed) HTML is then passed to method `viewHTML`, which writes the HTML to a temporary file and then uses that file to load the text area of the `StandingsHTMLPane`.
+
 
 
 ## See Also
