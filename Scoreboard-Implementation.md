@@ -67,6 +67,10 @@ Once the above initialization is completed, `ScoreboardModule` invokes local met
 
 `ScoreboardModule.generateOutput()` is also invoked by the listeners which were added during `ScoreboardModule` initialization; this is what causes contest standings (for example, the public and private HTML page files) to be updated when something changes in the contest.
 
+### ScoreboardView
+Logging in to a _scoreboard_ account _without_ specifying the "**--nogui**' parameter creates an instance of the `ScoreboardView` class.  
+
+
 ### StandingsHTMLPane
 **(This class does not use `ScoreboardCommon` to perform its XML Transformation...)
 
