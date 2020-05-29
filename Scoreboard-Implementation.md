@@ -100,5 +100,5 @@ Method `transformAndDisplay` constructs an instance of class `core.util.XSLTrans
 
 ## See Also
 * [[Scoreboard Viewing]]
-* [[Scoreboard Configuration]]
-* [[Scoreboard Transformations]]
+* [[Scoreboard HTML Configuration]]
+* [[Scoreboard HTML Transformations]]
