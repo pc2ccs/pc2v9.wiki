@@ -76,6 +76,8 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
   * [[WTI API Project Implementation Details]]
   * [[WTI Build Package Details]]
   * [[Web Team Interface Upgrades]], a list of upgrade tasks waiting to be implemented
+* [[Scoreboard Implementation]], which covers details on how the various PC&sup2; scoreboard displays are generated.
+* [[Scoreboard HTML Transformations]], which explains how the system applies XSL Transformations in generating scoreboards.
 * [[Contest Clock]], which describes various things about how PC&sup2; manages "contest time"
 * [[Technical Debts]], a list of "technical deficits" -- places that should be fixed/improved in the code.
 * [[Evil Programs]], a description of PC2V9 sample submissions designed to cause a [[Security Violation]].
