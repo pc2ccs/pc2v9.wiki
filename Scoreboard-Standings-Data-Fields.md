@@ -57,4 +57,4 @@ The following fields in the XML standings document can be included in XSL docume
 `problem/@lastSolutionTime` | The time of the most recent solution of this problem
 `@totalAttempts` | The total number of submissions by all teams
 `@totalSolved` | The total number of correct problem solutions by all teams
-`problemsAttempted` | The total number of submissions by all teams
+`@problemsAttempted` | The total number of submissions by all teams
