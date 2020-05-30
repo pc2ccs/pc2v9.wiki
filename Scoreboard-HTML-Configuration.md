@@ -90,3 +90,4 @@ Using formatting similar to the above, the user can arrange to have the HTML out
 * [[Scoreboard Viewing]]
 * [[Scoreboard Implementation]]
 * [[Scoreboard HTML Transformations]]
+* [[Scoreboard Standings Data Fields]]
