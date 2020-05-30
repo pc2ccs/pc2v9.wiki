@@ -12,7 +12,8 @@ The [PC2 User's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-User%27s-Wiki) ha
   * [Using a web browser to access PC2](https://github.com/pc2ccs/pc2v9/wiki/Web-Access) 
   * [[Contest Clock]], a description of how PC&sup2; allows the Contest Administrator to manage contest time. 
   * [[Scoreboard Viewing]], information on how the Contest Administrator can provide both public and private scoreboards.
-  * [[Scoreboard HTML Configuration]], which describes how the Contest Administrator can change the formatting of the scoreboard pages produced by PC&sup2;.
+  * [[Scoreboard HTML Configuration]], which describes how the Contest Administrator can use [XSL Transformations (XSLT)](https://www.w3schools.com/xml/xsl_intro.asp) to change the formatting of the scoreboard pages produced by PC&sup2;.
+  * [[Scoreboard Standings Data Fields]], a listing of data fields which a user can access when applying XSL Transformations for reformatting scoreboard pages.
   * What [Validators](https://github.com/pc2ccs/pc2v9/wiki/Validators) are and how they work, including both 
     * [[Input-Validators]] and 
     * [[Output Validators]], which comprise several types:
