@@ -62,5 +62,5 @@ The following fields in the XML standings document can be included in XSL docume
 ## See Also
 * [[Scoreboard Viewing]]
 * [[Scoreboard Implementation]]
+* [[Scoreboard HTML Configuration]]
 * [[Scoreboard HTML Transformations]]
-* [[xxx]]
