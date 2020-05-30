@@ -4,6 +4,7 @@ In all cases, applying XSL Transformations is accomplished by creating an instan
 
 Internally, the `pc2.core.util.XSLTransformer` class uses the Java class `javax.xml.transform.TransformerFactory` to construct a new `TransformerFactory`, installs the specified XSL transformation into that factory, and then invokes the factory's `transform()` method to transform the specified XML into output stored at the specified output location.
 
+The `XSLTransformer` class has a `main()` method, which allows it to be used for stand-alone testing of XSL files.  It expects three arguments:  (1) the name of an XSL file; (2) the name of an XML file; and (3) the name of an output file.  Running `XSLTransformer` as a Java class and providing it with these arguments will cause it to apply the XSL transformations in the specified XSL file to the XML standings contained in the specified XML file and store the result in the specified output file.
 
 ## See Also
 * [[Scoreboard Viewing]]
