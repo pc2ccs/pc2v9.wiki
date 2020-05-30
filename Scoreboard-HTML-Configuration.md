@@ -2,18 +2,19 @@
 
 As described at [[Scoreboard Viewing]], PC&sup2; supports generation of two sets of HTML scoreboard pages:  a _public_ set which shows the current standings _taking into account any configured "scoreboard freeze period"_, and a _private_ set which show the _current, actual standings_ ignoring any scoreboard freeze period.
 
-PC&sup2; initially generates standings in the form of XML strings, and then uses [XSL Transformations (XSLT)](https://www.w3schools.com/xml/xsl_intro.asp) to map those XML standings into HTML documents.
-The XSL Transformations which PC&sup2; uses to control the mapping from XML standings to formatted HTML are contained in the folder `data.xsl` under the PC&sup2; installation directory.  There is one `.xsl` file in the folder for each of the types of HTML files which PC&sup2; generates:
+PC&sup2; initially generates standings in the form of an XML string, and then uses [XSL Transformations (XSLT)](https://www.w3schools.com/xml/xsl_intro.asp) to map those standings into various HTML documents.
+The XSL Transformations which PC&sup2; uses to control the mapping from XML standings to formatted HTML are contained in the folder `data/xsl` under the PC&sup2; installation directory.  There is one `.xsl` file in the folder for each of the types of HTML files which PC&sup2; generates (actually, more correctly, it is the presence of an XSL file in the `data/xsl` directory which causes a corresponding HTML file to be generated).  The standard PC&sup2; distribution includes XSL files for the following pages: 
 * **full**, which contains the full standings including rank, team name, number of problems solved, and penalty time, listed in team rank order.
 * **fullnums**, same as **full** but also includes the team number in the "name" column.
 * **summary**, which in addition to the data shown in **full** also shows per-problem details of attempts and solutions by team.
 * **sumatt**, a summary of problem attempts and whether or not the problem was solved, ordered by team name (instead of by rank).
 * **sumtime**, a summary like **sumatt** but also showing (for solved problems) the time of solution.
+* **index**, a file containing the same data as **summary**, but augmented with a contest title, scoreboard status message indicating whether it is a "live" or "frozen" scoreboard, and formatted using embedded CSS stylesheet data.
 
-There is a default `.xsl` file in `./data/xsl` defining how each of these HTML pages should be formatted.  These files can be replaced by the user with XSLT files specifying any alternative desired transformations.  
+These files can be replaced by the user with XSLT files specifying any alternative desired transformations.  The user can also add additional `.xsl` files to the `data/xsl` directory to cause automatic generation of additional HTML files.  Each generated HTML file has a name corresponding to a `.xsl` file in the `data/xsl` directory, with `.html` appended as a suffix (replacing the `.xsl` suffix).
 
 ## XML Standings Format
-Modifying the XSL Transformations used to generate the output HTML requires an understanding of the format of the XML standings string which acts as input to the XSL Transformations. The standings string is a hierarchical XML document tree based on the PC&sup2; class `XMLMemento`, an instance of which is created by class `DefaultScoringAlgorithm` (which is the class used to generate current standings).  
+Modifying the XSL Transformations used to generate the output HTML, or adding new XSL Transformation files, requires an understanding of the format of the XML standings string which acts as input to the XSL Transformations. The standings string is a hierarchical XML document tree based on the PC&sup2; class `XMLMemento`, an instance of which is created by class `DefaultScoringAlgorithm` (which is the class used to generate current standings).  
 
 The root of the standings XML document tree is a node named `contestStandings`. Beneath this root node lies a child node named `standingsHeader` which contains fields such as `title`, `scoreboardMessage`, `systemName`, `systemVersion`, etc.  The `title` field is initialized to the contest title as given in the contest configuration (or to the string "title" if no contest title has been defined).  
 
