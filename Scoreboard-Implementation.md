@@ -27,7 +27,7 @@ The XML string returned by `DefaultScoringAlgorithm.getStandings()` is filtered 
 
 In addition, a given instance of `DefaultScoringAlgorithm` can be configured via method `setObeyFreeze(boolean)` to specify whether the output produced by `getStandings()` should take into account any configured "scoreboard freeze".  If _obeyFreeze_ is set to true, `getStandings()` will treat any submissions which were received during the configured "freeze period" as still "Pending", and will adjust the generated XML output string accordingly.
 
-`getStandings()` ranks all teams (taking the above filtering rules into account) according to number of problems solved, then within that category according to "penalty points" (computed by multiplying the number of "NO" runs on solved problems by the Penalty Points value specified in the contest configuration).  Ties at this point are ranked according to earliest time of last solution (with ties at that level broken alphabetically by team name).   The resulting standings are then returned as an XML document string.
+`getStandings()` ranks all teams (taking the above filtering rules into account) firstly according to number of problems solved, then secondarily within that category according to "penalty points" (computed by multiplying the number of "NO" runs on solved problems by the Penalty Points value specified in the contest configuration), and then thirdly within the second category according to earliest time of last solution.  Any teams remaining tied at that point are listed alphabetically by team name.   The resulting standings are then returned as an XML document string.
 
 ## Standings Transformations
 ### Transformations Overview
