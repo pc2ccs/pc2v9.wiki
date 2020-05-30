@@ -61,9 +61,9 @@ Once the above initialization is completed, `ScoreboardModule` invokes local met
 * obtain from the contest scoring properties the location (folder) where the "judges" (a.k.a. "private") HTML scoreboard pages should be stored.
 * invoke the `scoreboardCommon` method `generateOutput()`, passing to it the (private, complete) XML standings string, the location of the XSL directory, and the location of the (private) output HTML folder.  The `ScoreboardCommon.generateOutput()` method uses these values to produce the HTML output for the (private) scoreboard pages.
 * invoke the `scoreboardCommon` method `generateResults()` method, passing to it the private XML standings string and the location of the XSL directory, along with the current contest model and controller.  Method `generateResults()` uses this information to generate "results" information in the current folder (which results can subsequently be used for exporting current standings).
-* obtain from the scoring properties the location where the "public" HTML scoreboard pages should be stored.
-* invoke method `getStandings()` in the `algofrozen` instance of `DefaultScoringAlgorithm`, obtaining from it a (filtered, public) view of the standings.
-* again invoke the `scoreboardCommon` method `generateOutput()`, passing to it the (public) XML standings string, the location of the XSL directory, and the location of the (public) output HTML folder.  The `ScoreboardCommon.generateOutput()` method uses these values to produce the HTML output for the (public) scoreboard pages.
+* obtain from the scoring properties the location where the "public" HTML scoreboard pages should be stored. If the public HTML location is not empty and is not the same as the (previously-updated) private scoreboard location, the following is done:
+  * invoke method `getStandings()` in the `algofrozen` instance of `DefaultScoringAlgorithm`, obtaining from it a (filtered, public) view of the standings.
+  * again invoke the `scoreboardCommon` method `generateOutput()`, passing to it the (public) XML standings string, the location of the XSL directory, and the location of the (public) output HTML folder.  The `ScoreboardCommon.generateOutput()` method uses these values to produce the HTML output for the (public) scoreboard pages.
 
 `ScoreboardModule.generateOutput()` is also invoked by the listeners which were added during `ScoreboardModule` initialization; this is what causes contest standings (for example, the public and private HTML page files) to be updated when something changes in the contest.
 
