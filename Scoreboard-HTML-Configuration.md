@@ -2,8 +2,8 @@
 
 As described at [[Scoreboard Viewing]], PC&sup2; supports generation of two sets of HTML scoreboard pages:  a _public_ set which shows the current standings _taking into account any configured "scoreboard freeze period"_, and a _private_ set which show the _current, actual standings_ ignoring any scoreboard freeze period.
 
-PC&sup2; initially generates standings in the form of an XML string, and then uses [XSL Transformations (XSLT)](https://www.w3schools.com/xml/xsl_intro.asp) to map those standings into various HTML documents.
-The XSL Transformations which PC&sup2; uses to control the mapping from XML standings to formatted HTML are contained in the folder `data/xsl` under the PC&sup2; installation directory.  There is one `.xsl` file in the folder for each of the types of HTML files which PC&sup2; generates (actually, more correctly, it is the presence of an XSL file in the `data/xsl` directory which causes a corresponding HTML file to be generated).  The standard PC&sup2; distribution includes XSL files for the following pages: 
+PC&sup2; initially generates standings in the form of a hierarchical XML document string, and then uses [XSL Transformations (XSLT)](https://www.w3schools.com/xml/xsl_intro.asp) to map those standings into various HTML documents.
+The XSL Transformations which PC&sup2; uses to control the mapping from XML standings to formatted HTML are contained in the folder `data/xsl` under the PC&sup2; installation directory.  There is one `.xsl` file in the folder for each of the types of HTML files which PC&sup2; generates (actually, more correctly, it is the _presence_ of an XSL file in the `data/xsl` directory which _causes_ a corresponding HTML file to be generated).  The standard PC&sup2; distribution includes XSL files for the following pages: 
 * **full**, which contains the full standings including rank, team name, number of problems solved, and penalty time, listed in team rank order.
 * **fullnums**, same as **full** but also includes the team number in the "name" column.
 * **summary**, which in addition to the data shown in **full** also shows per-problem details of attempts and solutions by team.
