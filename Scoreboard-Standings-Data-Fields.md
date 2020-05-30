@@ -58,3 +58,9 @@ The following fields in the XML standings document can be included in XSL docume
 `@totalAttempts` | The total number of submissions by all teams
 `@totalSolved` | The total number of correct problem solutions by all teams
 `@problemsAttempted` | The total number of submissions by all teams
+
+## See Also
+* [[Scoreboard Viewing]]
+* [[Scoreboard Implementation]]
+* [[Scoreboard HTML Transformations]]
+* [[xxx]]
