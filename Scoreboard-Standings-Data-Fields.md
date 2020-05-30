@@ -96,7 +96,7 @@ The following fields in the XML standings document can be included in XSL docume
 </table>
 ...
 <xsl:template name="teamStanding">
-  <xsl:for-each select="teamStanding">
+  <xsl:for-each select="/contestStandings/teamStanding">
     <tr><td><xsl:value-of select="@rank"/></td>
         <td><xsl:value-of select="@teamName"/></td>
         <td><xsl:value-of select="@solved"/></td>
