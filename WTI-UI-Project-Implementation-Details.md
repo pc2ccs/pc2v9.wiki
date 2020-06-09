@@ -50,8 +50,9 @@ The **src/app** folder contains the main body of the WTI-UI application.  This i
   * **login**
   * **options**
   * **runs**
+  * **scoreboard**
 
-Each of these defines an Angular module implementing a specific feature of the WTI-UI single-page application. Each of these Angular modules defines a corresponding _component_ which is mapped (by the routing module, see above) from a URL element.  **clarifications**, **login**, **options**, and **runs** are the only routed modules in WTI-UI.  Each of these four modules defines a **.html** template for the corresponding application page (for example, **clarifications-page.component.html**), together with a TypeScript file (for example, **clarifications-page.component.ts**) which defines the Angular _component_ for the page along with a class (for example, `class ClarificationsPageComponent`) which defines the Angular methods which operate on the corresponding page.
+  Each of these defines an Angular module implementing a specific feature of the WTI-UI single-page application. Each of these Angular modules defines a corresponding _component_ which is mapped (by the routing module, see above) from a URL element.  **clarifications**, **login**, **options**, **runs**, and **scoreboard** are the only routed modules in WTI-UI.  Each of these modules defines a **.html** template for the corresponding application page (for example, **clarifications-page.component.html**), together with a TypeScript file (for example, **clarifications-page.component.ts**) which defines the Angular _component_ for the page along with a class (for example, `class ClarificationsPageComponent`) which defines the Angular methods which operate on the corresponding page.
 
 * Also under **src/app/modules** are **core** and **shared**, which contain application-wide modules.  
   * **core** is where all the services and models which are used to communicate with the WTI-API back-end are stored (see below).
