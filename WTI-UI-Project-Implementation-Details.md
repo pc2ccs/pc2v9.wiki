@@ -6,7 +6,7 @@ WTI-UI is implemented using [Angular](https://angular.io/) and comprises the bro
 
 The WTI project (both the front-end **-UI** component and the back-end **-API** component) was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge, under the direction of EWU Professor Tom Capaul. The project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
 
-Many of the details presented in this wiki page were taken from Ethan Holman's videos "**WTI_UI_Overview.mov**" and "**WTI_UI_Services.mov**", which can be found in the original [WebTeamClient repository](http://pc2.ecs.csus.edu/git/WebTeamClient.git) in the **/pc2v9/projects/EWWebTeam/FINAL DOCUMENTATION/Documentation/Tech Docs** folder.
+Many of the details presented in this wiki page were taken from Ethan Holman's videos "**WTI_UI_Overview.mov**" and "**WTI_UI_Services.mov**", which can be found in the _original _[WebTeamClient repository](http://pc2.ecs.csus.edu/git/WebTeamClient.git) in the **/pc2v9/projects/EWWebTeam/FINAL DOCUMENTATION/Documentation/Tech Docs** folder. (Note that this refers to the _original_ EWWebTeam project repository, not the current WTI GitHub repository; these **.mov** files were removed from the GitHub repo due to their very large size.)
 
 ## Top-level Project Organization
 
