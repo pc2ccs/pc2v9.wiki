@@ -62,6 +62,8 @@ The **src/app** folder contains the main body of the WTI-UI application.  This i
     * The application page footer containing the copyright notice and link to the "About" dialog
     * Selectors ("drop-down lists") for displaying/choosing things like language or problem
 
+See [[WTI UI Angular Project Structure]] for details on the structure of the Angular application which comprises the WTI-UI runtime user interface.
+
 ### Services Overview
 The **core/services** folder contains TypeScript files defining services which send requests to the back-end API to get things like lists of clarifications or to submit a new run. The service files include:
 * **contest.service.ts**,  which defines `class ContestService extends IContestService` that provides service methods such as
