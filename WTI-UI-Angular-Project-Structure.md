@@ -11,7 +11,7 @@ An Angular application is comprised of several parts:
 
 The Angular application uses these elements to define the structure and operations comprising the MVVM implementation.
 
-Angular modules can reference other modules, and can also contain Angular components.  Angular components contain references to _HTML templates_.  The HTML templates can contain Angular _directives_ which allow the component code to insert data into selected positions within the HTML code; in this way the Angular code can manage and modify the HTML which displayed by the browser.
+Angular modules can reference other modules, and can also contain Angular components.  Angular components contain references to HTML templates.  The HTML templates can contain Angular _directives_ which allow the component code to modify the HTML (for example, by inserting data into selected positions within the HTML code); in this way the Angular code can manage and modify the HTML which displayed by the browser.
 
 The Angular modules implementing WTI-UI are contained in the folder **src/app** at the root of the PC&sup2; WTI-UI project. The topmost level of the WTI-UI Angular application is an Angular module named **AppModule**, which is written in [TypeScript](https://www.typescriptlang.org/) and contained in file **src/app/app.module.ts**.  
 
