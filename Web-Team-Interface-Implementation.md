@@ -66,3 +66,4 @@ Details of the WTI-API project implementation can be found at [[WTI-API Project 
 * [[Web Access]]
 * [[WTI-UI Project Implementation Details]]
 * [[WTI-API Project Implementation Details]]
+* [[WTI UI Angular Project Structure]]
