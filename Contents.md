@@ -76,6 +76,7 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
   * [[WTI UI Project Implementation Details]]
   * [[WTI API Project Implementation Details]]
   * [[WTI Build Package Details]]
+  * [[WTI UI Angular Project Structure]]
   * [[Web Team Interface Upgrades]], a list of upgrade tasks waiting to be implemented
 * [[Scoreboard Implementation]], which covers details on how the various PC&sup2; scoreboard displays are generated.
 * [[Scoreboard HTML Transformations]], which explains how the system applies XSL Transformations in generating scoreboards.
