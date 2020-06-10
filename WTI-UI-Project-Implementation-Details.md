@@ -156,6 +156,7 @@ These tools can be a handy light-weight alternative to building and running the 
 
 
 ## See Also
+* [[WTI UI Angular Project Structure]]
 * [[Web Team Interface Implementation]]
 * [[WTI Build Package Details]]
 * [[Web Access]]
