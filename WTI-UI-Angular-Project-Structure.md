@@ -22,6 +22,47 @@ Each module folder (and subfolder) also contains a **.html** file which acts as 
 
 The rest of this article covers details on the organization of the WTI-UI Angular project modules.
 
+## Core
+The **core** module contains support for a variety of core elements used throughout the WTI-UI project.  The top-level management of core modules is contained in Angular module **core.module**, whose TypeScript file is at **src/app/modules/core/core.module**.   The primary function of **core.module** is to define _factory methods_ for obtaining _service providers_.  **core.module** defines three such factory methods:
+* **TeamsServiceFactory**, which returns a new **TeamsService** that supports making requests such as "login", "submit run", "submit clarification", etc.
+* **ContestServiceFactory**, which returns a new **ContestService** that supports making requests such as "get contest languages", "get contest problems", "get contest scoreboard", etc.
+* **WebsocketServiceFactory**, which returns a new **WebsocketService** that supports receiving websocket messages from a remote HTTP client (typically, from the WTI-API server to which the WTI-UI browser code is connected).
+
+Each of the **core.module** factory methods is capable of returning either a "real" service or a "mock" version of that service; which is returned depends on the value of environment variable **useMock**: if **useMock** is true then a mock implementation is returned; otherwise, a real service implementation is returned.
+
+The core elements managed by **core.module** are all defined in subfolders beneath **src/app/modules/core**, and are organized as follows.
+
+#### Abstract Services
+Folder **src/app/modules/core/abstract-services** contains TypeScript files defining each of the _abstract services_ available to WTI-UI modules:  **ContestService**, **TeamsService**, and **WebsocketService**.  Each TypeScript module in **abstract-services** exports a corresponding **abstract class** (similar to an **interface definition** in Java; TypeScript does not directly support "interface definitions") which defines the methods which must be implemented by the corresponding service implementation.  The exported classes are all named starting with an "**I**" (following the Java convention for naming interface definitions).  
+
+For example, the code defining the abstract "contest service", found in file **src/app/module/core/abstract-services/i-contest.service.ts**, exports **abstract class IContestService** which in turn defines the following **abstract methods**:
+* abstract getLanguages(): Observable<ContestLanguage[]>;
+* abstract getProblems(): Observable<ContestProblem[]>;
+* abstract getJudgements(): Observable<string[]>;
+* abstract getClarifications(): Observable<Clarification[]>;
+* abstract getIsContestRunning(): Observable<boolean>;
+* abstract getStandings(): Observable<Document>;
+
+Similarly, file **/src/app/modules/core/abstract-services/i-teams-service.ts** exports **abstract class ITeamsService** which defines the following abstract methods:
+
+* abstract login(loginCredentials: LoginCredentials): Observable<TeamsLoginResponse>;
+* abstract logout(): Observable<any>;
+* abstract submitRun(submission: Submission): Observable<any>;
+* abstract getRuns(): Observable<Run[]>;
+* abstract postClarification(clarification: NewClarification): Observable<any>;
+
+Abstract class **IWebsocketService** (found in file **src/app/modules/core/abstract-services/i-websocket.service.ts**) defines two abstract methods, **startWebsocket()** and **stopWebsocket**.  In addition, it defines a _concrete_ method **incomingMessage(message: WebsocketMessage)** which is used by various WTI-UI components to listen for and dispatch websocket messages to appropriate handlers.
+
+#### Services
+<TODO>
+ 
+#### Models
+<TODO>
+
+#### Auth
+<TODO>
+
+
 ## AppModule
 In addition to importing the various single-page Angular modules mentioned above, AppModule imports several general-purpose WTI-UI Angular modules, including:
 * **AppRoutingModule**, which handles connections between each of the AppModule main page components and the Angular modules which implement them.
