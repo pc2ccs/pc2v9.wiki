@@ -38,7 +38,7 @@ which says that the **ITeamsService** is provided (made available to other Angul
 
 The core elements managed by **CoreModule** are all defined in subfolders beneath **src/app/modules/core**, and are organized as follows.
 
-#### Abstract Services
+#### Core: Abstract Services
 Folder **src/app/modules/core/abstract-services** contains TypeScript files defining each of the _abstract services_ available to WTI-UI modules:  **ContestService**, **TeamsService**, and **WebsocketService**.  Each TypeScript module in **abstract-services** exports a corresponding **abstract class** (similar to an **interface definition** in Java; TypeScript does not directly support "interface definitions") which defines the methods which must be implemented by the corresponding service implementation.  The exported classes are all named starting with an "**I**" (following the Java convention for naming interface definitions).  
 
 For example, the code defining the abstract "contest service", found in file **src/app/module/core/abstract-services/i-contest.service.ts**, exports **abstract class IContestService** which in turn defines the following **abstract methods**:
@@ -59,13 +59,13 @@ Similarly, file **/src/app/modules/core/abstract-services/i-teams-service.ts** e
 
 Abstract class **IWebsocketService** (found in file **src/app/modules/core/abstract-services/i-websocket.service.ts**) defines two abstract methods, **startWebsocket()** and **stopWebsocket**.  In addition, it defines a _concrete_ method **incomingMessage(message: WebsocketMessage)** which is used by various WTI-UI components to listen for and dispatch websocket messages to appropriate handlers.
 
-#### Services
+#### Core: Services
 <TODO>
  
-#### Models
+#### Core: Models
 <TODO>
 
-#### Auth
+#### Core: Auth
 <TODO>
 
 
