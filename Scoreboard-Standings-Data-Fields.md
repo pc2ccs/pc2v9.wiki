@@ -24,7 +24,7 @@ The `standingsHeader` element contains the attributes listed in the following ta
 `systemURL` | The URL for PC&sup2;
 `currentDate` | The date and time at which the standings were generated
 `generatorId` | The tool version which was used to generate the standings
-`scoreboardMessage` | The scoreboard status message associated with the standings (e.g. whether the standings are for a "Live" (private) or "Frozen" (public) scoreboard
+`scoreboardMessage` | The [scoreboard status message](https://github.com/pc2ccs/pc2v9/wiki/Scoreboard-HTML-Configuration#xml-standings-format) associated with the standings (e.g. whether the standings are for a "Live" (private) or "Frozen" (public) scoreboard
 `problemCount` | The number of contest problems (does not include "hidden" problems)
 `siteCount` | The number of PC&sup2; sites in the contest
 `groupCount` | The number of groups defined in the contest
@@ -83,7 +83,7 @@ Each `problem` element under the `standingsHeader` contains the following fields
 
 ## TeamStandings
 
-The top-level `contestStandings` element contains one `teamStanding` child element for each team in the contest.  Each `teamStanding` element gives standings information for one particular team.  A `teamStanding` element contains the following attributes: 
+The top-level `contestStandings` element contains one `teamStanding` child element for each team in the contest (or more correctly, for each team with the property `displayOnScoreboard`).  Each `teamStanding` element gives standings information for one particular team.  A `teamStanding` element contains the following attributes: 
 
  |||
  | --------- | ----- |
@@ -127,7 +127,7 @@ Each `teamStanding` node also contains one child element for each contest proble
 <h2><xsl:value-of select="/contestStandings/standingsHeader/@title"/></h2>
 ```
 
-* The following XSL will display the "scoreboard message" (indicating whether this scoreboard is "Live" (showing actual current standings) or "Public" (showing standings which apply a scoreboard freeze):
+* The following XSL will display the "scoreboard message" (indicating for example whether this scoreboard is "Live" (showing actual current standings) or "Public" (showing standings which apply a scoreboard freeze):
 ```xsl
 <xsl:value-of select="/contestStandings/standingsHeader/@scoreboardMessage"/>
 ```
