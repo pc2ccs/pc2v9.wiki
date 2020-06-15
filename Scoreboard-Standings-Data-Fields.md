@@ -106,7 +106,7 @@ The top-level `contestStandings` element contains one `teamStanding` child eleme
 `teamGroupExternalId` | The external ID for the group which this team is in (only present if the team has been assigned to a group)
 `scoringAdjustment` | An integer scoring adjustment which is applied to this team's score (normally zero)
 `totalAttempts` | The total number of submissions which this team has made on all problems
-`problemsAttempted` | The total number of different problems for which this team has attempted a solution
+`problemsAttempted` | The total number of different problems for which this team has submitted an attempted solution
 
 Each `teamStanding` node also contains one child element for each contest problem, each of which is named `problemSummaryInfo` and gives information about this team's performance with regard to one specific contest problem.  Each `problemSummaryInfo` child element contains the following attributes:
 
