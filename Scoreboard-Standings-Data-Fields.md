@@ -120,6 +120,63 @@ Each `teamStanding` node also contains one child element for each contest proble
 `isSolved` | A boolean indicating whether or not this problem has been solved by this team
 `isPending` | A boolean indicating whether or not this team has a pending submission for this problem
 
+## JSON Equivalency
+
+Certain portions of the PC&sup2; system -- for example, the Web Team Interface project (see [[Web Team Interface Implementation]]) -- convert the XML standings data into JSON format.  Here is an example of what the contest standings look like in JSON form:
+```json
+{
+  "contestStandings": {
+    "teamStanding": [
+      {"teamName": "team1", "teamExternalId": 1001, "teamGroupExternalId": 123, "teamGroupName": "Group A",
+        "scoringAdjustment": 0, "teamGroupId": 1, "totalAttempts": 1, "index": 0, "solved": 1, "problemsAttempted": 1,
+        "lastSolved": 1, "points": 1, "teamAlias": "team1 (not aliasesd)", "groupRank": 1,
+        "problemSummaryInfo": [
+          { "isSolved": true, "index": 1, "solutionTime": 1, "isPending": false, "problemId": "hello--8110896382394667630",
+            "attempts": 1, "points": 1 },
+          { "isSolved": false, "index": 2, "solutionTime": 0, "isPending": false, "problemId": "sumit-4446875148784840447",
+            "attempts": 0, "points": 0 }
+        ],
+        "firstSolved": 1, "shortSchoolName": "", "teamId": 1, "teamKey": "1TEAM1", "rank": 1, "teamSiteId": 1 
+      },
+      {"teamName": "team2", "teamExternalId": 1002, "teamGroupExternalId": 456, "teamGroupName": "Group B",
+        "scoringAdjustment": 0, "teamGroupId": 2, "totalAttempts": 1, "index": 1, "solved": 0, "problemsAttempted": 1,
+        "lastSolved": 0, "points": 0, "teamAlias": "team2 (not aliasesd)","groupRank": 1,
+        "problemSummaryInfo": [
+          { "isSolved": false,  "index": 1, "solutionTime": 0, "isPending": false, "problemId": "hello--8110896382394667630",
+            "attempts": 0, "points": 0
+          },
+          { "isSolved": false, "index": 2, "solutionTime": -1, "isPending": false, "problemId": "sumit-4446875148784840447",
+            "attempts": 1, "points": 0
+          }
+        ],
+        "firstSolved": -1, "shortSchoolName": "", "teamId": 2, "teamKey": "1TEAM2", "rank": 2, "teamSiteId": 1
+      },
+      {... additional "teamStanding" elements here ...}
+    ],
+    "standingsHeader": {
+      "siteCount": 1, "problemCount": 2, "totalAttempts": 2, "currentDate": "Tue Jun 16 13:55:05 PDT 2020",
+      "medianProblemsSolved": 0, 
+       "groupList": {
+          "group": [ {"externalId":123,"id":1,"title":"Group A"}, {"externalId":456,"id":2,"title":"Group B"} ]
+       },
+      "problemsAttempted": 2, "systemURL": "http://pc2.ecs.csus.edu/", "title": "Sumit Hello Sample V2", "systemVersion": "9.7",
+      "colorList": {
+        "colors": {
+          "problem": [ { "color": "red", "id": 1 }, { "color": "yellow", "id": 2 } ], "siteNum": 1, "id": 1
+        },
+        {... "colors" elements for additional sites (if any) here...}
+      },
+      "generatorId": "$Id$", "scoreboardMessage": "Scoreboard is frozen",
+      "problem": [
+        { "lastSolutionTime": 1, "bestSolutionTime": 1, "id": 1, "title": "Hello", "numberSolved": 1, "attempts": 1 },
+        { "id": 2, "title": "Sumit", "numberSolved": 0, "attempts": 1 }
+      ],
+      "groupCount": 3, "systemName": "CSUS Programming Contest Control System", "totalSolved": 1
+    }
+  }
+}
+```
+
 ## Example Usages
 
 * The following XSL statement could be used to display the Contest Title in `<h2>` font in an HTML document:
