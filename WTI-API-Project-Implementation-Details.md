@@ -35,22 +35,31 @@ Note that there is not actually any **swagger.json** file anywhere in the projec
 
 ## WTI-API Architecture Overview
 
-The WTI-API startup sequence (see below) arranges that when an external client (such as the WTI-UI project) references the **/api/teams/login** endpoint in the WTI web team server, the WTI server transfers control to the `login()` method of the `TeamsController` class. 
+The basic architecture of the WTI-API component of the PC&sup2; Web Team Interface is described by the following diagram; the following sections provide an explanation of the various elements shown in the diagram.
+
+[[/images/WTI-API.Architecture.png|WTI-API Architecture]]
+
+Starting the WTI-API (see below) creates an instance of a [Jetty](https://www.eclipse.org/jetty/) server, configured to respond to WTI API HTTP requests.  The startup sequence arranges that when an external client (such as the WTI-UI project) references the **/api/teams/login** endpoint in the server, the server transfers control to the `login()` method of an instance of the `TeamsController` class. 
 
 The `TeamsController.login()` method constructs a new `pc2.api.ServerConnection` instance for the new team logging in, and also constructs a new UUID to uniquely identify the team.  It then invokes the `ServerConnection`'s `login()` method, which creates within the `ServerConnection` a **Contest** object (an instance of `pc2.api.implementation.Contest`) and a **Controller** object (an instance of `pc2.core.InternalController`).  These two objects act as the `ServerConnection`'s model and controller for the contest to which the team has connected (thus, each team `ServerConnection` has its own contest model and controller).  
 
-`ServerConnection.login()` then invokes the internal controller's `login()` method, which uses the [[Transport Layer]] to connect to and log in to the PC&sup2; server. Once the `ServerConnection` has logged in to the PC&sup2; server, the `TeamsController.login()` method registers _listeners_ for _run judgements_, _clarification responses_, and _contest configuration updates_ with the contest in the `ServerConnection`.  
+`ServerConnection.login()` then invokes the internal controller's `login()` method, which uses the [[Transport Layer]] to connect to and log in to the PC&sup2; server. Once the `ServerConnection` has logged in to the PC&sup2; server, the `TeamsController.login()` method invokes the `subscribe()` method in the `MainController` parent class, which registers _listeners_ for _run judgements_, _clarification responses_, and _contest configuration updates_ with the contest in the `ServerConnection`.  Any changes in the state of the contest being managed by the PC&sup2; server cause updates in the contest within each team's `ServerConnection`, which in turn results in callbacks to the registered listeners for each WTI connected team.
 
 Constructing a `TeamsController` includes creation of a new websocket to be used for communication between the team clients and the WTI server.  Each listener is a new instance of a WTI-API _service_ which is given the unique _key_ (id) for the team, along with the websocket for the team, when it is constructed.
 
-Finally, the `TeamsController` saves the team's `ServerConnection` in a table under the team's unique key, and returns a response to the browser; the response includes the unique team key,  which subsequent browser API references are expected to provide when making connections regarding this team's session.
+Finally, as the last step in the login() sequence, the `TeamsController` saves the team's `ServerConnection` in a map (contained in the parent `MainController` class) under the team's unique key (thus, the `MainController` contains a collection of all the `ServerConnection` objects, one per logged-in team).
 
-The startup sequence (again, see below) also arranges that when a team subsequently makes a POST to an API endpoint such as **/api/teams/run** (to submit a run) or to **/api/teams/clarification** (to submit a clarification request), such references transfer to the appropriate `TeamsController` method (e.g. `submitRun()` or `submitClarification()`). These methods use the provided key to look up the team's connection to the PC&sup2; server and then invoke the corresponding PC&sup2; server method via the [[PC2v9 API]]. 
+Once login() is complete it returns a response to the browser; the response includes the unique team key,  which subsequent browser API references are expected to provide when making connections regarding this team's session.
 
-When one of the WTI-API _service classes_ registered as a contest listener with the PC&sup2; server receives a callback from the PC&sup2; server, it constructs a message identifying the type of callback (e.g. "run XX has been judged" or "clarification YY has been answered") and sends that message to the team client via the corresponding websocket.  
+The startup sequence (again, see below) also arranges that when a team subsequently makes a POST to an API endpoint such as **/api/teams/run** (to submit a run) or to **/api/teams/clarification** (to submit a clarification request), such references transfer to the appropriate `TeamsController` method (e.g. `submitRun()` or `submitClarification()`). These methods use the provided teamId key to look up the team's connection to the PC&sup2; server and then invoke the corresponding PC&sup2; server method via the [[PC2v9 API]]. 
+
+When one of the WTI-API _service classes_ registered as a listener with the contest in PC2API `ServerConnection` receives a callback , it constructs a message identifying the type of callback (e.g. "run XX has been judged" or "clarification YY has been answered") and sends that message to the team client via the corresponding websocket.  
 
 Note that how the client deals with the message is up to the client code, but typically (for example in the case of the WTI-UI client code) it examines the message data then makes a call to the appropriate WTI-API endpoint to obtain additional information related to the message.  For example, a "run XX has been judged" message sent to the client's websocket will cause the WTI-UI client code to request runs from the WTI-API **/api/teams/run** endpoint, search through the returned runs for the specified run XX, and display the updated status of run XX to the team.  (See [WTI-UI Websocket Messages](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details#websocket-messages) for further details.)
 
+The WTI-API startup sequence also causes creation of an instance of `ContestController`, which contains endpoints invoked via Jetty to provide general contest services.  For example, if a team browser references the **api/languages** endpoint, the `ContestController` uses the teamId to obtain the team's `ServerConnection`, then invokes the `getLanguages()` API entrypoint in the contest object within that `ServerConnection` to obtain and return a list of the contest languages.
+
+The `ContestController` also supports the ability of the WTI-API to provide _contest standings_; this is described separately at the [[WTI Scoreboard Implementation]] page.
 
 ## Top-level Project Organization
 
@@ -84,7 +93,7 @@ In addition, the top level of the WTI-API project contains standard Eclipse/Git 
 ## Code Details
 
 ### Startup Sequence
-The main entry point for the WTI-API web application is `config.JettyConfig.main(String[] args)`; this entry point (herein after referred to as just `main()`) is the entry point which is configured into the **WebTeamInterface-1.1.jar** manifest (and hence is what gets executed when **WebTeamInterface-1.1.jar** is invoked as a runnable **jar**).
+The normal method of starting the WTI-API is to use the command `pc2wti`, which invokes the main entry point for the WTI-API web application: `config.JettyConfig.main(String[] args)`.  This entry point (herein after referred to as just `main()`) is the entry point which is configured into the **WebTeamInterface-1.1.jar** manifest (and hence is what gets executed when **WebTeamInterface-1.1.jar** is invoked as a runnable **jar**, which is what `pc2wti` does).
 
 The `main()` method creates a `ServerInit` object, which instantiates a `Logging` object for handling logging and then reads the **pc2v9.ini** file to obtain configuration parameters (such as the port number on which the Jetty server should listen for browser connections, the base name to be used for naming websockets, and the scoreboard account and password which the WTI server will use to obtain scoreboard information from the PC&sup2; server).  These logging and configuration parameter values are saved in the `ServerInit` object.
 
