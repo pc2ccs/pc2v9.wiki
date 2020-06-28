@@ -2,11 +2,19 @@
 
 The PC&sup2; [Web Team Interface](https://github.com/pc2ccs/pc2v9/wiki/Web-Team-Interface-Implementation) (consisting of the [WTI-API](https://github.com/pc2ccs/pc2v9/wiki/WTI-API-Project-Implementation-Details) and [WTI-UI](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details) projects) did not originally include a _scoreboard_ (that is, there was no way in the original WTI project for teams to view the current contest standings).  A subsequent effort added a **Scoreboard** link to the WTI-UI team interface, along with adding support for obtaining the current contest standings via the WTI-API.
 
-The `ContestController` class (see [WTI-API Architecture](https://github.com/pc2ccs/pc2v9/wiki/WTI-API-Project-Implementation-Details#wti-api-architecture-overview)) contains a [static initialization block](https://docs.oracle.com/javase/tutorial/java/javaOO/initial.html) which, among other things, creates a [[PC2v9 API]] `ServerConnection` and uses that object to login to the PC&sup2; server using a special _WTI scoreboard login_ account.  (The specific PC&sup2; account used for this scoreboard login is configurable via the WTI-API `pc2v9.ini` file; if not configured it defaults to account `scoreboard2` using password `scoreboard2`.) 
+The overall architecture of the Scoreboard component of the WTI is shown in the following diagram, whose elements are then described in the following sections.  (Note: it may be helpful to compare the following diagram with the one at [WTI-API Implementation](https://github.com/pc2ccs/pc2v9/wiki/WTI-API-Project-Implementation-Details#wti-api-architecture-overview), as both diagrams show different but related parts of the WTI-API implementation.)
+
+[[/images/WTI-API.ScoreboardImplementation.png|WTI Scoreboard Implementation]]
+
+The `ContestController` class (see also [WTI-API Architecture](https://github.com/pc2ccs/pc2v9/wiki/WTI-API-Project-Implementation-Details#wti-api-architecture-overview)) contains a [static initialization block](https://docs.oracle.com/javase/tutorial/java/javaOO/initial.html) which, among other things, creates a [[PC2v9 API]] `ServerConnection` and uses that object to login to the PC&sup2; server using a special _WTI scoreboard login_ account.  (The specific PC&sup2; account used for this scoreboard login is configurable via the WTI-API `pc2v9.ini` file; if not configured it defaults to account `scoreboard2` using password `scoreboard2`.) 
 
 Once the WTI-API is successfully logged in to the PC&sup2; server scoreboard account, the `ContestController` constructor creates an instance of class `ScoreboardChangeListener` and adds it as a listener to the Contest object contained within the scoreboard `ServerConnection`. (Note that the contest object within the `ServerConnection`, which is the _contest model_, gets updated by the PC&sup2; server whenever any change in contest status occurs). The `ScoreboardChangeListener` thus receives a callback whenever a contest event occurs which could (potentially) change the standings.  Such events include run submissions (because new submissions are reflected on scoreboards as "pending"); changes in submission state (such as being judged, updated, or marked "deleted"); and changes in contest configuration items (such as a problem being deleted, a team being removed from or added to the scoreboard, or other similar configuration changes).
 
-The WTI-API specification includes an endpoint **/api/contest/scoreboard** which can be invoked by clients to obtain current scoreboard standings information.   The single authoritative source for computing current contest standings in a PC&sup2; system is the class `core.scoring.DefaultScoringAlgorithm`.  The WTI-API `ContestController` static initialization block creates an instance of `DefaultScoringAlgorithm` when it first gets loaded during WTI-API startup; this class is used by the **/scoreboard** endpoint to obtain updated standings whenever they are needed.
+The WTI-API specification includes an endpoint **/api/contest/scoreboard** which can be invoked by clients to obtain current scoreboard standings information. Client references to this endpoint are forwarded by the Jetty server to the `ContestController.getStandings()` method.  
+
+The single authoritative source for computing current contest standings in a PC&sup2; system is the class `core.scoring.DefaultScoringAlgorithm`.  The WTI-API `ContestController` static initialization block creates an instance of `DefaultScoringAlgorithm` when it first gets loaded during WTI-API startup; this instance is used by the **/scoreboard** endpoint (method `ContestController.getStandings()`) to obtain updated standings whenever they are needed.
+
+The `DefaultScoringAlgorithm` instance is set to _**obey freeze**_ mode, meaning it will (only) return results which respect any configured "scoreboard freeze period".  The call to `DefaultScoringAlgorithm.getStandings()` is protected by a `synchronized` block to insure that at most one client at a time can generate updated standings.
 
 ## Standings Caches
 
@@ -22,4 +30,4 @@ Utilizing the above caching scheme minimizes calls to the computationally-expens
 
 ## Dynamic Scoreboard Updates
 
-TODO...
+TODO.....
