@@ -73,10 +73,11 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
 * [[PC2V9 Run Execution]], a description of how the system actually executes submissions from teams.
 * [[CLICS Validator Implementation]], a description of how PC2V9 supports the CLICS Validator specification.
 * [[Web Team Interface Implementation]], giving implementation details about how the components of the EWU "Web Team Interface" works, including:
-  * [[WTI UI Project Implementation Details]]
   * [[WTI API Project Implementation Details]]
+  * [[WTI UI Project Implementation Details]]
   * [[WTI Build Package Details]]
   * [[WTI UI Angular Project Structure]]
+  * [[WTI Scoreboard Implementation]]
   * [[Web Team Interface Upgrades]], a list of upgrade tasks waiting to be implemented
 * [[Scoreboard Implementation]], which covers details on how the various PC&sup2; scoreboard displays are generated.
 * [[Scoreboard HTML Transformations]], which explains how the system applies XSL Transformations in generating scoreboards.
