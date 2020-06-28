@@ -18,7 +18,7 @@ When a team clicks on their **Scoreboard** link the WTI-UI client-side (browser)
 
 When the WTI-API gets a client request for standings (because the client has become aware that its cached copy is no longer current), the WTI-API checks its flag to see if _its_ cached standings are current, returning the cached copy if so.  If the WTI-API gets a request for standings and its cached copy is _not current_, it first updates its cache by requesting current standings from its `DefaultScoringAlgorithm` instance and then returns the (updated) standings (while also caching them for future use).
 
-Utilizing the above caching scheme minimizes calls to the computationally-expensive `DefaultScoringAlgorithm.getStandings()` method:  standings are only actually computed if an event which could potentially change the standings has occurred _and_ someone asks for the standings.  Note that _many_ consecutive "potentially-standings-changing-events" can occur under this scheme without the standings being constantly recomputed; new standings are calculated _only_ when there has been a change-event _and_ someone requests updated standings.
+Utilizing the above caching scheme minimizes calls to the computationally-expensive `DefaultScoringAlgorithm.getStandings()` method:  standings are only actually computed if an event which could potentially change the standings has occurred _and_ someone asks for the standings.  Note that _many_ consecutive "potentially-standings-changing-events" can occur under this scheme without the standings being constantly recomputed; new standings are calculated _only_ when there has been a change-event _and_ a client subsequently requests updated standings.
 
 ## Dynamic Scoreboard Updates
 
