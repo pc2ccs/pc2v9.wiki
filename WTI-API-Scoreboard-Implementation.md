@@ -35,3 +35,7 @@ Utilizing the above caching scheme minimizes calls to the computationally-expens
 Taken together, the above describes how a client can obtain a current copy of the scoreboard standings at any time, using caching to avoid recomputing standings unnecessarily.  However, it does not provide direct support for _dynamically-updating_ scoreboards.  That is, if a client wishes to show a scoreboard which automatically updates on every scoreboard change, the above by itself would only support this by having the client continually poll to obtain new standings every time some potentially-standings-changing event occurs; there is no direct support for "pushing scoreboard updates" to clients (only for notifying clients that scoreboard standings may have changed), nor for updating standings only when they are actually being viewed.  This means clients might waste tremendous amounts of time fetching updated standings even when the user was not actively looking at the current standings.
 
 Circumventing this problem is in essence a client-side issue, and it is solved in the WTI project on the WTI-UI side.  See [[WTI UI Scoreboard Implementation]] for details on how dynamic scoreboard updates work.
+
+## See Also
+
+* [[WTI UI Scoreboard Implementation]]
