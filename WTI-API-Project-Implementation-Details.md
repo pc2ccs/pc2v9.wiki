@@ -39,7 +39,7 @@ The basic architecture of the WTI-API component of the PC&sup2; Web Team Interfa
 
 [[/images/WTI-API.Architecture.png|WTI-API Architecture]]
 
-Starting the WTI-API (see below) creates an instance of a [Jetty](https://www.eclipse.org/jetty/) server, configured to respond to WTI-API HTTP requests.  The startup sequence (again, see below) arranges that when an external client (such as the [WTI-UI project](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details)) references the **/api/teams/login** endpoint in the server, the server transfers control to the `login()` method of an instance of the `TeamsController` class. 
+Starting the WTI-API (see below) creates an instance of a [Jetty](https://www.eclipse.org/jetty/) server, configured to respond to WTI-API HTTP requests.  The startup sequence also arranges that when an external client (such as the [WTI-UI project](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details)) references the **/api/teams/login** endpoint in the server, the server transfers control to the `login()` method of an instance of the `TeamsController` class. 
 
 The `TeamsController.login()` method constructs a new `pc2.api.ServerConnection` instance for the new team logging in, and also constructs a new UUID to uniquely identify the team.  It then invokes the `ServerConnection`'s `login()` method, which creates within the `ServerConnection` a **Contest** object (an instance of `pc2.api.implementation.Contest`) and a **Controller** object (an instance of `pc2.core.InternalController`).  These two objects act as the `ServerConnection`'s model and controller for the contest to which the team has connected (thus, each team `ServerConnection` has its own contest model and controller).  
 
