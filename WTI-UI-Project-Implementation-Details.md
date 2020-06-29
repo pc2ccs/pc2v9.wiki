@@ -2,7 +2,7 @@
 
 _**WTI-UI**_ is an Eclipse Java project which provides the "front-end" code for the PC2v9 [Web Team Interface (WTI)](https://github.com/pc2ccs/pc2v9/wiki/Web-Team-Interface-Implementation).  The WTI-UI project utilizes services provided by the [WTI-API](https://github.com/pc2ccs/pc2v9/wiki/WTI-API-Project-Implementation-Details) project, which implements the "back-end" (server-side) portion of the overall WTI web team interface.  Like the WTI-API project, the WTI-UI Java Project is housed in the **projects** folder of the **pc2v9** project.
 
-WTI-UI is implemented using [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface in the form of a [_single-page app (SPA)_](https://en.wikipedia.org/wiki/Single-page_application).  This wiki page gives some details on the implementation of the WTI-UI project.  Familiarity with the basics of building single-page applications using Angular is necessary in order to understand many of the details of the WTI-UI implementation.
+WTI-UI is implemented using [Angular](https://angular.io/) and comprises the browser-side code which displays the PC&sup2; web-based team interface in the form of a [_single-page application (SPA)_](https://en.wikipedia.org/wiki/Single-page_application).  This wiki page gives some details on the implementation of the WTI-UI project.  Familiarity with the basics of building single-page applications using Angular is necessary in order to understand many of the details of the WTI-UI implementation.
 
 The WTI project (both the front-end **-UI** component and the back-end **-API** component) was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge, under the direction of EWU Professor Tom Capaul. The project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
 
@@ -161,4 +161,6 @@ These tools can be a handy light-weight alternative to building and running the 
 * [[WTI Build Package Details]]
 * [[Web Access]]
 * [[WTI-API Project Implementation Details]]
+* [[WTI API Scoreboard Implementation]]
+* [[WTI UI Scoreboard Implementation]]
 
