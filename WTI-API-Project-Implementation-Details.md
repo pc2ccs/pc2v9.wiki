@@ -59,7 +59,7 @@ Note that how the client deals with the message is up to the client code, but ty
 
 The WTI-API startup sequence also causes creation of an instance of `ContestController`, which contains endpoints invoked via Jetty to provide general contest services.  For example, if a team browser references the **api/contest/languages** endpoint, the `ContestController` uses the teamId to obtain the team's `ServerConnection`, then invokes the `getLanguages()` API method in the contest object within that `ServerConnection` to obtain and return a list of the contest languages.
 
-The `ContestController` also supports the ability of the WTI-API to provide _contest standings_; this is described separately at the [[WTI Scoreboard Implementation]] page.
+The `ContestController` also supports the ability of the WTI-API to provide _contest standings_; this is described separately at the [[WTI-API Scoreboard Implementation]] page.
 
 ## Top-level Project Organization
 
@@ -211,5 +211,7 @@ Note that one awkward feature of the implementation of the above is that in orde
 * [[Web Access]]
 * [[Web Team Interface Implementation]]
 * [[WTI Build Package Details]]
+* [[WTI-API Scoreboard Implementation]]
+* [[WTI-UI Scoreboard Implementation]]
 * [[WTI-UI Project Implementation Details]]
 * [[WTI UI Angular Project Structure]]
