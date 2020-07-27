@@ -90,7 +90,9 @@ The [PC2 Developer's Wiki](https://github.com/pc2ccs/pc2v9/wiki/PC2-Developer%27
 * [[Using the PC2v9 API to Start a Contest]], which explains what its title describes.
 * [[Notes on YAML Loading]], which provides some details about how PC2v9 handles loading contest configurations via YAML files.
 * [[Test Case Results Table]], which gives a narrative explanation of how the Judge's Test Results Table is populated.
-* [[Detailed Design Elements]], which gives insight into a select set of low-level classes and interfaces.
+* [[UI Design Elements]], which gives insight into the philosophy behind the flexible UI design approach used in PC2.
+* [[Edit Problem Pane]], a low-level description of the structure of one of the specific UI classes in PC2.
+* [[Input Validator Pane]], a low-level description of another of the PC2 UI classes.
 * [[Realm.properties]] - a configuration file for managing access to PC2v9 web services such as the [[Event Feed]]
 * [[Replay Contest Submissions]], an explanation of how a previous contest can be "re-run".
 * [[Undocumented Features]], which describes a collection of, well, features that are (otherwise) undocumented -- shortcuts that might make life easier and so forth.
