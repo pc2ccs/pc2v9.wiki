@@ -19,4 +19,4 @@ In addition to extending `javax.swing.JPanel` (and therefore being able to to be
 For examples of the use of the `JPanePlugin` class in PC2, see the following:
 
 * [[Edit Problem Pane]]
-
+* [[Input Validator Pane]]
