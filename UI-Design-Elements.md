@@ -8,7 +8,7 @@ To support the ability to display various PC2 UI components in different setting
 The above-mentioned "time management" UI, for example, is implemented by class `ui.ContestTimesPane`, which extends `JPanePlugin`.  This makes it easy to add a `ContestTimesPane` to the PC2 Server UI, the PC2 Admin UI, and to any other UI in which it is desired to provide a time management interface.
 
 ## JPanePlugin Details
-In addition to extending `javax.swing.JPanel` (and therefore being able to to be used wherever a `JPanel` is needed), `JPanePlugin` provides a number of PC2-specific functions.  For example, it is common for a PC2 UI class to need access to the current "contest model" (that is, to the current implementation of `pc2.core.model.IInternalContest`), and/or to the current "contest controller" (i.e., the current implementation of `pc2.core.model.IInternalController`).  
+In addition to extending `javax.swing.JPanel` (and therefore being able to to be used wherever a `JPanel` can be used), `JPanePlugin` provides a number of PC2-specific functions.  For example, it is common for a PC2 UI class to need access to the current "contest model" (that is, to the current implementation of `pc2.core.model.IInternalContest`), and/or to the current "contest controller" (i.e., the current implementation of `pc2.core.model.IInternalController`).  
 
 `JPanePlugin` provides for access to these elements by implementing interface `UIPlugin`, which specifies method `setContestAndController()`.  Any subclass of `JPanePlugin` therefore contains an implementation of `setContestAndController()`, which the PC2 component creating a `JPanePlugin` can invoke to provide the `JPanePlugin` subclass with access to the contest model and contest controller.
 
