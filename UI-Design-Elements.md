@@ -1,0 +1,6 @@
+## Overview
+The overall design of PC2 is intended to support a consistent and flexible User Interface (UI) organization.  Included in this are implementation features designed to make it easy to use various UI components in a variety of different settings.
+
+For example, PC2 includes a user interface for generating _Reports_.  This UI might need to be available via the PC2 Server, the PC2 Admin, and through various other user interfaces.  Similarly, PC2 includes a user interface for managing "contest time" -- the ability to start/stop the contest clock, edit time-related values such as the Contest Scheduled Start Time, and perform similar contest time-related functions.  This "Time" interface might need to be accessible from the PC2 Server, the PC2 Admin, and possible via other PC2 clients (for example, a Chief Judge).
+
+To support the ability to display various PC2 UI components in different settings, most PC2 UI components are defined as Java classes in the `pc2.ui` package and which extend the class `ui.JPanePlugin`.  `JPanePlugin` is a class which extends `javax.swing.JPanel`, and can therefore be used wherever a `JPanel` can be used.  
