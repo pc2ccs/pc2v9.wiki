@@ -6,7 +6,7 @@ An alternative is to have teams use a _web browser_ to connect to the PC&sup2; s
 
 Starting with Version 9.7, PC&sup2; provides a much simpler method of supporting team access via a web browser.  A new component called the _Web Team Interface (WTI)_ was added to the system.  The WTI provides a fully self-contained webserver which knows how to communicate with a running PC&sup2; server; all the Contest Administrator has to do is start the WTI "web team server" and teams can immediately connect to PC&sup2; using a browser.
 
-To start the WTI web team server, go to the PC&sup2; installation folder, navigate to the ``projects`` folder, and unzip the **WebTeamInterface-xx.zip** (or **.tar.gz**) file found there to any convenient location.  In the resulting **WebTeamInterface-xx** folder, type the command `./bin/pc2webteamserver`.  This starts the web team server listening on a default port of 8080; teams can connect to the web team server (and thus to PC&sup2;) using a URL like `http://<ip>:8080`, where `<ip>` is the IP address of the machine on which the web team server is running.
+To start the WTI web team server, go to the PC&sup2; installation folder, navigate to the ``projects`` folder, and unzip the **WebTeamInterface-xx.zip** (or **.tar.gz**) file found there to any convenient location.  In the resulting **WebTeamInterface-xx** folder, type the command `./bin/pc2wti`.  This starts the web team server listening on a default port of 8080; teams can connect to the web team server (and thus to PC&sup2;) using a URL like `http://<ip>:8080`, where `<ip>` is the IP address of the machine on which the web team server is running.
 
 There are two "port numbers" relevant when using the WTI web team server.  The first is _the port on which the WTI server listens for browser connections from teams_.  The default for this port is 8080, but is configurable; it can be changed by editing the **wtiport=** property in the **[server]** section of the `pc2v9.ini` file found in the WTI startup folder, followed by restarting the web team server.
 
@@ -15,6 +15,9 @@ The other relevant port is _the port through which the WTI server connects to th
 If however the PC&sup2; server is started listening for client connections on a different port than the 50002 default, that port number must be entered in the **server=** entry in the **pc2v9.ini** file _in the WTI startup folder_.  
 
 Note also that if the PC&sup2; server is running on a different _machine_ than the web team server, the IP address of the PC2&sup2; server machine must also be entered in the same **server=** entry in the **[client]** section _of the web team server's_ **pc2v9.ini** file.
+
+One additional consideration arises if the WTI server is running behind a Network Address Translation (NAT) service.  In this case it is possible that the WTI server will not communicate properly with a browser client that has contacted it through the public-facing IP address provided by NAT (that is, the IP address through which team browser clients connect to the WTI server).  To circumvent this communication problem, the **pc2v9.ini** file in the WTI startup folder should have an entry like the following added to it: `wtiOverridePublicIP=w.x.y.z`, where `w.x.y.z` is the PUBLIC-facing IP of the WTI server.  This will override the WTI's default behavior of returning its local IP address to the client, causing it to instead return the specified public IP address.
+
 
 ## See Also
 * [[Web Team Interface Implementation]]
