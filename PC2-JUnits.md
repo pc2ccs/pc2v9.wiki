@@ -38,9 +38,28 @@ Implementing a JUnit test class by extending `junit.framework.TestCase` provides
 
 ### Additional PC&sup2; JUnit Development Support
 
-PC&sup2; defines a special support class named `AbstractTestCase`.  This class directly extends `junit.framework.TestCase` (so any PC&sup2; JUnit test class can be created by extending `AbstractTestCase`.  The advantage of extending `AbstractTestCase` is that it provides numerous additional PC&sup2;-specific support methods.
+PC&sup2; defines a special JUnit development support class named `AbstractTestCase`.  This class directly extends `junit.framework.TestCase`, so a PC&sup2; JUnit test class can be created by extending `AbstractTestCase`.  The advantage of extending `AbstractTestCase` is that it provides numerous additional PC&sup2;-specific support methods.
 
+For example, `AbstractTestCase` provides method `ensureOutputDirectory()`, which checks for the existence of a folder in the **testout** folder corresponding to the name of the current JUnit, and creates the appropriately-named folder if it does not exist. This allows the JUnit developer to avoid having to explicitly create the appropriate output data folder name.
 
+As another example, `AbstractTestCase` provides method `getOutputDataDirectory()`, which returns the path to the appropriately-named output folder for the current JUnit.  `getOutputDataDirectory()` _automatically_ includes the name of the current JUnit test class in the returned value.  
+
+`AbstractTestCase` also contains a variety of additional assertion methods and other utilities, such as:
+- _assertDirectoryExists(String)_ -- verifies that a folder of the specified name exists.
+- _assertFileExists(String)_ -- verifies that a file by the specified name exists.
+- _assertFileContentsEquals(File,File)_ -- verifies that the contents of two files are identical.
+- _countString(String, String)_ -- returns the number of occurrences of a given string in another string.
+- _assertCount(String, int, String, String)_ -- verifies that a specific number of occurrences of a given string appears in another string.
+- many other useful utilities.
+
+PC&sup2; contains a number of _sample contests_ which can be used for testing, including testing in JUnits (these sample contests are stored in the **samps/contests** folder in the pc2v9 project).  `AbstractTestCase` provides a variety of "contest-specific" utilities, some of which are generic and some of which utilize the preexisting sample contests.  These contest-related methods include, for example:
+- _createSampleDataFile(String)_ -- creates a test data file from a specified string.
+- _createSerializedFiles(String [])_ -- creates a set of PC&sup2; `SerializedFiles` from a list of file names.
+- _getAdministratorAccounts(IInternalContest)_ -- given a PC&sup2; `IInternalContest` (the "model" for a contest), returns an array of all the Administrator accounts defined in the contest (variations also exist for other types of accounts).
+- _getSampleContestsDirectory()_ -- returns the path to the _samps/contests_ folder (the place in the PC&sup2; distribution where sample contests are stored).
+- _getSampleContestYaml(String)_ -- returns the name of the [[YAML Contest Configuration]] file for the specified sample contest.
+
+These methods and many others are available in `AbstractTestCase` to help simplify the development of PC&sup2; JUnits; see the `AbstractTestCase` Javadoc for additional details and method names.
 
 
 
