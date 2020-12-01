@@ -8,6 +8,8 @@ New PC&sup2; JUnit tests could be in the form of additions to existing PC&sup2; 
 
 ## JUnit Organization in PC&sup2;
 
+### JUnit Source Code
+
 All PC&sup2; JUnits are stored under the folder **test** in the pc2v9 project.  Beneath the **test** folder there exists a hierarchical Java folder (package) structure that mirrors the package structure of the **src** folder of the pc2v9 project.  All JUnit tests for a given class under the **src** folder should reside at the corresponding location under the **test** folder.  
 
 For example, there exists a class under `pc2v9/src` whose fully-qualified class name is `edu.csus.ecs.pc2.core.list.LoginList` and whose source code lives in the file `LoginList.java` in the folder `pc2v9/src/edu/csus/ecs/pc2/core/list`.  The corresponding JUnit test for the `LoginList` class is named `LoginListTest` (fully-qualified class name `edu.csus.ecs.pc2.core.list.LoginListTest`) and the source code for class `LoginListTest` lives in `pc2v9/test/edu/csus/ecs/pc2/core/list/LoginListTest.java`.
@@ -16,11 +18,28 @@ Note that the above implies that the source code file for all PC&sup2; JUnit tes
 
 PC&sup2; JUnits are by convention named as the name of the class being tested (the UUT) followed by the word Test -- for example, the JUnit test class for the `LoginList` class is named `LoginListTest`.  PC&sup2; JUnits should include detailed comments explaining what is being tested and what the expected results are.
 
+### JUnit Test Data and Output
+
+PC&sup2; JUnits frequently need _external input data_ to perform their tests.  Test data files for PC&sup2; JUnits should be stored beneath the **pc2v9/testdata** folder, in a subfolder whose name corresponds to the JUnit test class.
+
+For example, there exists a JUnit test class `VivaAdapterTest` which performs a variety of tests to insure that the VIVA Input Validator Adapter works correctly; in order to perform these tests the `VivaAdapterTest` class needs to read a variety of input data files and corresponding VIVA pattern files.   The test data files for the `VivaAdapterTest` JUnit are stored in **pc2v9/testdata/VivaAdapterTest**.   Any newly-developed JUnits which require input data should similarly have their input data files stored in a correspondingly-named folder beneath **pc2v9/testdata**.
+
+PC&sup2; JUnits sometimes also need to _produce output files_ -- for example, so that the JUnit can subsequently read back the produced output files to verify their correctness.  All output produced by PC&sup2; JUnits should be stored under the folder **pc2v9/testout**, in a subfolder whose name corresponds to the JUnit test class.  (For example, if a new JUnit named `MyNewTest` creates an output file, that output file should be written to folder **pc2v9/testout/MyNewTest**.)
+
+See the section below on _Additional PC&sup2; JUnit Development Support_ for details on conveniently accessing the PC&sup2; **testdata** and **testout** folders corresponding to a JUnit test class.
+
 ## JUnit Development Support
+
+### Standard JUnit 4 Development
 
 The conventional approach to defining a JUnit test class (at least, in JUnit 4) is to have the JUnit test class extend class `junit.framework.TestCase`.  This allows JUnit tools to recognize the JUnit class as a unit test.  For example, adding the JUnit plugin to Eclipse (as described for example in [this tutorial](https://www.tutorialspoint.com/junit/junit_plug_with_eclipse.htm)) allows selecting the **pc2v9/test** folder then right-clicking and selecting `Run As > Junit Test`, which will execute all of the JUnit tests in the **pc2v9/test** folder.  Similarly, selecting an individual JUnit class (for example, `LoginListTest` and then selecting `Run As > JUnit Test` will run (just) that JUnit.
 
-Extending `junit.framework.TestCase` provides access to a variety of support facilities implemented by the JUnit library.  For example, the JUnit test class can contain a variety of test methods that will be automatically invoked by JUnit; the test methods can be grouped together in a _test suite_; the test class can invoke _setup()_ and _tearDown()_ methods to be executed prior to and following the execution of test methods;  
+Implementing a JUnit test class by extending `junit.framework.TestCase` provides access to a variety of support facilities implemented by the JUnit library.  For example, the JUnit test class can contain a variety of test methods that will be automatically invoked by JUnit; the test methods can be grouped together in a _test suite_; the test class can invoke _setup()_ and _tearDown()_ methods to be executed prior to and following the execution of test methods; and the test class can invoke a wide variety of _assert()_ methods to verify that expected conditions hold (for example, _assertEquals()_, _assertTrue()_, _assertNotNull()_, _assertSame()_, etc.)  The `LoginListTest` JUnit mentioned above is an example of a JUnit which extends `junit.framework.TestCase` and uses a variety of these techniques.
+
+### Additional PC&sup2; JUnit Development Support
+
+PC&sup2; defines a special support class named `AbstractTestCase`.  This class directly extends `junit.framework.TestCase` (so any PC&sup2; JUnit test class can be created by extending `AbstractTestCase`.  The advantage of extending `AbstractTestCase` is that it provides numerous additional PC&sup2;-specific support methods.
+
 
 
 
