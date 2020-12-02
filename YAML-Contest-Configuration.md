@@ -57,12 +57,13 @@ The following tables list the YAML keywords recognized by PC&sup2;.
 
 |Keyword|Value|Notes
 |------------------|-----------------|-------------------------------------|
+|**duration**|Contest length in HH:MM:SS format|Contest clock time, not wall-clock; if the Admin pauses the Contest Clock, the time which elapses during the pause is not counted as part of **duration**|
 |**name**|Name of contest|
+|**penalty-time**|Penalty minutes for rejected submission|Defaults to 20 if not present|
+|**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in HH:MM:SS format|
 |**short-name**|Short name of contest|Usable where display space is limited|
 |**start-time**|Scheduled wall-clock start time for the contest|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format|
-|**duration**|Contest length in HH:MM:SS format|Contest clock time, not wall-clock; if the Admin pauses the Contest Clock, the time which elapses during the pause is not counted as part of **duration**|
-|**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in hh:mm:ss format|
-|**penalty-time**|Penalty minutes for rejected submission|Defaults to 20 if not present|
+
 |||
 |||
 |||
