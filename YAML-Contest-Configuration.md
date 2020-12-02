@@ -6,7 +6,7 @@ YAML configuration files are normally stored in a CLICS _Contest Data Package (C
 
 ## YAML File Structure
 
-A YAML file consists of lines containing either colon-separated _key:value_ pairs, or a list of items (called "mappings") starting with a dash. Whitespace (but not allowing tab characters) are used to indicate nested structure. For example, a `contest.yaml` file might contain the following lines:
+YAML files consist of entries called _mappings_. One form of YAML mapping consists of lines containing colon-separated _key:value_ pairs. For example, a `contest.yaml` file might contain the following lines:
 ```yaml
 name: ICPC 2022 World Finals
 short-name: 2022 Finals
@@ -15,4 +15,36 @@ duration: 5:00:00
 scoreboard-freeze-length: 1:00:00
 penalty-time: 20
 ```
-This specifies that the name of the contest is "ICPC 2022 World Finals", that an acceptable "short name" for the contest (used for example where display space is limited) is "2022 Finals", that the contest starts on June 1st, 2022 at 10am Pacific Standard Time (GMT-8), that the contest lasts five hours, that the scoreboard will be frozen with one hour remaining in the contest, and that the penalty for an incorrect submission is 20 points (minutes).
+This specifies that the name of the contest is "ICPC 2022 World Finals", that an acceptable "short name" for the contest (used for example where display space is limited) is "2022 Finals", that the contest starts on June 1st, 2022 at 10am Pacific Standard Time (GMT-8), that the contest lasts five hours, that the scoreboard will be frozen with one hour remaining in the contest, and that the penalty for an incorrect submission is 20 points (minutes).  When PC&sup2; loads a YAML file containing these entries it will set the corresponding PC&sup2; attributes to match the specified values.
+
+Another form of YAML mapping is a keyword followed by a _list of items_, with each new item indicating by starting it with a dash. Whitespace (but not including tab characters) is used to indicate nested structure.  For example, a `contest.yaml` file might include the following list mapping:
+
+```yaml
+languages:
+  - name: Java
+    active: true
+
+  - name: Perl
+    active: false
+
+  - name: GNU C++
+    active: true
+```
+This specifies that there are three languages defined in the contest: Java, Perl, and C++, but that only Java and C++ are "active" (languages which are not active will not be displayed).
+
+As another list example, the following YAML mapping specifies that there are two problems in the contest: one designated by the letter 'A', with short name "hello", balloon color "red", and balloon RGB value hex "FF0000"; the other designated by the letter 'B', with short name "sumit", balloon color "yellow", and balloon RGB value hex "FFFF00":
+```yaml
+problemset:
+  - letter: A
+    short-name: hello
+    color: red
+    rgb: "#FF0000"
+
+  - letter: B
+    short-name: sumit
+    color: yellow
+    rgb: "#FFFF00"
+```
+The "short name" associated with a problem is taken to be the name of the folder beneath the `config` folder where the problem-specific details for the problem are found.  Note also the use of quotes around the balloon RGB color values; the quotes are necessary because the "hexadecimal" indicator (**#**) will be misinterpreted by the YAML parser if it is not inside a quoted literal.
+
+As with the single-line YAML mappings shown earlier (**name**, **start-time**, etc.), each list mapping causes PC&sup2; to create one PC&sup2; attribute -- in this case, one attribute for each list item.  For example, the **languages** mapping shown above will create three language definitions in PC&sup2; and the **problemset** mapping will create two problem definitions in PC&sup2; (including that it will search for and load a `problem.yaml` configuration file from the corresponding problem **short-name** folder and use the values in that file to set the corresponding problem attributes).
