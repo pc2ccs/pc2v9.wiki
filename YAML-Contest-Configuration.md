@@ -56,7 +56,7 @@ The following tables list the YAML keywords recognized by PC&sup2;.
 ### Keywords recognized in `contest.yaml`
 
 |Keyword|Value|Notes
-|------------------|-----------------|---------------|
+|------------------|-----------------|-------------------------------------|
 |**name**|Name of contest|
 |**short-name**|Short name of contest|Usable where display space is limited|
 |**start-time**|Scheduled wall-clock start time for the contest|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format|
