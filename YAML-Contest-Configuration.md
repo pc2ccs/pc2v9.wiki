@@ -51,11 +51,9 @@ As with the single-line YAML mappings shown earlier (**name**, **start-time**, e
 
 ## YAML Keywords
 
-The following tables list the YAML keywords recognized by PC&sup2;.
+The following tables list the YAML keywords recognized by PC&sup2;.  (Note that the table formatting may break some keywords into multiple lines; all keywords are single-line character strings with no imbedded spaces.)
 
-### Keywords recognized in `contest.yaml`
-
-|Keyword|Value|Notes
+|**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
 |**duration**|Contest length in HH:MM:SS format|Contest clock time, not wall-clock; if the Admin pauses the Contest Clock, the time which elapses during the pause is not counted as part of **duration**|
 |**name**|Name of contest|
