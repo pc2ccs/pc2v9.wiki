@@ -108,16 +108,12 @@ languages:
     compilerCmd: 'g++ -g -O2 -static -std=gnu++11 {:mainfile}'
     exemask: 'a.out'
     execCmd: './a.out'
-    runner: './a.out'
-    runner-args: ''
 
   - name: 'Java'
     active: true
     compilerCmd: 'javac -encoding UTF-8 -sourcepath . -d . {:mainfile}'
     exemask: '{:basename}.class'
     execCmd: 'java -Xss8m -Xmx1024m {:basename}'
-    runner: 'java'
-    runner-args: '{:basename}'
     use-judge-cmd: true
     judge-exec-cmd: '/usr/bin/wrapper_java {:timelimit} {:basename}'
 
