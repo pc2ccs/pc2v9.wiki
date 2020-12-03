@@ -47,7 +47,7 @@ problemset:
 ```
 The "short name" associated with a problem is taken to be the name of the folder beneath the `config` folder where the problem-specific details for the problem are found.  Note also the use of quotes around the balloon RGB color values; the quotes are necessary because the "hexadecimal" indicator (**#**) will be misinterpreted by the YAML parser if it is not inside a quoted literal.
 
-As with the single-line YAML mappings shown earlier (**name**, **start-time**, etc.), each list mapping causes PC&sup2; to create one PC&sup2; attribute -- in this case, one attribute for each list item.  For example, the **languages** mapping shown above will create three language definitions in PC&sup2; and the **problemset** mapping will create two problem definitions in PC&sup2; (including that it will search for and load a `problem.yaml` configuration file from the corresponding problem **short-name** folder and use the values in that file to set the corresponding problem attributes).
+Each list mapping causes PC&sup2; to create a set of PC&sup2; attributes -- one attribute for each list item.  For example, the **languages** mapping shown above will create three language definitions in PC&sup2; and the **problemset** mapping will create two problem definitions in PC&sup2; (including that it will search for and load a `problem.yaml` configuration file from the corresponding problem **short-name** folder and use the values in that file to set the corresponding problem attributes).
 
 ## YAML Keywords
 
