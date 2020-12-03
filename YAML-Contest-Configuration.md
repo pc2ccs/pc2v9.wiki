@@ -53,7 +53,7 @@ Each list mapping causes PC&sup2; to create a set of PC&sup2; attributes -- one 
 
 The format of YAML configuration files for PC&sup2;, and in particular the set of recognized YAML keywords, is based on the [CLICS Contest Control System Requirements Specification for Contest Control System (CCS) input files](https://ccs-specs.icpc.io/ccs_system_requirements#input-files).  PC&sup2; supports (nearly) all of the CLICS YAML keywords, as well as a number of additional PC&sup2;-specific keywords.
  
-The following tables list the YAML keywords recognized by PC&sup2;.  (Note that the table formatting may break some keywords into multiple lines; all keywords are single-line character strings with no imbedded spaces.)
+The following tables list the YAML keywords recognized by PC&sup2;.  Note that the **Value** field of most keywords can contain PC&sup2; [[Substitution Variables]].  (Note also that the table formatting may break some keywords into multiple lines; all keywords are single-line character strings with no imbedded spaces.)
 
 ### Contest.yaml Keywords
 
@@ -76,9 +76,49 @@ The following keywords may appear within each language item in a list of languag
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
 |**name**|A string giving the "display name" of the language (the name which will appear on Team and Judge GUIs).||
-|**compiler**|The name of the compiler to be invoked.|For example, for a language with **name:GNU C++** the **compiler** value might be **g++**.|
-|**compiler-args**|
-|**compilerCmd**|
-|**runner**|
-|**runner-args**|
+|**compiler**|The name of the compiler to be invoked (that is, the command used to invoke the compiler).|Example: for a language with **name:GNU C** the **compiler** value would probably be **gcc**. The **compiler** keyword is present to support CLICS compatibility; if present, PC&sup2; uses the concatenation of **compiler** and **compiler-args** to invoke the compiler.  See also **compilerCmd**.|
+|**compiler-args**|A string containing the arguments to be passed to the compiler.| 
+|**compilerCmd**|The command used to invoke the compiler, _including any compiler arguments_. |If the CLICS **compiler** keyword is present, PC&sup2; uses that instead of **compilerCmd**.|
+|**execCmd**|The command used to execute the compiled program, _including any arguments_. |If the CLICS **compiler** keyword is present, PC&sup2; uses the value of **runner** to execute the program instead of **execCmd**.|
+|**runner**|The command used to execute the compiled program when compiled using the **compiler** value.|If the CLICS **compiler** keyword is present, PC&sup2; uses the value of **runner** to execute the compiled program; in that case if **runner** is empty or undefined then PC&sup2; uses **_a.out_** as the value of **runner**.|
+|**runner-args**|A string containing the arguments to be passed to the specified **runner**.|Only used if the CLICS keyword **compiler** is present.| 
+|**exemask**|?? |
+|**use-judge-cmd**| true
+|**judge-exec-cmd**| '/usr/bin/wrapper_c {:timelimit}'|
 
+Language example using CLICS format:
+```yaml
+languages:
+  - name: C++
+    compiler: /usr/bin/g++  
+    compiler-args: -O2 -Wall -o a.out -static {files} 
+
+  - name: Java
+    compiler: /usr/bin/javac
+    compiler-args: -O {files}
+    runner: /usr/bin/java
+    runner-args: 
+```
+
+Language example using PC&sup2; format:
+```yaml
+languages:
+  - name: 'C++'
+    active: true
+    compilerCmd: 'g++ -g -O2 -static -std=gnu++11 {:mainfile}'
+    exemask: 'a.out'
+    execCmd: './a.out'
+    runner: './a.out'
+    runner-args: ''
+
+  - name: 'Java'
+    active: true
+    compilerCmd: 'javac -encoding UTF-8 -sourcepath . -d . {:mainfile}'
+    exemask: '{:basename}.class'
+    execCmd: 'java -Xss8m -Xmx1024m {:basename}'
+    runner: 'java'
+    runner-args: '{:basename}'
+    use-judge-cmd: true
+    judge-exec-cmd: '/usr/bin/wrapper_java {:timelimit} {:basename}'
+
+```
