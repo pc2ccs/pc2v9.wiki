@@ -4,6 +4,7 @@ As described in the _PC2v9 Contest Administrator's Guide_ (available in the **do
 
 YAML configuration files are normally stored in a CLICS _Contest Data Package (CDP)_.  A typical CDP includes a folder named `config` containing a YAML file named `contest.yaml` which holds overall contest configuration data.  The CDP `config` folder also contains one subfolder for each contest problem; each contest problem subfolder contains a file named `problem.yaml` containing configuration details for that specific problem.
 
+Note: the organization and format of YAML configuration files for PC&sup2; is based on the [CLICS Contest Control System Requirements Specification for input files](https://ccs-specs.icpc.io/ccs_system_requirements#input-files).  In particular, that specification provides for multiple different YAML files, including `contest.yaml`, `system,yaml`, `problemset.yaml`, and `problem.yaml`.  PC&sup2; supports separating YAML configuration into these separate files, along with an additional YAML file `system.p2.yaml` containing PC&sup2;-specific configuration values.  However, PC&sup2; _also_ supports merging the contents of all YAML configuration information into just _two_ types of files: `contest.yaml` and one `problem.yaml` file for each problem. 
 ## YAML File Structure
 
 YAML files consist of entries called _mappings_. One form of YAML mapping consists of lines containing colon-separated _key:value_ pairs. For example, a `contest.yaml` file might contain the following lines:
@@ -69,6 +70,9 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 |**short-name**|Short name of contest.|Used where display space is limited.|
 |**start-time**|Scheduled wall-clock start time for the contest.|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.|
 
+The preceding table is currently incomplete (like many projects, the documentation lags behind the code).  For a complete list of additional YAML keywords supported by PC&sup2; see [here](https://pc2.ecs.csus.edu/wiki/Contest.yaml), [here](https://pc2.ecs.csus.edu/wiki/Problem.yaml), [here](https://pc2.ecs.csus.edu/wiki/CCS_Enhancements), [here](https://pc2.ecs.csus.edu/wiki/System.yaml), and [here](https://pc2.ecs.csus.edu/wiki/System.pc2.yaml).
+
+
 ### Languages Keywords
 
 The following keywords may appear within each language item in a list of languages:
@@ -84,7 +88,6 @@ The following keywords may appear within each language item in a list of languag
 |**judge-exec-cmd**|The (form of the) command line required to execute the compiled program on Judge machines.| It is only necessary to specify this attribute if the form of the execution command is different on Judge machines than it is on Team machines. Example: '/usr/bin/wrapper_c {:timelimit}'||**runner**|The command used to execute the compiled program when compiled using the **compiler** value.|If the CLICS **compiler** keyword is present, PC&sup2; uses the value of **runner** to execute the compiled program; in that case if **runner** is empty or undefined then PC&sup2; uses **_a.out_** as the value of **runner**.|
 |**runner-args**|A string containing the arguments to be passed to the specified **runner**.|Only used if the CLICS keyword **compiler** is present.| 
 |**use-judge-cmd**| A boolean string, either "true" or "false", indicating whether the **judge-exec-cmd** should be used to run the program on Judge machines. |If the value is false (or the attribute is not present), the value of **execCmd** is used to run the program.|
-
 
 Language example using CLICS format:
 ```yaml
