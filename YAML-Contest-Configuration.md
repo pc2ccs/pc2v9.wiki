@@ -17,7 +17,7 @@ penalty-time: 20
 ```
 This specifies that the name of the contest is "ICPC 2022 World Finals", that an acceptable "short name" for the contest (used for example where display space is limited) is "2022 Finals", that the contest starts on June 1st, 2022 at 10am Pacific Standard Time (GMT-8), that the contest lasts five hours, that the scoreboard will be frozen with one hour remaining in the contest, and that the penalty for an incorrect submission is 20 points (minutes).  When PC&sup2; loads a YAML file containing these entries it will set the corresponding PC&sup2; attributes to match the specified values.
 
-Another form of YAML mapping is a keyword followed by a _list of items_, with each new item indicating by starting it with a dash. Whitespace (but not including tab characters) is used to indicate nested structure.  For example, a `contest.yaml` file might include the following list mapping:
+Another form of YAML mapping is a _list mapping_, which consists of a keyword followed by a colon and then a _list of items_, with each new item indented on a new line and starting with a dash. Whitespace (but not including tab characters) is used to indicate nested (indented) structure.  For example, a `contest.yaml` file might include the following list mapping:
 
 ```yaml
 languages:
@@ -53,15 +53,27 @@ Each list mapping causes PC&sup2; to create a set of PC&sup2; attributes -- one 
 
 The following tables list the YAML keywords recognized by PC&sup2;.  (Note that the table formatting may break some keywords into multiple lines; all keywords are single-line character strings with no imbedded spaces.)
 
+### Contest.yaml Keywords
+
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
-|**duration**|Contest length in HH:MM:SS format|Contest clock time, not wall-clock; if the Admin pauses the Contest Clock, the time which elapses during the pause is not counted as part of **duration**|
-|**name**|Name of contest|
-|**penalty-time**|Penalty minutes for rejected submission|Defaults to 20 if not present|
-|**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in HH:MM:SS format|
-|**short-name**|Short name of contest|Usable where display space is limited|
-|**start-time**|Scheduled wall-clock start time for the contest|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format|
+|**auto-stop-clock-at-end**|String, either "true" or "false".|Indicates whether PC&sup2; should automatically stop the contest (stop accepting submissions) when the Contest Clock reaches zero.|
+|**duration**|Contest length in HH:MM:SS format.|Contest clock time, not wall-clock; if the Admin pauses the Contest Clock, the time which elapses during the pause is not counted as part of **duration**.|
+|**languages**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_languages_** table, below.|
+|**max-output-size-K**|A decimal number giving the maximum output, in Kilobytes, a team program is allowed to produce before it is terminated.|
+|**name**|Formal (full) name of the contest.|
+|**penalty-time**|Penalty minutes for rejected submission.|Defaults to 20 if not present.|
+|**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in HH:MM:SS format.|An accepted synonym is **scoreboard-freeze**.|
+|**short-name**|Short name of contest.|Used where display space is limited.|
+|**start-time**|Scheduled wall-clock start time for the contest.|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.|
 
-|||
-|||
-|||
+### Languages Keywords
+
+The following keywords may appear within each language item in a list of languages:
+
+|**Keyword**|**Value**|**Notes**
+|------------------|-----------------|-------------------------------------|
+|**name**|A string giving the "display name" of the language (the name which will appear on Team and Judge GUIs).||
+|**compiler**|The name of the compiler to be invoked.|For example, for a language with **name:GNU C++** the **compiler** value might be **g++**.|
+|**compiler-args**|
+|**compilerCmd**|
