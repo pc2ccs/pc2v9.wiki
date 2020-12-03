@@ -51,6 +51,8 @@ Each list mapping causes PC&sup2; to create a set of PC&sup2; attributes -- one 
 
 ## YAML Keywords
 
+The format of YAML configuration files for PC&sup2;, and in particular the set of recognized YAML keywords, is based on the [CLICS Contest Control System Requirements Specification for Contest Control System (CCS) input files](https://ccs-specs.icpc.io/ccs_system_requirements#input-files).  PC&sup2; supports (nearly) all of the CLICS YAML keywords, as well as a number of additional PC&sup2;-specific keywords.
+ 
 The following tables list the YAML keywords recognized by PC&sup2;.  (Note that the table formatting may break some keywords into multiple lines; all keywords are single-line character strings with no imbedded spaces.)
 
 ### Contest.yaml Keywords
@@ -77,3 +79,6 @@ The following keywords may appear within each language item in a list of languag
 |**compiler**|The name of the compiler to be invoked.|For example, for a language with **name:GNU C++** the **compiler** value might be **g++**.|
 |**compiler-args**|
 |**compilerCmd**|
+|**runner**|
+|**runner-args**|
+
