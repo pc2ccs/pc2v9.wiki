@@ -15,7 +15,7 @@ In particular, the top level of the repo consists of
 * a [[bin]] folder holding scripts which are used to invoke various PC&sup2; V9 system components
 * a [[build]] folder holding the Java class files generated when the Eclipse PC&sup2; V9 project is rebuilt
 * a [[data]] folder holding the data used by the PC2V9 system at runtime (e.g., [[XSL]] files used by the [[Scoreboard]]
-* a [[dist]] folder holding the distributable [[pc2.jar]] file containing the PC&sup2; V9 runtime system
+* a [[dist]] folder holding the distributable files containing the PC&sup2; V9 runtime system
 * a [[doc]] folder holding the documentation distributed with the system (including both the source documents and the PDF files which are actually distributed)
 * a [[dtd]] folder holding[[Document Type Definition]] files for the system
 * an [[images]] folder holding logos and other images used by the system
