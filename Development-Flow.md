@@ -46,6 +46,8 @@ See [[Development Standards]] and [[Development Environment]] for guidelines on 
 
 * Run all _existing_ PC2v9 JUnit tests (these will automatically present in your local repo by virtue of the fact that you forked and cloned the PC2v9 repo).  In Eclipse, the PC2v9 JUnits can be run by right-clicking on the **test** folder and selecting `RunAs > JunitTest`.
 
+* Build a PC&sup2; _distribution_ (see [[Building a PC2 Distribution]]), copy the distribution file to a clean folder (and/or onto multiple machines as necessary for testing), unzip the distribution, and run a "smoke test" to verify that the distribution as built with your changes works correctly.  (That is, start a PC2 Server, configure it with a contest (either interactively using an Admin or via [[YAML Contest Configuration]] files), and verify that the PC&sup2; Admin, Team, Judge, and other clients as necessary work properly with your changes.)   Note that the **samps/contests** folder contains numerous pre-configured contests which can be used for "smoke testing".   
+
 * _**Commit**_ the code changes on the issue branch to the local Git repo.  (Note: it is common, and frequently desirable, to do a series of _incremental_ commits rather than waiting until everything is working; development is typically an iterative process involving repeated execution of the above steps.)
 
 #### 3. Verify that the code changes are compatible with the _current_ PC2V9 code stream.
@@ -68,6 +70,7 @@ git merge upstream/develop
 * Test again that all your code updates are working correctly.
   * Rerun all of your JUnit tests.
   * Rerun all of the existing PC2v9 JUnit tests.
+  * Build a new distribution and run another "smoke test" on it.
 
 #### 4. Push your issue branch to your fork.
 
@@ -104,5 +107,6 @@ Once a new distribution has been generated it must be downloaded from the [https
 * [[Development Standards]]
 * [[Development Policies and Procedures]]
 * [[Guidelines for contributing to PC2]]
+* [[Building a PC2 Distribution]]
 
 
