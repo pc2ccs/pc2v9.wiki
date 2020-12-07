@@ -20,3 +20,6 @@ Whenever an update is made to either the **develop** branch or the **master** br
 If the update was on the **develop** branch, the resulting distribution is posted to the PC&sup2; web page as a (publicly-available) _Nightly Build_.  (This is perhaps a slight misnomer, as the builds don't happen "nightly" but rather whenever an update is pushed to **develop**.)  If the update was on the **master** branch, the resulting distribution is posted on the PC&sup2; web page as a (publicly-available) _Release Candidate_.   In either case the build number is increased monotonically.  
 
 Release Candidate distributions can be promoted to _stable public releases_; the process for doing this is manual and currently only available to the core PC&sup2; development team.
+
+## See Also
+* [[Development Environment]]
