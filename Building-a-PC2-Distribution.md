@@ -15,7 +15,7 @@ Note: PC&sup2; distributions normally include a "Build Number" as part of the di
 
 ## Public Builds
 
-Whenever an update is made to either the **develop** branch or the **master** branch in the main PC&sup2; repository, it triggers an automatic invocation of the [[Continuous Integration and Deployment (CI CD)]] cycle.  Assuming the CI/CD cycle completes successfully, the result includes creation of a new PC&sup2; public build.  (The CI/CD cycle also generates other artifacts, including updates to the [PC&sup2; web page](https://pc2ccs.github.io/); see the CI/CD Wiki page for details.)
+Whenever an update is made to either the **develop** branch or the **master** branch in the [main PC&sup2; repository](https://github.com/pc2ccs/pc2v9), it triggers an automatic invocation of the [[Continuous Integration and Deployment (CI CD)]] cycle.  Assuming the CI/CD cycle completes successfully, the result includes creation of a new PC&sup2; public build.  (The CI/CD cycle also generates other artifacts, including updates to the [PC&sup2; web page](https://pc2ccs.github.io/); see the CI/CD Wiki page for details.)
 
 If the update was on the **develop** branch, the resulting distribution is posted to the PC&sup2; web page as a (publicly-available) _Nightly Build_.  (This is perhaps a slight misnomer, as the builds don't happen "nightly" but rather whenever an update is pushed to **develop**.)  If the update was on the **master** branch, the resulting distribution is posted on the PC&sup2; web page as a (publicly-available) _Release Candidate_.   In either case the build number is increased monotonically.  
 
