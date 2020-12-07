@@ -5,5 +5,12 @@ A _distribution_ in PC&sup2; terminology refers to a single package, normally ei
 PC&sup2; distributions come in two types:  _local builds_ and _public releases_.  A _local build_ is a distribution which is created on a developer's machine, usually for testing purposes.  Like all distributions, a local build distribution contains the complete PC&sup2; system; it can be copied to multiple machines and will allow executing any PC&sup2; module wherever it is copied.  However, because it is built on a developer's machine, it may (likely will) contain libraries and other features which are specific to that developer's machine.  For this reason, local builds should _not_ be used for anything other than testing (typically by the developer who created it).
 
 _Public releases_ are distributions which are automatically created by the PC&sup2; [[Continuous Integration and Deployment (CI CD)]] process. 
-They are automatically posted on the PC&sup2; Web Page and are available for public download.
+They are automatically posted on the [PC&sup2; web page](https://pc2ccs.github.io/) and are available for public download.
 
+## Local Builds
+
+The PC&sup2; development system includes an [Ant](https://ant.apache.org/) script named `package.xml` which can be used to create a complete PC&sup2; build.  The script includes invocations of additional scripts to build all [[PC2 Projects]] (for example, the Web Team Interface (WTI) project, described at [[Web Access]]).  When the `package.xml` script completes, the **dist** folder under the **pc2v9** project will contain (among other things) **.zip** and **.tar.gz** local-build distributions.  In addition, each PC&sup2; subproject will contain a **dist** folder holding distribution files (again, **.zip** and **.tar.gz**) containing that subproject. 
+
+Note: PC&sup2; distributions normally include a "Build Number" as part of the distribution file name.  Since a local build cannot know what public distribution number it might correspond to, `package.xml` generates a locally-specific build number and uses that in the distribution file names.
+
+## Public Builds
