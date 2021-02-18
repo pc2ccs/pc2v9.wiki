@@ -22,7 +22,7 @@ See TODO: insert article link here: for instructions about how to start WTI
 For this example there two directories: scoreboard and supersecret.
 
 scoreboard is the Public (eventually frozen) scoreboard location
-supersecret is the Private (eventually frozen) scoreboard location
+supersecret is the Private (never frozen, typically for Judges) scoreboard location
 
 The directories are created in the WTI-UI project directory
 ```
