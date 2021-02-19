@@ -1,10 +1,12 @@
 ## Overview
 
-_**WTI-API**_ is an Eclipse Java EE (Enterprise Edition) project which provides the "back-end" code for the PC2v9 [Web Team Interface (WTI)](https://github.com/pc2ccs/pc2v9/wiki/Web-Team-Interface-Implementation).  The WTI-API project provides a _webserver_ which exposes an API which contest teams can invoke from a browser and use to access a running PC&sup2; contest system.  For this reason, the WTI-API project is also referred to as the PC2v9 _web team server_.
+_**WTI-API project**_ is an Eclipse Java EE (Enterprise Edition) project which provides the "back-end" code for the PC2v9 [Web Team Interface (WTI)](https://github.com/pc2ccs/pc2v9/wiki/Web-Team-Interface-Implementation).  The WTI-API project provides a _webserver_ which exposes an API which contest teams can invoke from a browser and use to access a running PC&sup2; contest system.  For this reason, the WTI-API project is also referred to as the PC2v9 _web team server_.
 
 The services provided by the WTI-API project are typically accessed by the [WTI-UI](https://github.com/pc2ccs/pc2v9/wiki/WTI-UI-Project-Implementation-Details) project, which implements the "front-end" (browser-side) portion of the overall WTI web team interface.  Like the WTI-UI project, the WTI-API Java Project is housed in the **projects** folder of the **pc2v9** project.
 
 The WTI project (both the front-end **-UI** component and the back-end **-API** component) was developed by a team of students from Eastern Washington University (EWU) consisting of Josie Isaacson, Andrew Combs, Ethan Holman, and Danielle Frodge, under the direction of EWU Professor Tom Capaul.  The project was ported into the Eclipse and pc2v9 GitHub environments by John Clevenger.
+
+The WTI API REST endpoints are documented in the article [[WTI-API]]
 
 The WTI-API project comprises several components, including:
 * a [Swagger/OpenAPI](https://swagger.io/) API specification which defines the [REST API](https://en.wikipedia.org/wiki/Representational_state_transfer) accessible by the WTI-UI front-end;
