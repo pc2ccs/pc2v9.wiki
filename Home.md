@@ -1,5 +1,3 @@
-**NOTICE**  This Wiki and the corresponding repositories for the PC&sup2; Contest Control System are still _under development_.  You're welcome to look around, but until an official announcement is made (and this is notice removed), _we do not recommend relying on the code or information details published here_.
-If you are interested in obtaining a copy of PC&sup2; for running a contest, or asking the pc2 team questions, please refer to the [PC&sup2; home page](https://pc2.ecs.csus.edu).
 
 Welcome to the **PC2V9 wiki**, the Wiki dedicated to information about PC&sup2;, the
 <B><EM><U>P</u></EM></B>rogramming 
