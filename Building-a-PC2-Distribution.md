@@ -19,7 +19,19 @@ Whenever an update is made to either the **develop** branch or the **master** br
 
 If the update was on the **develop** branch, the resulting distribution is posted to the PC&sup2; web page as a (publicly-available) _Nightly Build_.  (This is perhaps a slight misnomer, as the builds don't happen "nightly" but rather whenever an update is pushed to **develop**.)  If the update was on the **master** branch, the resulting distribution is posted on the PC&sup2; web page as a (publicly-available) _Release Candidate_.   In either case the build number is increased monotonically.  
 
-Release Candidate distributions can be promoted to _stable public releases_; the process for doing this is currently manual and only available to the core PC&sup2; development team.
+Release Candidate distributions can be promoted to _stable public releases_; the process for doing this is as follows:
+- Go to https://github.com/pc2ccs/builds/releases.
+- If not already logged in, login to GitHub using an account which is authorized to make changes to the pc2ccs/pc2v9 repository.
+- Find the Release Candidate to be promoted to Stable Public Release, and click the **Edit** button
+- Scroll down and UNCHECK the "This is a pre-release" checkbox.
+- Click "Update Release".
+- In your local Git repo, edit the file `build.xml` in the PC2v9 source folder:
+    - Find the line `<property name="version" value="9.xxbuild"/>` (where `xx` is whatever the current build number is).
+    - Update that line by increasing the value of `xx` by one, then save the updated file.
+- Submit a Pull Request for the changed `build.xml` file.
+- Merge the PR into **master**.
+
+The merge will trigger a new CI/CD build cycle, which in turn will update the PC2 github.io webpages to show what was previously listed as the Release Candidate now as a Stable Release, with no current Release Candidate, and a "nightly build" with the updated build number as the "develop" branch.
 
 ## See Also
 * [[Development Environment]]
