@@ -20,6 +20,7 @@ Whenever an update is made to either the **develop** branch or the **master** br
 If the update was on the **develop** branch, the resulting distribution is posted to the PC&sup2; web page as a (publicly-available) _Nightly Build_.  (This is perhaps a slight misnomer, as the builds don't happen "nightly" but rather whenever an update is pushed to **develop**.)  If the update was on the **master** branch, the resulting distribution is posted on the PC&sup2; web page as a (publicly-available) _Release Candidate_.   In either case the build number is increased monotonically.  
 
 Release Candidate distributions can be promoted to _stable public releases_; the process for doing this is as follows:
+- Ensure that all the changes intended to be part of the Stable Public Release have been merged to **master** (so that they are contained in the current "Release Candidate").
 - Go to https://github.com/pc2ccs/builds/releases.
 - If not already logged in, login to GitHub using an account which is authorized to make changes to the pc2ccs/pc2v9 repository.
 - Find the Release Candidate to be promoted to Stable Public Release, and click the **Edit** button
