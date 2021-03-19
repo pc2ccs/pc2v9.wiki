@@ -61,12 +61,17 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
 |**auto-stop-clock-at-end**|String, either "true" or "false".|Indicates whether PC&sup2; should automatically stop the contest (stop accepting submissions) when the Contest Clock reaches zero.|
+|**computer-judging**|A Boolean string ("true" or "false") indicating whether a contest problem is to be automatically judged by a "Validator" (also referred to as "AutoJudging").|If this keyword appears at the outer YAML **contest.yaml** file level, it applies to ALL problems; if it appears within a **problem.yaml** file, it applies only to that problem.  See also:  **manual-review**.|
 |**duration**|Contest length in HH:MM:SS format.|Contest clock time, not wall-clock; if the Admin pauses the Contest Clock, the time which elapses during the pause is not counted as part of **duration**.|
 |**languages**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_languages_** table, below.|
+|**manual-review**|A Boolean string ("true" or "false") indicating whether a contest problem is to be manually reviewed by human judges.|If this keyword appears at the outer YAML **contest.yaml** file level, it applies to ALL problems; if it appears within a **problem.yaml** file, it applies only to that problem.  See also:  **computer-judging**; note that it is legal to specify both **computer-judging** AND **manual-review.|
 |**max-output-size-K**|A decimal number giving the maximum output, in Kilobytes, a team program is allowed to produce before it is terminated.|
-|**name**|Formal (full) name of the contest.|
+|**name**|Formal (full) name of the contest.|See also **short-name**.|
+|**output-private-score-dir**|The directory where the **_unfrozen_** (current, live) scoreboard is to be written.|Updated whenever a score-changing event occurs.|
+|**output-public-score-dir**|The directory where the **_frozen_** scoreboard is to be written.|If a scoreboard "freeze" has been configured (see **scoreboard-freeze-length**), submissions during the freeze period will be shown on this scoreboard as "Pending".| 
 |**penalty-time**|Penalty minutes for rejected submission.|Defaults to 20 if not present.|
 |**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in HH:MM:SS format.|An accepted synonym is **scoreboard-freeze**.|
+|**send-prelim-judgement**|A Boolean string ("true" or "false") indicating whether, when BOTH **computer-judging** AND **manual-review** are specified, teams should be sent a "Preliminary Judgement" (containing the Validator response from **computer-judging**, marked as "Preliminary") while **manual-review** is in progress.|Ignored unless both **computer-judging** AND **manual-review** are specified.|
 |**short-name**|Short name of contest.|Used where display space is limited.|
 |**start-time**|Scheduled wall-clock start time for the contest.|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.|
 
