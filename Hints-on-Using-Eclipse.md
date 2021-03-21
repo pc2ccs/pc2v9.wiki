@@ -61,6 +61,35 @@ In Eclipse, you can do this by adding
 
 For the case of the PC2 <code>build.xml</code> file (the Ant script which builds a PC2 system in Eclipse, and which is also invoked indirectly by <code>package.xml</code> which builds a complete PC2 distribution), since this is an "external tool" (it's invoking Ant external to Eclipse proper), you have to set the VM argument differently.  If you pull down the "Run" menu you'll see "Run Configurations" (those are the Eclipse-internal run configurations) but you'll also see "External Tools > External Tool Configurations".  Selecting that will show you a list of what "external run configurations" you have created; one of them should be something like "build.xml".  (If not, use the little menu icons on the External Tools Configurations dialog to copy and then modify an existing configuration).  Select the "JRE" tab, and enter the <code>-Djdk.crypto.KeyAgreement.legacyKDF=true</code> argument in the "VM arguments" field.
 
+
+## Eclipse JVMs and PC2
+
+Versions of Java (meaning the Java Virtual Machine, or _JVM_) are constantly changing. New Java versions frequently introduce nice new features.  However, because we want to make PC&sup2; as useful as possible to the widest audience possible, we generally avoid using "new" Java features -- because this would require users to upgrade to new versions of Java.  Currently for example the minimum "required version" of Java necessary to run PC&sup2; is Java 1.8.0 -- which is quite old, but which in our experience a lot of people are still using and are quite happy with.  Further, newer versions of Java which users might have installed _generally_ are backward-compatible with Java 1.8.0, so PC&sup2; works for them as well.
+
+While this policy helps simplify things for users, it frequently has the opposite effect for PC&sup2; developers.  First, it requires developers to avoid using new features, even though some such features are powerful, possibly more efficient, and tempting.  More importantly, it requires developers to insure that their development environment is consistent with this policy.  This can result in some headaches when using tools like Eclipse, because it's easy to "accidentally" upgrade your Eclipse environment in ways that make it incompatible with the policy.  Worse, it might be months before you suddenly realize that this has happened.
+
+One example is with the JVM used by Eclipse.  The Eclipse `Window>Preferences>Java>InstalledJREs` dialog will show what Java Runtime Environment (JRE) is currently being used for the Eclipse Project's _build path_.   Typically, developers expect that the JVM will be inherited from their system via the **PATH** variable.  However, _this is not always true_.  Specifically, when Eclipse is launched, it reads a file named `eclipse.ini` from the directory where the `eclipse.exe` executable is started.  Eclipse looks in this file for a pair of lines of the form
+```
+-vm
+<path_to_jvm>
+```
+If these lines are _not_ present, Eclipse uses other mechanisms (e.g. looking at the **PATH** variable inherited from the underlying system environment) to determine what JVM it should use.  However, if these lines _are_ present, Eclipse _ignores_ any JVM specification in the **PATH** environment variable and instead uses the path specified on the second line (after `-vm`) to determine what JVM (JRE) it should use.  Note in particular that this means that _Eclipse will use a JVM which is different from the one selected in the `Window>Preferences>Java>InstalledJREs` dialog!_
+
+This can become a problem because _some automatic updates can modify the `eclipse.ini` file_, adding an unexpected `-vm` entry -- with the result being that the developer is using a different JVM than what is shown as "selected" in the `Window>Preferences>Java>InstallJREs` dialog.  This can produce some weird side-effects which are hard to track down.
+
+For example, one instance of this happening produced the following symptoms:
+- The selected Project JRE in Eclipse was `jre1.8.0_201`.
+- Compiling and executing the "hello.java" program found under the PC2 `samps\src` folder using command-line operations (i.e. outside of Eclipse) was successful (the program compiled and ran correctly).
+- Submitting that exact same source code to a PC2 system run from a packaged distribution which was built using Eclipse was successful -- a Team Client was able to get a "Yes" result from an AutoJudge by submitting the sample source file.
+- Submitting that exact same source code to a PC2 system run from _within Eclipse_ produced a **Run-Time Error (RTE)** response from the AutoJudge.
+
+The problem turned out to be that Eclipse was internally _compiling_ the code using Java 15 (due to an unsuspected upgrade to the `eclipse.ini` file as described above) -- but then PC2 was attempting to _execute_ the code using an external command-line call like `java hello`, which used the (external) environment **PATH** variable to invoke Java 1.8.0_201.  The result was that the Java 1.8 JVM did not recognize the Java 15 **.class** file, and generated a exception (hence, the RTE).
+
+Bottom line: it is important for developers to insure that their Eclipse environment is properly set up...
+
+(Additional side note: the above problem was particularly hard to diagnose because the error message generated by the failure of the Java 1.8 JVM to be able to process the Java 15 **.class** file gets written to **_stderr_**.  However, _there is no place in the (current) PC&sup2; system where a Judge can see the **stderr** output of a program_.  The only place where this error appears is on a Fat Team Client during a _Test Run_ (this is how the error was ultimately found.  And yes, a Bug Report/Enhancement request for displaying **stderr** to Judges has subsequently been filed...)
+
+
 ## Using _REST Assured_
 
 [_REST Assured_](https://techbeacon.com/app-dev-testing/how-perform-api-testing-rest-assured) is a Java library that provides a domain-specific language (DSL) for writing tests for RESTful APIs.  Under certain conditions, a SecurityException can be thrown when running a _REST Assured_ unit test in PC&sup2; under Eclipse.
