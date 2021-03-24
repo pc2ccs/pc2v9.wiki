@@ -17,13 +17,15 @@ Run Configurations are created by selecting the file you want to run (e.g. <code
 
 For example, here are some Eclipse Run Configurations we use all the time:   
 
-_**PC2V9ServerStarter**_, which is configured to run <code>edu.csus.ecs.pc2.Starter</code> with the arguments <code>--server --login s1 --contestpassword contest</code> (so, starts a Server and automatically logs in to it);
+_**PC2V9ServerStarter**_, which is configured to run <code>edu.csus.ecs.pc2.Starter</code> with the arguments <code>--server --login s1 --contestpassword contest</code> (so, starts a Server and automatically logs in to it);  This is equivalent to the command line <code>bin/pc2server --login s1 --contestpassword contest</code>
 
-_**PC2V9ServerSumitHelloStarter**_, which runs <code>edu.csus.ecs.pc2.Starter</code> with the arguments <code>--server --load sumithello --login s1 --contestpassword contest</code> (so, starts a Server, automatically loads the sample "sumithello" contest so you have a fully-configure contest, and then logs in to the server);
+_**PC2V9ServerSumitHelloStarter**_, which runs <code>edu.csus.ecs.pc2.Starter</code> with the arguments <code>--server --load sumithello --login s1 --contestpassword contest</code> (so, starts a Server, automatically loads the sample "sumithello" contest so you have a fully-configure contest, and then logs in to the server);   This is equivalent to the command line <code>bin/pc2server --load sumithello --login s1 --contestpassword contest</code>
 
-_**PC2V9AdminStarter**_, which runs <code>edu.csus.ecs.pc2.Starter</code> with the arguments <code>--login r  --contestpassword contest</code> (so, starts an Admin client, and automatically logs in to it);
+_**PC2V9AdminStarter**_, which runs <code>edu.csus.ecs.pc2.Starter</code> with the arguments <code>--login r</code> (so, starts an Admin client, and automatically logs in to it);  This is equivalent to the command line <code>bin/pc2admin --login r</code>
 
-and _**PC2V9ClientStarter**_, which runs <code>edu.csus.ecs.pc2.Starter</code> with no program arguments (so, starts a client and uses the credentials you supply through the GUI to log in to it).
+_**PC2V9ScoreboardStarter**_, which runs <code>edu.csus.ecs.pc2.Starter</code> with the arguments <code>--login b1</code> (so, starts an Scoreboard client, and automatically logs in to it);  This is equivalent to the command line <code>bin/pc2board --login b1</code>
+
+and _**PC2V9ClientStarter**_, which runs <code>edu.csus.ecs.pc2.Starter</code> with no program arguments (so, starts a client and uses the credentials you supply through the GUI to log in to it).  This is equivalent to the command line <code>bin/pc2team</code>
 
 (Note:  all the above Run Configurations also have the following "VM argument": <code>-Djdk.crypto.KeyAgreement.legacyKDF=true</code>; see below.)  The command-line scripts automatically apply this argument; when you run from within Eclipse you have to provide it as part of the Run Configuration.)
 
