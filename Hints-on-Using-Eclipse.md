@@ -66,6 +66,9 @@ For the case of the PC2 <code>build.xml</code> file (the Ant script which builds
 
 ## Eclipse JVMs and PC2
 
+tl;dr When testing in eclipse using different JVM versions can cause unexpected "bugs".  Ensure that
+the JVM version configured in eclipse is the same as the system JVM version.
+
 Versions of Java (meaning the Java Virtual Machine, or _JVM_) are constantly changing. New Java versions frequently introduce nice new features.  However, because we want to make PC&sup2; as useful as possible to the widest audience possible, we generally avoid using "new" Java features -- because this would require users to upgrade to new versions of Java.  Currently for example the minimum "required version" of Java necessary to run PC&sup2; is Java 1.8.0 -- which is quite old, but which in our experience a lot of people are still using and are quite happy with.  Further, newer versions of Java which users might have installed _generally_ are backward-compatible with Java 1.8.0, so PC&sup2; works for them as well.
 
 While this policy helps simplify things for users, it frequently has the opposite effect for PC&sup2; developers.  First, it requires developers to avoid using new features, even though some such features are powerful, possibly more efficient, and tempting.  More importantly, it requires developers to insure that their development environment is consistent with this policy.  This can result in some headaches when using tools like Eclipse, because it's easy to "accidentally" upgrade your Eclipse environment in ways that make it incompatible with the policy.  Worse, it might be months before you suddenly realize that this has happened.
