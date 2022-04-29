@@ -239,6 +239,7 @@ EOF
 $ sudo systemctl daemon-reload
 $ sudo reboot
 ```
+
     - Verify that needed controllers are now enabled in the root cgroup:
          `more /sys/fs/cgroup/cgroup.subtree_controllers`
            - expect:
@@ -246,38 +247,41 @@ $ sudo reboot
 
 
 
-- Install cggroup-tools v2.0 (20.04 has v0.41); also requires installing libc6>=2.34 (20.04 has 2.31) and libcgroup1>=2.0 20.04 has 0.41)
-  See https://askubuntu.com/questions/1376093/is-cgroup-tools-using-cgroup-v1-or-v2 and https://packages.ubuntu.com/jammy/cgroup-tools
+- Install `cggroup-tools` v2.0 (20.04 has v0.41); also requires installing `libc6`>=2.34 (20.04 has 2.31) and `libcgroup1`>=2.0 (20.04 has 0.41)
+  See https://askubuntu.com/questions/1376093/is-cgroup-tools-using-cgroup-v1-or-v2 and https://packages.ubuntu.com/jammy/cgroup-tools.
 
-    - Verify nothing except cgroup-tools v1 (0.41) depends on libcgroup1:
+    - Verify nothing except `cgroup-tools` v1 (0.41) depends on `libcgroup1`:
         run:
-             apt rdepends --installed libcgroup1
-        expect:
+             `apt rdepends --installed libcgroup1`
+        - expect:
             nothing listed other than cgroup-tools
 
-    - Update apt to pull the required libraries from Ubuntu 22.04 (Jammy).  To do this:
-        -Add the following line to /etc/apt/sources.list:
-		deb http://us.archive.ubuntu.com/ubuntu jammy restricted main multiverse universe
-	-Run:
-            sudo apt update
+    - Update `apt` to pull the required libraries from Ubuntu 22.04 (Jammy).  To do this:
+        - Add the following line to /etc/apt/sources.list:
+		`deb http://us.archive.ubuntu.com/ubuntu jammy restricted main multiverse universe`
+	- Run:
+            `sudo apt update`
 
     - Verify appropriate packages are now upgradable:
-        -Run:
-            apt list --upgradable | grep cgroup
+        - Run:
+            `apt list --upgradable | grep cgroup`
             expect:
+```
                 cgroup-tools/jammy 2.0-2 amd64 [upgradable from: 0.41-10]
                 libcgroup1/jammy 2.0-2 amd64 [upgradable from: 0.41-10]
-
-        -Run:
-            apt list --upgradable | grep libc6
-            expect:
+```
+        - Run:
+            `apt list --upgradable | grep libc6`
+            - expect:
+```
                 libc6-dbg/jammy 2.35-0ubuntu3 amd64 [upgradable from: 2.31-0ubuntu9.2]
                 libc6-dev/jammy 2.35-0ubuntu3 amd64 [upgradable from: 2.31-0ubuntu9.2]
                 libc6/jammy 2.35-0ubuntu3 amd64 [upgradable from: 2.31-0ubuntu9.2]
-
-        -Run:
-            apt list | grep cgroup
-            expect:
+```
+         -Run:
+            `apt list | grep cgroup`
+             expect:
+```
                 cgroup-lite/jammy,focal 1.15 all
                 cgroup-tools/jammy 2.0-2 amd64 [upgradable from: 0.41-10]
                 cgroupfs-mount/jammy,focal 1.4 all
@@ -285,41 +289,44 @@ $ sudo reboot
                 libcgroup-dev/jammy 2.0-2 amd64
                 libcgroup1/jammy 2.0-2 amd64 [upgradable from: 0.41-10]
                 libpam-cgroup/jammy 2.0-2 amd64
-
-       -Run:
-           apt list --installed | grep cgroup
-           expect:
+```
+       - Run:
+           `apt list --installed | grep cgroup`
+           - expect:
+```
                 cgroup-tools/focal,now 0.41-10 amd64 [installed,upgradable to: 2.0-2]
                 libcgroup1/focal,now 0.41-10 amd64 [installed,upgradable to: 2.0-2]
-
-    -Remove cgroup-tools v0.41 from the system:
+```
+    - Remove `cgroup-tools` v0.41 from the system:
        -Run:
-          sudo apt purge cgroup-tools
+          `sudo apt purge cgroup-tools`
 
-    -Remove libgroup1 v0.41 from the system (it was a dependency of cgroup-tools v0.41 and is no longer needed):
-       -Run:
-          sudo apt autoremove
+    - Remove `libgroup1` v0.41 from the system (it was a dependency of cgroup-tools v0.41 and is no longer needed):
+       - Run:
+          `sudo apt autoremove`
 
-    -Install cgroup-tools v2.0 and its dependencies:
-       -Run:
-          sudo apt install cgroup-tools
-        expect:
-          Answer "yes" to restarting services
+    - Install cgroup-tools v2.0 and its dependencies:
+       - Run:
+          `sudo apt install cgroup-tools`
+         Answer "yes" to restarting services.
 
 
-    -Verify cgroup-tools v2 and its dependencies are installed:
-       -Run:
-          apt list --installed | grep cgroup
-          expect:
+    - Verify `cgroup-tools` v2 and its dependencies are installed:
+        -Run:
+          `apt list --installed | grep cgroup`
+          - expect:
+```
              cgroup-tools/jammy,now 2.0-2 amd64 [installed]
              libcgroup1/jammy,now 2.0-2 amd64 [installed,automatic]
-       -Run:
-         apt list --installed | grep libc6
-         expect:
+```
+       - Run:
+         `apt list --installed | grep libc6`
+         - expect:
+```
              libc6-dbg/jammy,now 2.35-0ubuntu3 amd64 [installed,automatic]
              libc6-dev/jammy,now 2.35-0ubuntu3 amd64 [installed,automatic]
              libc6/jammy,now 2.35-0ubuntu3 amd64 [installed,automatic]
-
+```
 
 
 Steps to create a pc2sandbox CGroup 
