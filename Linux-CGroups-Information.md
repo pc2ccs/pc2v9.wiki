@@ -249,7 +249,9 @@ sudo update-grub
 
     - Update `apt` to pull the required libraries from Ubuntu 22.04 (Jammy):
         - Add the following line to /etc/apt/sources.list:
-		`deb http://us.archive.ubuntu.com/ubuntu jammy restricted main multiverse universe`
+          ```
+          deb http://us.archive.ubuntu.com/ubuntu jammy restricted main multiverse universe`
+          ```
         - run:  `sudo apt update`
 
     - Verify appropriate packages are now upgradable:
@@ -313,42 +315,49 @@ sudo update-grub
 Steps to create a pc2sandbox CGroup 
 -----------------------------------
 These steps must be done ONCE, prior to executing any submissions in the sandbox.
-These steps are encapsulated in a script named "pc2installsandbox" in my GitHub fork,
-on branch i_295_develop_work_cgroups_sandbox.
+These steps are encapsulated in a script named `pc2installsandbox` in my GitHub fork,
+on branch `i_295_develop_work_cgroups_sandbox`.
 
-# Create a pc2 cgroup to be managed by the root cgroup
+- Create a pc2 cgroup to be managed by the root cgroup:
+```
 sudo mkdir /sys/fs/cgroup/pc2
 sudo chown pc2:pc2 /sys/fs/cgroup/pc2
+```
 
-# allow the pc2 user to manage the pc2 cgroup files and subgroups.
-# note we do NOT change ownership of the "resource control" interface files, like cpu.max;
-# those must remain under control of the PARENT -- root -- cgroup
+- allow the pc2 user to manage the pc2 cgroup files and subgroups. Note we do NOT change ownership of the "resource control" interface files, 
+such as `cpu.max`; those must remain under control of the PARENT (root) cgroup:
+```
 sudo chown pc2:pc2 /sys/fs/cgroup/pc2/cgroup.procs
 sudo chown pc2:pc2 /sys/fs/cgroup/pc2/cgroup.subtree_control
+```
 
-# Enable the cpu and memory controllers for the pc2 cgroup.
-# Note that this must be done BEFORE creating the pc2sandbox subgroup, so that the subgroup inherits the controllers.
+- Enable the cpu and memory controllers for the pc2 cgroup. Note that this must be done BEFORE creating the pc2sandbox subgroup, 
+so that the subgroup inherits the controllers:
+```
 echo "+cpu +memory" > /sys/fs/cgroup/pc2/cgroup.subtree_control
+```
 
-# Create a "pc2sandbox" sub-cgroup that can be 100% managed by the pc2 cgroup
-#  and inherits the pc2 cgroup attributes
+- Create a "pc2sandbox" sub-cgroup that can be 100% managed by the pc2 cgroup and inherits the pc2 cgroup attributes:
+```
 mkdir /sys/fs/cgroup/pc2/pc2sandbox
 sudo chown -R pc2:pc2 /sys/fs/cgroup/pc2/pc2sandbox
+```
 
-# Enable the cpu and memory controllers for the pc2sandbox cgroup
+- Enable the cpu and memory controllers for the pc2sandbox cgroup:
+```
 echo "+cpu +memory" > /sys/fs/cgroup/pc2/pc2sandbox/cgroup.subtree_control
-
+```
 
 
 
 Steps to add a currently-running process to the pc2sandbox croup
 ----------------------------------------------------------------
 This step would be done inside a "pc2sandbox" script just prior to invoking the submission command.
-This step is encapsulated inside a script named "pc2sandbox.sh" in my GitHub fork,
-on branch i_295_develop_work_cgroups_sandbox.
-
+This step is encapsulated inside a script named `pc2sandbox.sh` in my GitHub fork,
+on branch `i_295_develop_work_cgroups_sandbox.
+```
 echo $$ > /sys/fs/cgroup/pc2/pc2sandbox/cgroup.procs
-
+```
 
 
 
