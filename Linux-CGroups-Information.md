@@ -37,8 +37,22 @@ It was NOT designed to enforce specific restrictions such as those enforced by "
 Rather, CGroups allow specification of *relative* resource usage.
 For example, a given CGroup (set of processes) can be limited to, say, "50% of the available CPU time in a given period of time".
 There does not seem to be any way (that I have found) to enforce an *absolute* limit on processes (for example, to say that
-a given process cannot exceed more than 10 seconds of CPU time under any circumstances).
-There MAY be a way to apply such limits using CGroups; but I haven't found it yet.
+a given process cannot exceed more than 10 seconds of CPU time under any circumstances and that it should be automatically killed if it does).
+There MAY be a way to enforce such limits using CGroups; but I haven't found it yet.
+
+There *is* a way to obtain specific processor-usage information for any given CGroup process.  CGroups maintain a file called `cpu.stats` which records statistics for both a given CGroup.  The contents of this file are similar to the output of the `time` command (`/usr/bin/time`, not the shell command). For example, the following `cpu.stat` file might exist in the `/sys/fs/cgroup/pc2/pc2sandbox` folder (see below for an explanation of this folder):
+```
+usage_usec: 2504
+user_usec: 2504
+system_usec: 10
+nr_periods: 25
+nr_throttled: 0
+throttled_usec: 0
+```
+Time durations are in microseconds ("usec").  From this information it would be easily possible to ascertain how much time a sandboxed process took -- once the process terminates.  It's just not clear how to get it to terminate after a given length of time.
+(One possible solution is to set a timer prior to invoking a user submission within a CGroup sandbox, and then when the timer goes off to read the `cpu.stat` file for the process and use that to determine the actual amount of CPU time taken.  However, I have not had time to investigate doing this.)
+
+Note that the above limitation does *not* apply to the CGroup `memory` controller (see below); it appears there *is* a way to force the `memory` controller to terminate a process when it exceeds its memory limit.  However, this alone isn't sufficient for use in a PC2 sandbox; there also needs to be a way to (simultaneously) enforce a CPU *time* limit.
 
 
 
