@@ -67,7 +67,7 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
 |**auto-stop-clock-at-end**|String, either "true" or "false".|Indicates whether PC&sup2; should automatically stop the contest (stop accepting submissions) when the Contest Clock reaches zero.|
-|**computer-judging**|A Boolean string ("true" or "false") indicating whether a contest problem is to be automatically judged by a "Validator" (also referred to as "AutoJudging").|If this keyword appears at the outer YAML **contest.yaml** file level, it applies to ALL problems; if it appears within a **problem.yaml** file, it applies only to that problem.  See also:  **manual-review**.|
+|**computer-judged**|A Boolean string ("true" or "false") indicating whether a contest problem is to be automatically judged by a "Validator" (also referred to as "AutoJudging").|If this keyword appears at the outer YAML **contest.yaml** file level, it applies to ALL problems; if it appears within a **problem.yaml** file, it applies only to that problem.  See also:  **manual-review**.|
 |**duration**|Contest length in HH:MM:SS format.|Contest clock time, not wall-clock; if the Admin pauses the Contest Clock, the time which elapses during the pause is not counted as part of **duration**.|
 |**judge-config-path**|Path to the "contest data package" containing the judge's data files.|Full path _on the JUDGE machines_; for example, `/home/pc2/currentContest/cdp/config`.|
 |**languages**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_languages_** table, below.|
@@ -81,8 +81,26 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 |**send-prelim-judgement**|A Boolean string ("true" or "false") indicating whether, when BOTH **computer-judging** AND **manual-review** are specified, teams should be sent a "Preliminary Judgement" (containing the Validator response from **computer-judging**, marked as "Preliminary") while **manual-review** is in progress.|Ignored unless both **computer-judging** AND **manual-review** are specified.|
 |**short-name**|Short name of contest.|Used where display space is limited.|
 |**start-time**|Scheduled wall-clock start time for the contest.|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.|
+|**stop-on-first-failed-test-case**|A Boolean string ("true" or "false") indicating whether AutoJudges should stop processing test cases when the first failed test cases is encountered.|Defaults to `false` if not present (that is, the default is to process ALL test cases).|
 
-The preceding table is currently incomplete (like many projects, the documentation lags behind the code).  For a complete list of additional YAML keywords supported by PC&sup2; see [here](https://pc2.ecs.csus.edu/wiki/Contest.yaml), [here](https://pc2.ecs.csus.edu/wiki/Problem.yaml), [here](https://pc2.ecs.csus.edu/wiki/CCS_Enhancements), [here](https://pc2.ecs.csus.edu/wiki/System.yaml), and [here](https://pc2.ecs.csus.edu/wiki/System.pc2.yaml).
+The preceding table is currently incomplete (like many projects, the documentation lags behind the code).   Some additional keywords which are supported (but not documented in the above table) include keywords to control "Shadow Mode" (
+`shadow-mode`;
+`ccs-url`;
+`ccs-login`;
+`ccs-password`;
+`ccs-last-event-id`;
+`ccs-test-mode`;
+`team-proxy-accounts`); 
+keywords to control the PC2 contest clock (
+`elapsed`;
+`remaining`;
+`running`);
+keywords to manage problem data files (
+`load-data-files`);
+and keywords to manage the Web Team Interface (WTI) configuration (
+`allow-multiple-team-logins`).
+
+For a complete list of additional YAML keywords supported by PC&sup2; see [here](https://pc2.ecs.csus.edu/wiki/Contest.yaml), [here](https://pc2.ecs.csus.edu/wiki/Problem.yaml), [here](https://pc2.ecs.csus.edu/wiki/CCS_Enhancements), [here](https://pc2.ecs.csus.edu/wiki/System.yaml), and [here](https://pc2.ecs.csus.edu/wiki/System.pc2.yaml).
 
 
 ### Languages Keywords
