@@ -117,7 +117,7 @@ team-proxy-accounts:
 shadow-mode: true
 
 ccs-url: https://open.kattis.com/clics-api/contests/nac22practice4/
-ccs-login: pc2-clicsapi
+ccs-login: INSERT_REMOTE_CCS_ACCOUNT_HERE
 ccs-password: INSERT_PASSWORD_HERE
 ccs-last-event-id:
 
