@@ -102,6 +102,13 @@ and keywords to manage the Web Team Interface (WTI) configuration (
 
 For a complete list of additional YAML keywords supported by PC&sup2; see [here](https://pc2.ecs.csus.edu/wiki/Contest.yaml), [here](https://pc2.ecs.csus.edu/wiki/Problem.yaml), [here](https://pc2.ecs.csus.edu/wiki/CCS_Enhancements), [here](https://pc2.ecs.csus.edu/wiki/System.yaml), and [here](https://pc2.ecs.csus.edu/wiki/System.pc2.yaml).
 
+```
+# Example to set FEEDER1 as team proxy (for use when using Shadow feature)
+# set feeder1 as proxy
+team-proxy-accounts:
+  - account: FEEDER
+    number: 1
+```
 
 ### Languages Keywords
 
