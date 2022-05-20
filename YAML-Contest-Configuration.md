@@ -100,7 +100,7 @@ keywords to manage problem data files (
 and keywords to manage the Web Team Interface (WTI) configuration (
 `allow-multiple-team-logins`).
 
-For a complete list of additional YAML keywords supported by PC&sup2; see [here](https://pc2.ecs.csus.edu/wiki/Contest.yaml), [here](https://pc2.ecs.csus.edu/wiki/Problem.yaml), [here](https://pc2.ecs.csus.edu/wiki/CCS_Enhancements), [here](https://pc2.ecs.csus.edu/wiki/System.yaml), and [here](https://pc2.ecs.csus.edu/wiki/System.pc2.yaml).
+For a complete list of additional YAML keywords supported by PC&sup2; see [Contest.yaml](https://pc2.ecs.csus.edu/wiki/Contest.yaml), [Problem.yaml](https://pc2.ecs.csus.edu/wiki/Problem.yaml), [CCS_Enhancements](https://pc2.ecs.csus.edu/wiki/CCS_Enhancements), [System.yaml](https://pc2.ecs.csus.edu/wiki/System.yaml), and [System.pc2.yam](https://pc2.ecs.csus.edu/wiki/System.pc2.yaml).  See category [Configuration Yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/Category:Configuration_Yaml)
 
 ### Shadow support Keywords
 
