@@ -62,26 +62,31 @@ The format of YAML configuration files for PC&sup2;, and in particular the set o
  
 The following tables list the YAML keywords recognized by PC&sup2;.  Note that the **Value** field of most keywords can contain PC&sup2; [[Substitution Variables]].  (Note also that the table formatting may break some keywords into multiple lines; all keywords are single-line character strings with no imbedded spaces.)
 
-### Contest.yaml Keywords
+### Supported Contest.yaml Keywords
 
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
+|**accounts**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_accounts_** table, below.|Note that accounts in PC2 are _site-specific_; for example, account `team1` at Site 1 is different from account `team1` at Site 2.  
+|**auto-judging**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_auto-judging_** table, below.| Used to specify what problems are to be "Auto-Judged" by what Judge accounts at which sites.|
 |**auto-stop-clock-at-end**|String, either "true" or "false".|Indicates whether PC&sup2; should automatically stop the contest (stop accepting submissions) when the Contest Clock reaches zero.|
 |**computer-judged**|A Boolean string ("true" or "false") indicating whether a contest problem is to be automatically judged by a "Validator" (also referred to as "AutoJudging").|If this keyword appears at the outer YAML **contest.yaml** file level, it applies to ALL problems; if it appears within a **problem.yaml** file, it applies only to that problem.  See also:  **manual-review**.|
 |**duration**|Contest length in HH:MM:SS format.|Contest clock time, not wall-clock; if the Admin pauses the Contest Clock, the time which elapses during the pause is not counted as part of **duration**.|
-|**judge-config-path**|Path to the "contest data package" containing the judge's data files.|Full path _on the JUDGE machines_; for example, `/home/pc2/currentContest/cdp/config`.|
+|**judge-config-path**|Path to the "contest data package" containing the judge's data files.|Full path _on the JUDGE machines_; for example, `/home/pc2/currentContest/cdp/config`.  See also **load-data-files**.|
 |**languages**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_languages_** table, below.|
-|**manual-review**|A Boolean string ("true" or "false") indicating whether a contest problem is to be manually reviewed by human judges.|If this keyword appears at the outer YAML **contest.yaml** file level, it applies to ALL problems; if it appears within a **problem.yaml** file, it applies only to that problem.  See also:  **computer-judging**; note that it is legal to specify both **computer-judging** AND **manual-review.|
+|**load-data-files**|A Boolean string ("true" or "false") indicating whether data files should be loaded internally into PC2.|By default, PC2 stores all data files on the PC2 server; this is known as storing "internally". This can cause significant network overhead when large data files are transferred to each judge for each submission execution. The alternative is to not store files on the PC2 server, but to instead store them "externally" (outside of PC2) on each judge machine. Setting this value to `false` indicates data files are not to be stored internally. See also **judge-config-path**. |
+|**manual-review**|A Boolean string ("true" or "false") indicating whether a contest problem is to be manually reviewed by human judges.|If this keyword appears at the outer YAML **contest.yaml** file level, it applies to ALL problems; if it appears within a **problem.yaml** file, it applies only to that problem.  See also:  **computer-judging**; note that it is legal to specify both **computer-judging** AND **manual-review**.|
 |**max-output-size-K**|A decimal number giving the maximum output, in Kilobytes, a team program is allowed to produce before it is terminated.|
 |**name**|Formal (full) name of the contest.|See also **short-name**.|
 |**output-private-score-dir**|The directory where the **_unfrozen_** (current, live) scoreboard is to be written.|Updated whenever a score-changing event occurs.|
 |**output-public-score-dir**|The directory where the **_frozen_** scoreboard is to be written.|If a scoreboard "freeze" has been configured (see **scoreboard-freeze-length**), submissions during the freeze period will be shown on this scoreboard as "Pending".| 
 |**penalty-time**|Penalty minutes for rejected submission.|Defaults to 20 if not present.|
 |**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in HH:MM:SS format.|An accepted synonym is **scoreboard-freeze**.|
+|**sites**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_sites_** table, below.||
 |**send-prelim-judgement**|A Boolean string ("true" or "false") indicating whether, when BOTH **computer-judging** AND **manual-review** are specified, teams should be sent a "Preliminary Judgement" (containing the Validator response from **computer-judging**, marked as "Preliminary") while **manual-review** is in progress.|Ignored unless both **computer-judging** AND **manual-review** are specified.|
 |**short-name**|Short name of contest.|Used where display space is limited.|
 |**start-time**|Scheduled wall-clock start time for the contest.|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.|
 |**stop-on-first-failed-test-case**|A Boolean string ("true" or "false") indicating whether AutoJudges should stop processing test cases when the first failed test cases is encountered.|Defaults to `false` if not present (that is, the default is to process ALL test cases).|
+|**timeout**|An integer giving the global time limit (in seconds) which should be applied to all problems.|Can be overridden for specific problems in the `problem.yaml` file for the problem.|
 
 The preceding table is currently incomplete (like many projects, the documentation lags behind the code).   Some additional keywords which are supported (but not documented in the above table) include keywords to control "Shadow Mode" (
 `shadow-mode`;
@@ -97,6 +102,10 @@ keywords to control the PC2 contest clock (
 `running`);
 keywords to manage problem data files (
 `load-data-files`);
+keywords to specify judging parameters (
+`judgements`;
+`accepted-judgement`;
+`judging-type`);
 and keywords to manage the Web Team Interface (WTI) configuration (
 `allow-multiple-team-logins`).
 
@@ -171,4 +180,105 @@ languages:
     execCmd: 'java -Xss8m -Xmx1024m {:basename}'
     use-judge-cmd: true
     judge-exec-cmd: '/usr/bin/wrapper_java {:timelimit} {:basename}'
+```
+
+### Sites Keywords
+
+The following keywords may appear within each `sites` item in a list of sites in a multi-site contest:
+
+|**Keyword**|**Value**|**Notes**
+|------------------|-----------------|-------------------------------------|
+|**number**|An integer giving the number of the site.|Example: 2|
+|**name**|A string giving the name of the site.|Examples:  `Site 2`;  `Hawaii Site`|
+|**IP**|A set of four octets giving the IP address of the PC2 server at the site.|Example: `198.51.100.0` |
+|**port**|An integer giving the port number for the PC2 server at the site.|Example:  `50002`|
+|**password**|A string giving the password for connecting to the site.|Optional if the site doesn't restrict conections.|
+
+
+Example:
+
+```yaml
+sites:
+ - number: 1
+     name: Site 1
+       IP: 203.0.113.0
+     port: 50002
+ password: siteone
+
+ - number: 2
+     name: Hawaii
+       IP: 198.51.100.0
+     port: 50002
+```
+
+### Accounts Keywords
+
+The following keywords may appear within each `accounts` item in a list of PC2 accounts to be generated for a contest.  The appearance of an `accounts` list in a `contest.yaml` file has the same effect as generating the specified accounts using the interactive `Generate Accounts` feature in the PC2 Admin.
+
+|**Keyword**|**Value**|**Notes**
+|------------------|-----------------|-------------------------------------|
+|**account**|A string identifying the type of account(s) to be generated|Examples: `TEAM`, `JUDGE`, `SCOREBOARD`|
+|**site**|An integer specifying the number of the site for which accounts are to be generated.|PC2 accounts are _site-specific_; there exists for example a "team1" account at each site.|
+|**count**|An integer specifying the number of accounts of the specified type to be generated.|Example: `10` |
+
+
+Example:
+
+```yaml
+accounts:
+ - account: TEAM
+     site: 1
+    count: 10
+ 
+ - account: TEAM
+     site: 2
+    count: 10
+
+- account: JUDGE
+     site: 4
+    count: 20
+
+ - account: SCOREBOARD
+     site: 4
+    count: 1
+```
+
+
+### Auto-Judging Keywords
+
+The following keywords may appear within each `auto-judging` item in a list of PC2 accounts to be used for Auto-Judging.  The assignment of Judge accounts in an `auto-judging` section in a `contest.yaml` file has the same effect as assigning Auto-Judges in the PC2 Admin.
+
+|**Keyword**|**Value**|**Notes**
+|------------------|-----------------|-------------------------------------|
+|**account**|A string identifying the type of account to be selected for Auto-Judging; should always be `JUDGE`. ||
+|**site**|An integer specifying the number of the site for which Auto-Judge accounts are to be enabled.|PC2 accounts are _site-specific_; there can exist for example a "judge1" account at each site.  Defaults to Site 1 if not specified.|
+|**number**|An integer specifying the number of the Judge account which is to perform Auto-Judging.|Example: `2`.  The keyword `all` can be used to specify all judge accounts at the site.|
+|**letters**|A list of comma-separated letters identifying the problems which the specified judge account is to Auto-Judge|Examples: `A`, `B,D,F`.  The keyword `all` can be used to indicate that the specified judge account(s) are to Auto-Judge all problems. |
+|**enabled**|A string `yes` or `no` indicating whether the specified Judge account(s) are to be enabled Auto-Judging.|Defaults to `yes` if not present.|
+
+
+Example:
+
+```yaml
+auto-judging:
+  - account: JUDGE
+     site: 1
+     number: 2
+     letters: A
+     enabled: yes
+
+  - account: JUDGE
+     number: 4,5,6
+     letters: B,C,D
+
+  - account: JUDGE
+     site: 2
+     number: all
+     letters: B,C,D
+
+  - account: JUDGE
+     site: 1
+     number: 1,3
+     letters: F
+     enabled: no
 ```
