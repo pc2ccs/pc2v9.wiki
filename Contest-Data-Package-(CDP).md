@@ -1,16 +1,20 @@
 # Introduction
 
-A _contest data package (CDP)_ is a description of files and directory layout for
-contest configuration, data and results.  The specification for a CDP was originally developed by the CLICS...
+A _contest data package (CDP)_ is a collection of files organized in a specific directory structure intended for supporting
+contest configuration, data management, and results generation.  The specification for a CDP was originally developed by the Competitive Learning Initiative Contest Systems [CLICS] group operating under the auspices of the [International Collegiate Programming Contest (ICPC)](http://icpc.global). 
 
+The CLICS group has subsequently deprecated the CDP specification in favor of a newer [Contest Archive Format (CAF)](https://ccs-specs.icpc.io/master/contest_archive_format) specification.  However, PC2 continues to support the older CDP specification (in addition to supporting elements of the newer CAF specification).
 
-This standard contains a description of the organization of contest data.  Both
-the data that is input to the contest, under config/, images/ etc. and the results of the contest,
-under results/, events/, etc.
+The CDP specification comprises a description of the organization of contest data.  A CDP consists of a set of folders:
+* config/, holding contest initialization and configuration data;
+* images/, holding image data (such as banners, logos, and team pictures); 
+* results/, holding files containing contest results; 
+* events/, holding descriptions of events which occur during a contest,
+and additional folders.
 
 Here are two example of the standard.
 
-To learn how pc2 imports and exports the data see the Import/Export section below.
+To learn how PC2 imports and exports the data see the Import/Export section below.
 
 ==Sample One==
 
