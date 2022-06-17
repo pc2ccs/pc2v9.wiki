@@ -25,7 +25,7 @@ The `config` folder must include at least two files:
 * `contest.yaml`, which holds the majority of contest configuration information, and
 * `problemset.yaml`, which holds general descriptions of the contest problems (such as problem names, balloon colors, etc.)  Note that this file may alternatively be named `problems.yaml` (not to be confused with `problem.yaml`; see below).
 
-In addition, the `config` folder holds one sub-folder for each contest problem, named according to the "problem short name" given in the `problemset.yaml` (or `problems.yaml`) file.  Each problem sub-folder is organized as specified by the CLICS [Problem Package Format specification](https://icpc.io/problem-package-format/spec/problem_package_format).
+In addition, the `config` folder holds one sub-folder for each contest problem, named according to the "problem short name" given in the `problemset.yaml` (or `problems.yaml`) file.  Each problem sub-folder is organized as specified by the CLICS [Problem Package Format specification](https://icpc.io/problem-package-format/spec/problem_package_format), including that each such problem sub-folder must include a `problem.yaml` file as described by that specification.
 
 The `config` folder may also optionally include the following files which, if present, are automatically loaded by PC2:
 
