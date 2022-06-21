@@ -217,9 +217,10 @@ The following keywords may appear within each `accounts` item in a list of PC2 a
 
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
-|**account**|A string identifying the type of account(s) to be generated|Examples: `TEAM`, `JUDGE`, `SCOREBOARD`|
-|**site**|An integer specifying the number of the site for which accounts are to be generated.|PC2 accounts are _site-specific_; there exists for example a "team1" account at each site.|
-|**count**|An integer specifying the number of accounts of the specified type to be generated.|Example: `10` |
+|**account**|A string identifying the type of account(s) to be generated.|Examples: `TEAM`, `JUDGE`, `SCOREBOARD`|
+|**site**|An integer specifying the number of the site for which accounts are to be generated.|PC2 accounts are _site-specific_; there exists for example a "team1" account at each site. Defaults to 1 if omitted.|
+|**start**|An integer giving the starting account number for **count** new accounts to be created.|PC2 will generate "**count**" accounts of the specified type, with the new account numbers starting at the specified **start** value and increasing from there.  Any existing accounts in the range (start:start+count-1) will be skipped (that is, existing accounts will not be overwritten or affected), with new accounts assigned higher numbers as necessary. Defaults to 1 if omitted.|
+|**count**|An integer specifying the number of accounts of the specified type to be generated.|Example: `10`. Defaults to 1 if omitted.|
 
 
 Example:
@@ -228,10 +229,12 @@ Example:
 accounts:
  - account: TEAM
      site: 1
+    start: 100
     count: 10
  
  - account: TEAM
      site: 2
+    start: 200
     count: 10
 
 - account: JUDGE
