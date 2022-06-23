@@ -81,19 +81,24 @@ Note that as of this writing the `pc2ws.properties` file has not been updated to
 Each web server service defaults to NOT enabled for security reasons
 
 # Logging
-When the Event Feed Module is run it sends log messages to the PC2 Log file.  Here is a sample of the output to the PC2 log:
+When the Event Feed Module is run it sends log messages to the PC2 Log file.  Here is a sample of the output written to the PC2 log:
 ```
- 161028 195432.544|INFO|Thread-3|showMessage|Event Feed server listening on port 4713
- 161028 195432.544|INFO|Thread-3|showMessage|Found web server properties file pc2ws.properties loading...
- 161028 195432.545|INFO|Thread-3|showMessage|Loaded {enableScoreboard=yes, port=50443, enableTeams=yes, enableLanguage=yes, enableStartTime=yes, enableProblem=yes}
- 161028 195432.545|INFO|Thread-3|showMessage|Starting Web Server
- 161028 195432.643|INFO|Thread-3|showMessage|Starting /scoreboard web service
- 161028 195432.644|INFO|Thread-3|showMessage|Starting /problem web service
- 161028 195432.645|INFO|Thread-3|showMessage|Starting /languages web service
- 161028 195432.647|INFO|Thread-3|showMessage|Starting /starttime web service
- 161028 195432.648|INFO|Thread-3|showMessage|Starting /teams web service
- 161028 195432.671|INFO|Thread-3|showMessage|Loading /root/contest/csus-f2016/ef/realm.properties
- 161028 195433.088|INFO|Thread-3|showMessage|Started web server on port 50443
+220615 084202.429|INFO|AWT-EventQueue-0|showMessage|Starting /starttime web service
+220615 084202.433|INFO|AWT-EventQueue-0|showMessage|Starting /fetchRun web service
+220615 084202.598|INFO|AWT-EventQueue-0|showMessage|Starting /contest web service
+220615 084202.601|INFO|AWT-EventQueue-0|showMessage|Starting /contest/scoreboard web service
+220615 084202.604|INFO|AWT-EventQueue-0|showMessage|Starting /contest/languages web service
+220615 084202.607|INFO|AWT-EventQueue-0|showMessage|Starting /contest/teams web service
+220615 084202.609|INFO|AWT-EventQueue-0|showMessage|Starting /contest/groups web service
+220615 084202.612|INFO|AWT-EventQueue-0|showMessage|Starting /contest/organizations web service
+220615 084202.614|INFO|AWT-EventQueue-0|showMessage|Starting /contest/judgement-types web service
+220615 084202.617|INFO|AWT-EventQueue-0|showMessage|Starting /contest/clarifications web service
+220615 084202.623|INFO|AWT-EventQueue-0|showMessage|Starting /contest/submissions web service
+220615 084202.625|INFO|AWT-EventQueue-0|showMessage|Starting /contest/problems web service
+220615 084202.628|INFO|AWT-EventQueue-0|showMessage|Starting /contest/judgements web service
+220615 084202.631|INFO|AWT-EventQueue-0|showMessage|Starting /contest/runs web service
+220615 084202.634|INFO|AWT-EventQueue-0|showMessage|Starting /contest/event-feed web service
+220615 084202.637|INFO|AWT-EventQueue-0|showMessage|Starting /contest/state web service
 ```
 
 # See Also
