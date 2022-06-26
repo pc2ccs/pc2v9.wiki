@@ -1,6 +1,6 @@
 An _Input Validator_, also called an _Input Format Validator_, is a program which verifies that a judge's input data file for a specific contest problem is valid.
 
-PC2 provides support for two kinds of Input Validators.  First, it contains built-in support for the [VIVA Input Validator](http://viva.vanb.org/).  Second, it provides support for loading an arbitrary input validator program, called a _Custom Validator_.  For Custom Validators PC2 supports a user interface, both through interactive configuration and via [[YAML Contest Configuration]] files, which provides support for associating an arbitrary Input Validator program with a specific contest problem.  The Custom Input Validator interface is based on various CLICS Input Format Validator specifications. 
+PC2 provides support for two kinds of Input Validators.  First, it contains built-in support for the [VIVA Input Validator](http://viva.vanb.org/).  Second, it provides support for loading an arbitrary input validator program, called a _Custom Input Validator_.  For Custom Input Validators PC2 supports a user interface, both through interactive configuration and via [[YAML Contest Configuration]] files, which provides support for associating an arbitrary Input Validator program with a specific contest problem.  The Custom Input Validator interface is based on various CLICS Input Format Validator specifications. 
 
 ## Specifying a Custom Input Validator
 
