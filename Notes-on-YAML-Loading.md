@@ -1,6 +1,6 @@
 PC2V9 supports configuring a contest by loading a contest configuration description from a set of [YAML](https://en.wikipedia.org/wiki/YAML) files.
-This article contains various notes related to loading YAML files in PC2V9. (For a complete description of the
-use of YAML files to specify a contest configuration, see the _PC2V9 Contest Administrator's Guide_, which can be found in the **doc/** folder in every PC2v9 distribution.)
+This page contains various notes related to loading YAML files in PC2V9. For a complete description of the
+use of YAML files to specify a contest configuration, see the _PC2V9 Contest Administrator's Guide_, which can be found in the **doc/** folder in every PC2v9 distribution.  See also the PC2 Wiki page [[YAML Contest Configuration]].
 
 ## --load does not overwrite
 
