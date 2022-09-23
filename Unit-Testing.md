@@ -69,6 +69,49 @@ This will speed up the JUnit testing because each JUnit has a conditional check 
 
 Note that while this is very useful during development, the FULL JUnit test suite (with the **pc2fasttest** variable removed/undefined) should always be run prior to pushing major updates.
 
+### Developer Notes and Tips
+
+#### Extend AbstractTestCase class 
+
+The AbstractTestCase has a number of useful methods incuding:
+```
+public void assertFileExists(String filename, String message) 
+public void assertDirectoryExists(String directoryName, String message) 
+public void assertNotEquals(String message, String expected, String actual) 
+public void assertEquals(String message, Filter expected, Filter actual) 
+public void assertFirstValueFound(String xml, String tagName, String expectedValue) 
+```
+#### Use SampleContest
+
+Contains methods to create model and add/modify model and utility methods
+
+```
+// Create "Standard" contest (pre-populated)
+public IInternalContest createStandardContest() {
+// Adding a run to the contest based on the runInfoLine, see example in EventFeedJSONTest see UnitTestData constructor
+public static void addRunFromInfo(IInternalContest contest, String runInfoLine, boolean computerJudged) 
+```
+
+#### Loading a CDP into the model
+
+Load the model from a CDP
+
+```
+// ex. to load from CDP at dirname
+      File cdpConfigDirectory = new File(dirname);
+      IInternalContest contest = new InternalContest();
+      loader.initializeContest(contest, cdpConfigDirectory);
+```
+
+Load the model from a samps contest
+```
+// Example in ContestTest class
+Use 
+ private IInternalContest loadSampleContest(IInternalContest contest, String sampleName) throws Exception {
+Ex.
+     IInternalContest internal = loadSampleContest(null, "valtest");
+```
+
 ## See Also
 * [[PC2 JUnits]]
 
