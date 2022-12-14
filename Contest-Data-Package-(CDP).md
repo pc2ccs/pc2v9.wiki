@@ -3,7 +3,7 @@
 A _contest data package (CDP)_ is a collection of files organized in a specific directory structure intended to support
 contest configuration, data management, and results generation.  The specification for a CDP was originally developed by the Competitive Learning Initiative Contest Systems [CLICS] group operating under the auspices of the [International Collegiate Programming Contest (ICPC)](http://icpc.global). 
 
-The CLICS group has subsequently deprecated the CDP specification in favor of a newer [Contest Archive Format (CAF)](https://ccs-specs.icpc.io/master/contest_archive_format) specification.  However, PC2 continues to support the older CDP specification (in addition to supporting elements of the newer CAF specification).
+The CLICS group has subsequently deprecated the CDP specification in favor of a newer [Contest Package Format (CPF)](https://ccs-specs.icpc.io/2022-07/contest_package) specification.  However, PC2 continues to support the older CDP specification (in addition to supporting elements of the newer CPF specification).
 
 # CDP Organization
 
