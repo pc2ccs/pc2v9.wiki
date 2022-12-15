@@ -16,7 +16,8 @@ These variables are substituted on the command line used to execute a submission
 
 | Name| Description |
 | -------- | ------------ |
-|ansfile| The name of the answer file for the current test case execution ("run") of a submission. |
+|ansfile| The name of the answer file for the FIRST test case defined for the current problem (a legacy variable). |
+|ansfilename| The name of the answer file for the CURRENT test case during execution of repeated test cases ("runs") of a submission. |
 |basename| The "basename" of the submission file, with file path and file name extensions removed. |
 |clientid| The Id number of the client making the submission; e.g., for Team 3 this will be `3`.|
 |clienttype|The type of client making the submission; e.g., "Team" or "Administrator". |
@@ -26,7 +27,8 @@ These variables are substituted on the command line used to execute a submission
 |executetime| The amount of time which a test case took to execute, in msec. |
 |exitvalue| The exit code returned by the execution of a test case. |
 |filelist| A list of the files included in a submission. |
-|infile| The name of the input data file for the current test case execution ("run") of a submission. |
+|infile| The name of the input data file for the FIRST test case defined for the current problem (a legacy variable). |
+|infilename| The name of the input data file for the CURRENT test case during execution of repeated test cases ("runs") of a submission. |
 |languagename| The name of the language used in a submission. |
 |language| The PC2 identifier (number) of the language used in a submission. |
 |languageletter| A letter associated with the language for the submission (the first language is "A", the second "B", etc.). |
