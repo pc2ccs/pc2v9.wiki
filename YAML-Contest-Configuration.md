@@ -80,6 +80,7 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 |**output-private-score-dir**|The directory where the **_unfrozen_** (current, live) scoreboard is to be written.|Updated whenever a score-changing event occurs.|
 |**output-public-score-dir**|The directory where the **_frozen_** scoreboard is to be written.|If a scoreboard "freeze" has been configured (see **scoreboard-freeze-length**), submissions during the freeze period will be shown on this scoreboard as "Pending".| 
 |**penalty-time**|Penalty minutes for rejected submission.|Defaults to 20 if not present.|
+|**permissions**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_permissions_** table, below.||
 |**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in HH:MM:SS format.|An accepted synonym is **scoreboard-freeze**.|
 |**sites**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_sites_** table, below.||
 |**send-prelim-judgement**|A Boolean string ("true" or "false") indicating whether, when BOTH **computer-judging** AND **manual-review** are specified, teams should be sent a "Preliminary Judgement" (containing the Validator response from **computer-judging**, marked as "Preliminary") while **manual-review** is in progress.|Ignored unless both **computer-judging** AND **manual-review** are specified.|
@@ -286,3 +287,50 @@ auto-judging:
      letters: F
      enabled: no
 ```
+
+### Permissions Keywords
+
+The following keywords may appear within each `permissions` item in a list of permissions settings for PC2 accounts.  The assignment of permissions in a `permissions` section in a `contest.yaml` file has the same effect as assigning account permissions in the PC2 Admin "Edit Account" screen.
+
+|**Keyword**|**Value**|**Notes**
+|------------------|-----------------|-------------------------------------|
+|**account**|A string identifying the type of account whose permissions are to be updated. |Examples:  TEAM, ADMINISTRATOR, JUDGE, FEEDER|
+|**number**|A list of comma-separated integers and/or integer ranges specifying the number(s) of the accounts whose permissions are to be updated. The string "all" is also recognized. |Applies only to accounts on the site being loaded (PC2 accounts are _site-specific_; there can exist for example a "judge1" account at each site).|
+|**enable**|A comma-separated list of account permissions, chosen from the list of permissions given below, which are to be enabled for the specified account(s).|Example: `SHADOW_PROXY_TEAM, EDIT_RUN`.|
+|**disable**|A comma-separated list of account permissions, chosen from the list of permissions given below, which are to be disabled for the specified account(s).|Example: `VIEW_SECURITY_ALERTS, DISPLAY_ON_SCOREBOARD`.|
+
+Example:
+
+```yaml
+permissions:
+  - account: TEAM
+     number: 69,72, 80-89
+     disable: DISPLAY_ON_SCOREBOARD
+
+  - account: FEEDER
+     number: 2-4
+     enable: SHADOW_PROXY_TEAM, EDIT_RUN
+```
+
+#### Permissions
+The permissions which can be enabled/disabled are: 
+ADD_ACCOUNT, ADD_CATEGORY, ADD_GROUPS,
+ADD_JUDGEMENTS, ADD_LANGUAGE, ADD_NOTIFICATIONS, ADD_PROBLEM,
+ADD_SETTINGS, ADD_SITE, ALLOWED_TO_AUTO_JUDGE, ALLOWED_TO_FETCH_RUN,
+ALLOWED_TO_RECONNECT_SERVER, ANSWER_CLARIFICATION, BALLOON_EMAIL,
+BALLOON_OUTPUT_SHUTOFF, BALLOON_PRINT, CHANGE_PASSWORD, CLONE_PROFILE,
+DISPLAY_ON_SCOREBOARD, EDIT_ACCOUNT, EDIT_AJ_SETTINGS, EDIT_CATEGORY,
+EDIT_CLARIFICATION, EDIT_CONTEST_CLOCK, EDIT_EVENT_FEED, EDIT_GROUPS,
+EDIT_JUDGEMENTS, EDIT_LANGUAGE, EDIT_NOTIFICATIONS, EDIT_PERMISSIONS,
+EDIT_PLAYBACK, EDIT_PROBLEM, EDIT_RUN, EDIT_SITE, EXECUTE_RUN,
+EXPORT_PROFILE, EXTRACT_RUNS, FORCE_LOGOFF_CLIENT, FORCE_LOGOFF_SERVER,
+GENERATE_NEW_CLARIFICATION, GIVE_CLARIFICATION, GIVE_RUN, JUDGE_RUN,
+LOGIN, REJUDGE_RUN, RESET_CONTEST, RESPECT_EOC_SUPPRESSION,
+RESPECT_NOTIFY_TEAM_SETTING, SHADOW_PROXY_TEAM, SHUTDOWN_ALL_SERVERS,
+SHUTDOWN_SERVER, START_CONTEST_CLOCK, START_PLAYBACK, STOP_CONTEST_CLOCK,
+STOP_PLAYBACK, SUBMIT_CLARIFICATION, SUBMIT_RUN, SWITCH_PROFILE,
+TAKE_CLARIFICATION, TAKE_RUN, TEST_RUN, VIEW_ALL_JUDGEMENTS,
+VIEW_CLARIFICATIONS, VIEW_DELETED_RUNS, VIEW_EVENT_FEED, VIEW_PASSWORDS,
+VIEW_RUN_JUDGEMENT_HISTORIES, VIEW_RUNS, VIEW_SECURITY_ALERTS,
+VIEW_STANDINGS, VIEW_SUMMARY_ATTEMPTS_GRID,
+
