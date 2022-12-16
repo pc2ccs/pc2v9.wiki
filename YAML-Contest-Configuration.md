@@ -87,6 +87,7 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 |**start-time**|Scheduled wall-clock start time for the contest.|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.|
 |**stop-on-first-failed-test-case**|A Boolean string ("true" or "false") indicating whether AutoJudges should stop processing test cases when the first failed test cases is encountered.|Defaults to `false` if not present (that is, the default is to process ALL test cases).|
 |**timeout**|An integer giving the global time limit (in seconds) which should be applied to all problems.|Can be overridden for specific problems in the `problem.yaml` file for the problem.|
+|**validator**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_Validators_** table, below.||
 
 The preceding table is currently incomplete (like many projects, the documentation lags behind the code).   Some additional keywords which are supported (but not documented in the above table) include keywords to control "Shadow Mode" (
 `shadow-mode`;
