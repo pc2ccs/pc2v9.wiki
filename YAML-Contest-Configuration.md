@@ -353,19 +353,32 @@ The following keywords may appear within each `validator` item in a list of vali
 Examples:
 
 ```yaml
+# for problem 'sumit' this will attempt to load the validator file at sumit/output_validators/customValidatorProgram003
 validator: 
     validatorProg: 'customValidatorProgram003'
-# for problem sumit/ this will attempt to locate the file at sumit/output_validators/customValidatorProgram003
 ```
 
 ```yaml
+# for problem 'sumit' this will attempt to load the validator file at sumit/output_validators/try3/customValidatorProgram003
 validator: 
     validatorProg: 'sumit/output_validators/try3/customValidatorProgram003'
-# for problem sumit/ this will attempt to locate the file at sumit/output_validators/try3/customValidatorProgram003
 ```
 
 ```yaml
+# for problem 'sumit' this will attempt to load the validator file at /home/ubuntu/current/sumit/output_validators/try3/customValidatorProgram003
 validator: 
     validatorProg: '/home/ubuntu/current/sumit/output_validators/try3/customValidatorProgram003'
-# for problem sumit/ this will attempt to locate the file at /home/ubuntu/current/sumit/output_validators/try3/customValidatorProgram003
+
+```
+
+```yaml
+# for problem 'bells' this will attempt to load a CLCIS-compatible custom validator program named 'validator' from the 'output_validators/bells_validator' folder
+validator:
+    validatorProg: 'config/bells/output_validators/bells_validator/validator'
+    validatorCmd: '{:validator} {:infilename} {:ansfilename} {:feedbackdir} '
+    usingInternal: false
+    use-internal-validator: false
+    use-clics-validator: false
+    use-custom-validator: true
+    use-clics-custom-validator-interface: true
 ```
