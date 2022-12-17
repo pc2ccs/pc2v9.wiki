@@ -335,4 +335,37 @@ sites:
 ```
 
 
+### Validators Keywords
 
+The following keywords may appear within each `validator` item in a list of validator settings:
+
+|**Keyword**|**Value**|**Notes**
+|------------------|-----------------|-------------------------------------|
+|**validatorProg**|The name of the program to be invoked during the validation stage of a test case run.|Can be program basename, a relative path to the program, or an absolute path to the program.|
+|**validatorCmd**|The form of the command used to invoke the validator program, including arguments to be passed to the program.  Substitution variables are allowed.|Example substitution variables: **{:validator}**, **{:infilename}**, **{:ansfilename}**, and **{:feedbackdir}**. |
+|**usingInternal**|A boolean string ("true" or "false") indicating whether the validator should expect that data files are internal to PC2 or stored externally in the file system.|Example: `usingInternal: false` |
+|**validatorOption**|The PC2 validator option to be selected.|Example:  `validatorOption:1`.  Only useful when the selected validator is the PC2 "internal" validator (see below).|
+|**use-internal-validator**|A boolean string ("true" or "false") indicating whether the PC2 internal validator should be used.|Mutually exclusive with the next two keywords.|
+|**use-clics-validator**|A boolean string ("true" or "false") indicating whether the CLICS (ICPC standard default) validator should be used.|Mutually exclusive with the preceding and following keywords.|
+|**use-custom-validator**|A boolean string ("true" or "false") indicating whether a custom validator should be used.|Mutually exclusive with the two preceding keywords.|
+|**use-clics-custom-validator-interface**|A boolean string ("true" or "false") indicating whether the CLICS validator interface should be used.|Setting true (which is the default if this keyword is not specified) indicates the validator will conform to the CLICS interface; setting false indicates the validator should use the legacy PC2 validator interface.|
+
+Examples:
+
+```yaml
+validator: 
+    validatorProg: 'customValidatorProgram003'
+# for problem sumit/ this will attempt to locate the file at sumit/output_validators/customValidatorProgram003
+```
+
+```yaml
+validator: 
+    validatorProg: 'sumit/output_validators/try3/customValidatorProgram003'
+# for problem sumit/ this will attempt to locate the file at sumit/output_validators/try3/customValidatorProgram003
+```
+
+```yaml
+validator: 
+    validatorProg: '/home/ubuntu/current/sumit/output_validators/try3/customValidatorProgram003'
+# for problem sumit/ this will attempt to locate the file at /home/ubuntu/current/sumit/output_validators/try3/customValidatorProgram003
+```
