@@ -279,7 +279,22 @@ STOP_PLAYBACK, SUBMIT_CLARIFICATION, SUBMIT_RUN, SWITCH_PROFILE,
 TAKE_CLARIFICATION, TAKE_RUN, TEST_RUN, VIEW_ALL_JUDGEMENTS,
 VIEW_CLARIFICATIONS, VIEW_DELETED_RUNS, VIEW_EVENT_FEED, VIEW_PASSWORDS,
 VIEW_RUN_JUDGEMENT_HISTORIES, VIEW_RUNS, VIEW_SECURITY_ALERTS,
-VIEW_STANDINGS, VIEW_SUMMARY_ATTEMPTS_GRID,
+VIEW_STANDINGS, VIEW_SUMMARY_ATTEMPTS_GRID.
+
+The "Account Permissions Report" (available on the "Reports" tab in both the PC2 Server and the PC2 Admin) lists all of the current permissions for all accounts, showing both the permission name and a brief description of what that permission allows. For example:
+```
+** Account Permissions Report Report
+
+Type: TEAM
+  team1 (site 1) 
+    1 LOGIN Login
+    2 DISPLAY_ON_SCOREBOARD Shown on scoreboard displays
+    3 TEST_RUN Test run
+    4 VIEW_CLARIFICATIONS View Clarifications
+    5 VIEW_RUNS View Runs
+    6 SUBMIT_CLARIFICATION Submit a clarification
+    7 SUBMIT_RUN Submit a run
+```
 
 
 ### Shadow support Keywords
