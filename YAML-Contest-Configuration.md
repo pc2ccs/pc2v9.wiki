@@ -282,9 +282,10 @@ VIEW_CLARIFICATIONS, VIEW_DELETED_RUNS, VIEW_EVENT_FEED, VIEW_PASSWORDS,
 VIEW_RUN_JUDGEMENT_HISTORIES, VIEW_RUNS, VIEW_SECURITY_ALERTS,
 VIEW_STANDINGS, VIEW_SUMMARY_ATTEMPTS_GRID.
 
-The "Account Permissions Report" (available on the "Reports" tab in both the PC2 Server and the PC2 Admin) lists all of the current permissions for all accounts, showing both the permission name and a brief description of what that permission allows. For example:
+The "Account Permissions Report" (available on the "Reports" tab in both the PC2 Server and the PC2 Admin) lists all of the current permissions for all accounts, showing both the permission name and a brief description of what that permission allows. The following is a sample (excerpt) from an Account Permissions Report:
+
 ```
-** Account Permissions Report Report
+** Account Permissions Report
 
 Type: TEAM
   team1 (site 1) 
