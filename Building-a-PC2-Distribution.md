@@ -28,7 +28,7 @@ Release Candidate distributions can be promoted to _stable public releases_; the
 - Go to https://github.com/pc2ccs/builds/releases.
 - If not already logged in, login to GitHub using an account which is authorized to make changes to the pc2ccs/pc2v9 repository.
 - Find the Release Candidate to be promoted to Stable Public Release, and click the **Edit** button
-- Scroll down and UNCHECK the "This is a pre-release" checkbox.
+- Scroll down and UNCHECK the "Set as a pre-release" checkbox.
 - Click "Update Release".
 - In your local Git repo, edit the file `build.xml` in the PC2v9 source folder:
     - Find the line `<property name="version" value="9.xxbuild"/>` (where `xx` is whatever the current build number is).
