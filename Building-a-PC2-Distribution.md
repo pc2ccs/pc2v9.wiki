@@ -30,7 +30,7 @@ Release Candidate distributions can be promoted to _stable public releases_; the
 - Find the Release Candidate to be promoted to Stable Public Release, and click the **Edit** button
 - Scroll down and UNCHECK the "Set as a pre-release" checkbox.
 - Click "Update Release".
-- In your local Git repo, edit the file `build.xml` in the PC2v9 source folder:
+- In your local Git repo, on the _develop_ branch, edit the file `build.xml` in the PC2v9 source folder:
     - Find the line `<property name="version" value="9.xxbuild"/>` (where `xx` is whatever the current build number is).
     - Update that line by increasing the value of `xx` by one (let's call this new value `yy`), then save the updated file.
 - Submit a Pull Request for the changed `build.xml` file.
