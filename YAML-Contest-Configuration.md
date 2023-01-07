@@ -111,7 +111,7 @@ keywords to specify judging parameters (
 and keywords to manage the Web Team Interface (WTI) configuration (
 `allow-multiple-team-logins`).
 
-For a complete list of additional YAML keywords supported by PC&sup2; see [Contest.yaml](https://pc2.ecs.csus.edu/wiki/Contest.yaml), [Problem.yaml](https://pc2.ecs.csus.edu/wiki/Problem.yaml), [CCS_Enhancements](https://pc2.ecs.csus.edu/wiki/CCS_Enhancements), [System.yaml](https://pc2.ecs.csus.edu/wiki/System.yaml), and [System.pc2.yam](https://pc2.ecs.csus.edu/wiki/System.pc2.yaml).  See category [Configuration Yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/Category:Configuration_Yaml)
+For additional information on YAML keywords supported by PC&sup2; see [Contest.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/Contest.yaml), [Problem.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/Problem.yaml), [CCS_Enhancements](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/CCS_Enhancements), [System.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/System.yaml), and [System.pc2.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/System.pc2.yaml).  See also category [Configuration Yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/Category:Configuration_Yaml)
 
 ### Accounts Keywords
 
