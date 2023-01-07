@@ -66,7 +66,7 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
-|**accounts**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_accounts_** table, below.|Note that accounts in PC2 are _site-specific_; for example, account `team1` at Site 1 is different from account `team1` at Site 2.  
+|**accounts**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_accounts_** table, below.|Note that accounts in PC2 are _site-specific_; for example, account `team1` at Site 1 is different from account `team1` at Site 2. Caution: if TEAM accounts are defined in the `contest.yaml` file these will _override_ (replace) any correspondingly-numbered team accounts which are loaded from a _teams.tsv_ file. 
 |**auto-judging**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_auto-judging_** table, below.| Used to specify what problems are to be "Auto-Judged" by what Judge accounts at which sites.|
 |**auto-stop-clock-at-end**|String, either "true" or "false".|Indicates whether PC&sup2; should automatically stop the contest (stop accepting submissions) when the Contest Clock reaches zero.|
 |**computer-judged**|A Boolean string ("true" or "false") indicating whether a contest problem is to be automatically judged by a "Validator" (also referred to as "AutoJudging").|If this keyword appears at the outer YAML **contest.yaml** file level, it applies to ALL problems; if it appears within a **problem.yaml** file, it applies only to that problem.  See also:  **manual-review**.|
@@ -119,7 +119,7 @@ The following keywords may appear within each `accounts` item in a list of PC2 a
 
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
-|**account**|A string identifying the type of account(s) to be generated.|Examples: `TEAM`, `JUDGE`, `SCOREBOARD`|
+|**account**|A string identifying the type of account(s) to be generated.|Examples: `TEAM`, `JUDGE`, `SCOREBOARD`.  Caution: if TEAM accounts are defined in the `contest.yaml` file these will _override_ (replace) any correspondingly-numbered team accounts which are loaded from a _teams.tsv_ file.|
 |**site**|An integer specifying the number of the site for which accounts are to be generated.|PC2 accounts are _site-specific_; there exists for example a "team1" account at each site. Defaults to 1 if omitted.|
 |**start**|An integer giving the starting account number for **count** new accounts to be created.|PC2 will generate "**count**" accounts of the specified type, with the new account numbers starting at the specified **start** value and increasing from there.  Any existing accounts in the range (start:start+count-1) will be skipped (that is, existing accounts will not be overwritten or affected), with new accounts assigned higher numbers as necessary. Defaults to 1 if omitted.|
 |**count**|An integer specifying the number of accounts of the specified type to be generated.|Example: `10`. Defaults to 1 if omitted.|
