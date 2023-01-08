@@ -81,7 +81,7 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 |**output-public-score-dir**|The directory where the **_frozen_** scoreboard is to be written.|If a scoreboard "freeze" has been configured (see **scoreboard-freeze-length**), submissions during the freeze period will be shown on this scoreboard as "Pending".| 
 |**penalty-time**|Penalty minutes for rejected submission.|Defaults to 20 if not present.|
 |**permissions**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_permissions keywords_** table, below.||
-|**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in HH:MM:SS format.|An accepted synonym is **scoreboard-freeze**.|
+|**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in HH:MM:SS format.|An accepted synonym is **scoreboard-freeze**. Note: always specify time components as two digits (e.g. 01:00:00).  In particular note the (required) leading zero on the HH field.|
 |**sites**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_sites_** table, below.||
 |**send-prelim-judgement**|A Boolean string ("true" or "false") indicating whether, when BOTH **computer-judging** AND **manual-review** are specified, teams should be sent a "Preliminary Judgement" (containing the Validator response from **computer-judging**, marked as "Preliminary") while **manual-review** is in progress.|Ignored unless both **computer-judging** AND **manual-review** are specified.|
 |**short-name**|Short name of contest.|Used where display space is limited.|
