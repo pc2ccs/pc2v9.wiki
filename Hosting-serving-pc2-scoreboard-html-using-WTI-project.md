@@ -32,7 +32,7 @@ http://localhost:8080/scoreboard
 
 One can add the directories in Yaml or using the Admin GUI
 
-### Yaml example to assign scoreboard directories under WTI
+### Configure scoreboard directories using Yaml
 
 ```
 # In this example WTI was installed at /home/ubuntu/pc2/projects/WebTeamInterface-1.1/
@@ -40,7 +40,7 @@ output-private-score-dir: /home/ubuntu/pc2/projects/WebTeamInterface-1.1/WebCont
 output-public-score-dir: /home/ubuntu/pc2/projects/WebTeamInterface-1.1/WebContent/WTI-UI/scoreboard
 ```
 
-### Admin UI example 
+### Configure scoreboard directories using Admin UI
 
 In the Admin UI the settings are found under:  Configure Contest tab -> Settings Tab -> Edit Scoring Properties
 
