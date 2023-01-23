@@ -1,6 +1,6 @@
-# Troubleshooting pc2 errors/problems information article
+# Troubleshooting pc2 errors/problems information 
 
-## Steps
+## Troubleshooting steps
 
 1. Review log files under logs/ directories (for server under profiles/P*/logs )
 1. Review README.MD 
