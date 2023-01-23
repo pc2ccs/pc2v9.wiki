@@ -19,6 +19,8 @@ A complete "Table of Contents" for the PC2 Wiki can be found at [[Contents]].
 
 The home page for PC&sup2; can be found [here](https://pc2ccs.github.io/); the latest version of PC&sup2; can be downloaded from [this page](https://pc2ccs.github.io/current/).  PC&sup2; is open source and free to download and use; see the [License file](https://github.com/pc2ccs/pc2v9/blob/develop/LICENSE.TXT) for information regarding terms of use.
 
+Having a problem?   Check for solutions in the [Troubleshooting](https://github.com/pc2ccs/pc2v9/wiki/Troubleshooting) article.
+
 If you have any questions send e-mail to the PC&sup2; Team at: **_pc2@ecs.csus.edu_**.
 
 If you have a request for an enhancement (or to report a bug) visit the [PC&sup2; GitHub Issues page](https://github.com/pc2ccs/pc2v9/issues/new/choose).
