@@ -4,6 +4,8 @@ The Administrator Client module provides functions which allow the Contest Admin
 
 When an Admin Client is [first started](https://github.com/pc2ccs/pc2v9/wiki/PC2v9-Module-Startup), it displays a `ui/admin/AdministratorView` frame containing a `JTabbedPane` containing two primary tabs:  **Configure Contest** and **Run Contest**.  Each of these tabs in turn holds a variety of individual tabbed panes.  The Contest Administrator selects the different tabbed panes to control different aspects of the contest configuration.
 
+Note: it is possible to set up an Admin Client as a "Read-only" or "View-only" client -- meaning the user can SEE all of the contest configuration items visible to a Contest Administrator, but cannot CHANGE the contest configuration.  See [[Read Only Admin]] for details.
+
 A complete description of every Admin Client tab is beyond the scope of this wiki page, but here is an example of how a typical pane works.
 
 ## Problems Tab
@@ -14,7 +16,7 @@ The `initialize()` method also creates instances of separate GUI classes `EditPr
   
 Note: the buttons on the `EditProblemPane` button pane are not always visible.  If you open the code in a GUI Builder such as “_Window Builder Editor_” in Eclipse it will show all six buttons; however, which buttons are visible in the running code at any time depends on the state of the system at that time.  For example, the “**Update**” button is not visible when adding a new problem; similarly, the “**Add**” button is not visible when updating an existing problem.
 
-Pressing the **Add **button on the `ProblemsPane` (not the `EditProblemPane`) invokes a method `setProblem(Problem)` in the `EditProblemFrame`, passing null as the Problem value.  When `setProblem()` receives null as the problem value it sets the title of the `EditProblemFrame` to “**Add New Problem**”, then invokes method `setProblem(Problem)` in the `EditProblemPane`.  This method clears the data files on the Data Files tab, then invokes method populateGUI(Problem).
+Pressing the **Add** button on the `ProblemsPane` (not the `EditProblemPane`) invokes a method `setProblem(Problem)` in the `EditProblemFrame`, passing null as the Problem value.  When `setProblem()` receives null as the problem value it sets the title of the `EditProblemFrame` to “**Add New Problem**”, then invokes method `setProblem(Problem)` in the `EditProblemPane`.  This method clears the data files on the Data Files tab, then invokes method populateGUI(Problem).
 
 Pressing the **Edit** button on the `ProblemsPane` (after selecting a Problem in the MCLB problem grid) invokes method `setProblemCopy(Problem,ProblemDataFiles)` in the `EditProblemFrame`, passing to it the selected problem and the corresponding problem data files.  `setProblemCopy()` in turn invokes `setProblem(Problem,ProblemDataFiles)` in `EditProblemPane` (analogous to the way the **Add** button invokes `EditProblemPane.setProblem(Problem)`). `setProblem(Problem,ProblemDataFiles)` then clears the data files on the **Data Files** tab, loads the specified `ProblemDataFiles` into the **Data Files** tab, initializes the **Data Files** tab GUI components by calling method `MultipleDataSetPane.populateUI()`, and finally calls method `populateGUI()` in the `EditProblemPane`.  Thus, both the **Add** button and the **Edit** button end up calling `populateGUI()`, passing either null (when adding a new problem) or a specific Problem (when editing an existing problem).
 
