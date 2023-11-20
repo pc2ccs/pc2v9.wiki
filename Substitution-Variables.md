@@ -29,9 +29,9 @@ These variables are substituted on the command line used to execute a submission
 |filelist| A list of the files included in a submission. |
 |infile| The name of the input data file for the FIRST test case defined for the current problem (a legacy variable). |
 |infilename| The name of the input data file for the CURRENT test case during execution of repeated test cases ("runs") of a submission. |
-|languagename| The name of the language used in a submission. |
 |language| The PC2 identifier (number) of the language used in a submission. |
 |languageletter| A letter associated with the language for the submission (the first language is "A", the second "B", etc.). |
+|languagename| The literal string name of the language used in a submission. |
 |mainfile| The name of the submission main file. |
 |options| A list of options including `-p <problemShortName`, `-l <languageDisplayName>`, `-u <submittingClientNumber>`, `-m <mainfilename.`, `-i <runIdNumber>`, `-t <elapsedTimeMS>` |
 |outfile| The name of the output file produced by a test case execution ("run"). |
@@ -63,6 +63,6 @@ These variables are substituted on scoreboard displays.
 |teamloginname| The PC2 login name for a team, e.g. "team534". |
 |teamname| The name of a team, e.g. "Hornet Top Coders". |
 
-                 
-
+#                 
+Note: the preceding tables are currently incomplete (like many projects, the documentation lags behind the code). Some additional keywords which are supported (but not documented in the above tables) include `package`, keywords to manage "sandboxes" (`sandboxprogramname`, `sandboxcommandline`), along with `testcase`, `ensuresuffix=xxx`, `memlimit`, `resfile`, and `executeinfofilename`.
 
