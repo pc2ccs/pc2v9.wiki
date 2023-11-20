@@ -87,6 +87,7 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 |**short-name**|Short name of contest.|Used where display space is limited.|
 |**start-time**|Scheduled wall-clock start time for the contest.|Must be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.|
 |**stop-on-first-failed-test-case**|A Boolean string ("true" or "false") indicating whether AutoJudges should stop processing test cases when the first failed test cases is encountered.|Defaults to `false` if not present (that is, the default is to process ALL test cases).|
+|**team-scoreboard-display-format-string**|A string allowing use of substitution variables to describe the format in which team names should displayed on the scoreboard.|Example: the mapping value `Team {:clientnumber} : {:teamname} ( {:shortschoolname} )` could display as **Team 3 :  The Awesome Coders  ( Cal State Sacramento )**.  Note the added (literal) colon and parentheses. |
 |**timeout**|An integer giving the global time limit (in seconds) which should be applied to all problems.|Can be overridden for specific problems in the `problem.yaml` file for the problem.|
 |**validator**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_Validators keywords_** table, below.||
 
