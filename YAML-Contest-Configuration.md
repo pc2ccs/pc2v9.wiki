@@ -308,10 +308,12 @@ The following keywords may appear within each problemset item in a list of probl
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
 |**letter**|A one- or two-character string giving the "letter" associated with the problem.|Problem letters for the first 26 problems should be `A`, `B`, `C`, ... `Z`; problems following `Z` should be assigned two-character sequences `AA`, `AB`, `AC`, etc. |
-|**short-name**|The name of the folder containing the problem details, including the `problem.yaml` file for the problem.||
+|**short-name**|The name of the folder containing the problem details, including the `problem.yaml` file, for the problem.|Examples:  `apl`, `blitz`.|
+|**title**|A string giving the problem title used whenever the problem name is displayed.|Examples: `APL is the Best!`;  `BlitzKrieg Computations`. If the `problem.yaml` file for this problem contains a CLICS-compatible `problem.tex` or `problem.en.tex` file then the title specified therein overrides this entry.  If not, and if this entry is omitted, `short-name` is used instead.|
 |**color**|A string giving the human-interpretable name of the "color" associated with the problem (for example, the balloon color for the problem).|Examples:  `Red`, `Green`, `Light Blue`, `Mauve`, `Dark Green`.| 
 |**rgb**|A YAML-formatted hexadecimal RGB value for the problem color; should be consistent with the name given in the `color` keyword. |Examples: `'#000000'` (Black); `'#FF0000'` (Red); `'#3a9956'` (Dark Green).  Note the leading `#` (indicating a hex value) and the surrounding single-quote marks (`'...'`); both are required.|
-|**groups**|?? |??|
+|**timeout**|The runtime limit for the problem, in whole seconds.|If the `problem.yaml` file for the problem also contains a `timeout` value then that value is used instead of the one specified in the `problemset` list. If NEITHER location specifies a `timeout` value then any global time limit set in the `contest.yaml` file is used; or if none is given there then a system-defined default is used.|
+|**max-output-size-K**|The maximum output allowed for submissions on this problem, in KB.|If the `problem.yaml` file for the problem also contains a `max-output-size-K` value then that value is used instead of the one specified in the `problemset` list. If NEITHER location specifies a `max-output-size-K` value then any global output limit set in the `contest.yaml` file is used; or if none is given there then a system-defined default is used.|
 
 Problemset example:
 ```yaml
@@ -320,27 +322,22 @@ problemset:
     short-name: hello
     color:      Black
     rgb:        '#000000'
-    groups:
 
   - letter:     B
     short-name: sumit
     color:      White
     rgb:        '#FFFFFF'
-    groups:
 
   - letter:     C
     short-name: qanat
     color:      Cherry Red
     rgb:        '#df1328'
-    groups:
 
   - letter:     D
     short-name: microbus
     color:      Dark blue
     rgb:        '#0967db'
-    groups:
 ```
-
 
 
 ### Shadow support Keywords
