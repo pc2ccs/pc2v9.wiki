@@ -62,7 +62,7 @@ The format of YAML configuration files for PC&sup2;, and in particular the set o
  
 The following tables list the YAML keywords recognized by PC&sup2;.  Note that the **Value** field of most keywords can contain PC&sup2; [[Substitution Variables]].  (Note also that the table formatting may break some keywords into multiple lines; all keywords are single-line character strings with no imbedded spaces.)
 
-### Supported Contest.yaml Keywords
+### Keywords Supported in `contest.yaml` Files
 
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
@@ -114,7 +114,43 @@ keywords to specify judging parameters (
 and keywords to manage the Web Team Interface (WTI) configuration (
 `allow-multiple-team-logins`).
 
-For additional information on YAML keywords supported by PC&sup2; see [Contest.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/Contest.yaml), [Problem.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/Problem.yaml), [CCS_Enhancements](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/CCS_Enhancements), [System.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/System.yaml), and [System.pc2.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/System.pc2.yaml).  See also category [Configuration Yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/Category:Configuration_Yaml)
+
+### Keywords Supported in `problem.yaml` Files
+
+Many of the YAML keywords listed above under `contest.yaml` files can also appear in `problem.yaml` files (in which case they apply only to the corresponding problem).  Among the keywords which can appear in either type of file are `computer-judged`, `load-data-files`, `manual-review, max-output-size-K`, `send-prelim-judgement`, `stop-on-first-failed-test-case`, `timeout`, and `validator`.  The following additional keywords may also appear in a `problem.yaml` file used to describe an individual contest problem.  
+
+|**Keyword**|**Value**|**Notes**
+|------------------|-----------------|-------------------------------------|
+|**author**|A string identifying the author of the problem.||
+|**groups**|A single quoted string consisting of semi-colon or comma-delimited group names indicating the contest groups for which this problem should be visible.|The group names listed in this entry must precisely match the groups defined in the `groups.tsv` file.| 
+|**input**|A YAML list with a single list item `readFromSTDIN` having a value either `true` or `false`.|Specifies whether the problem statement instructs teams to write their program to read from `stdin` (true) or from a file (false).|
+|**license**|The license associated with the problem, if any.||
+|**limits**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_limits keywords_** table, below.|Values appearing in the `limits` section of a `problem.yaml` file override, for this problem, any limits specified elsewhere.|
+|**memory-limit-in-Meg**|The memory limit to be imposed on submissions for the problem. |This attribute may only be specified when running on platforms where sandboxing is supported in PC2 (see the PC2 Contest Administrator's Guide for details).|
+|**name**|The display name of the problem.||
+|**rights_owner**|The person or entity that owns the rights to the problem.||
+|**source**|Where the problem was first used.|Example:  `Greater New York Regional Contest 2023`|
+ 
+Example `problem.yaml` file:
+
+```yaml
+name: Hello World
+max-output-size-K: 128
+limits: 
+   timeout: 5
+   output:  10     #10KB; overrides max-output-size-K, above
+validator: 
+   validatorProg: pc2.jar edu.csus.ecs.pc2.validator.Validator
+   validatorCmd: '{:validator} {:infile} {:outfile} {:ansfile} {:resfile}  -pc2 1 false'
+   usingInternal: true
+   validatorOption: 1
+input: 
+   readFromSTDIN: true
+groups: 'British Columbia D1, Washington D1, Oregon D1, California D1, Hawaii D1'
+```
+
+
+Additional information on YAML keywords supported by PC&sup2; can be found on our older Wiki pages (although those pages are not maintained and may be out of date); see [Contest.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/Contest.yaml), [CCS_Enhancements](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/CCS_Enhancements), [System.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/System.yaml), and [System.pc2.yaml](https://ecs-pw-pc2.ecs.csus.edu/wiki/index.php/System.pc2.yaml).
 
 ### Accounts Keywords
 
@@ -237,6 +273,25 @@ languages:
     use-judge-cmd: true
     judge-exec-cmd: '/usr/bin/wrapper_java {:timelimit} {:basename}'
 ```
+
+### Limits Keywords
+
+The following keywords may appear within each `limits` item in a list of limits settings.  
+|**Keyword**|**Value**|**Notes**
+|------------------|-----------------|-------------------------------------|
+|**memory**|??. |??.|
+|**output**|??. |??.|
+|**timeout**|??. |??.|
+
+Example:
+
+```yaml
+limits:
+  timeout: 5
+  memory: 1024    # 1MB 
+  output: 10      # 10KB
+```
+
 
 ### Permissions Keywords
 
