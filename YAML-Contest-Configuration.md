@@ -81,6 +81,8 @@ The following tables list the YAML keywords recognized by PC&sup2;.  Note that t
 |**output-public-score-dir**|The directory where the **_frozen_** scoreboard is to be written.|If a scoreboard "freeze" has been configured (see **scoreboard-freeze-length**), submissions during the freeze period will be shown on this scoreboard as "Pending".| 
 |**penalty-time**|Penalty minutes for rejected submission.|Defaults to 20 if not present.|
 |**permissions**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_permissions keywords_** table, below.||
+|**problemset**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_problems_** table, below.||
+|**problems**|An alias for the **problemset** YAML _list_ mapping.||
 |**scoreboard-freeze-length**|Amount of time before end of contest when scoreboard will be frozen, in HH:MM:SS format.|An accepted synonym is **scoreboard-freeze**. Note: always specify time components as two digits (e.g. 01:00:00).  In particular note the (required) leading zero on the HH field.|
 |**sites**|A YAML _list_ mapping containing one or more _list items_, where each list item can contain mappings as shown in the **_sites_** table, below.||
 |**send-prelim-judgement**|A Boolean string ("true" or "false") indicating whether, when BOTH **computer-judging** AND **manual-review** are specified, teams should be sent a "Preliminary Judgement" (containing the Validator response from **computer-judging**, marked as "Preliminary") while **manual-review** is in progress.|Ignored unless both **computer-judging** AND **manual-review** are specified.|
@@ -298,6 +300,47 @@ Type: TEAM
     6 SUBMIT_CLARIFICATION Submit a clarification
     7 SUBMIT_RUN Submit a run
 ```
+
+### Problemset Keywords
+
+The following keywords may appear within each problemset item in a list of problems:
+
+|**Keyword**|**Value**|**Notes**
+|------------------|-----------------|-------------------------------------|
+|**letter**|A one- or two-character string giving the "letter" associated with the problem.|Problem letters for the first 26 problems should be `A`, `B`, `C`, ... `Z`; problems following `Z` should be assigned two-character sequences `AA`, `AB`, `AC`, etc. |
+|**short-name**|The name of the folder containing the problem details, including the `problem.yaml` file for the problem.||
+|**color**|A string giving the human-interpretable name of the "color" associated with the problem (for example, the balloon color for the problem).|Examples:  `Red`, `Green`, `Light Blue`, `Mauve`, `Dark Green`.| 
+|**rgb**|A YAML-formatted hexadecimal RGB value for the problem color; should be consistent with the name given in the `color` keyword. |Examples: `'#000000'` (Black); `'#FF0000'` (Red); `'#3a9956'` (Dark Green).  Note the leading `#` (indicating a hex value) and the surrounding single-quote marks (`'...'`); both are required.|
+|**groups**|?? |??|
+
+Problemset example:
+```yaml
+problemset:
+  - letter:     A
+    short-name: hello
+    color:      Black
+    rgb:        '#000000'
+    groups:
+
+  - letter:     B
+    short-name: sumit
+    color:      White
+    rgb:        '#FFFFFF'
+    groups:
+
+  - letter:     C
+    short-name: qanat
+    color:      Cherry Red
+    rgb:        '#df1328'
+    groups:
+
+  - letter:     D
+    short-name: microbus
+    color:      Dark blue
+    rgb:        '#0967db'
+    groups:
+```
+
 
 
 ### Shadow support Keywords
