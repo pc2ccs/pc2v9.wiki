@@ -303,7 +303,7 @@ Type: TEAM
 
 ### Problemset Keywords
 
-The following keywords may appear within each problemset item in a list of problems:
+The following keywords may appear within each problemset item in a list of problems.  The `short-name` keyword is required; all others are optional.
 
 |**Keyword**|**Value**|**Notes**
 |------------------|-----------------|-------------------------------------|
