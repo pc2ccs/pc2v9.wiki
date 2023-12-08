@@ -110,7 +110,7 @@ start by reading about the [PC2 Development Environment](https://github.com/pc2c
 * Clone your fork onto your own machine (it's usually easier to work on a clone on your own machine,
     using your own IDE/Tools).
 * Select the _develop_ branch.
-* Create a Git Branch off of _develop_ (called a _topic branch_ or _feature branch_) for the work, following the _Branch Naming Guidelines_ in the PC2v9 [Development Environment](https://github.com/pc2ccs/pc2v9/wiki/Development-Environment) page.
+* Create a Git Branch off of _develop_ (called a _topic branch_ or _feature branch_) for the work, following the _Branch Naming Guidelines_ in the PC2v9 [Development Standards](https://github.com/pc2ccs/pc2v9/wiki/Development-Standards#branch-naming-guidelines) page.
 * Develop the code to implement your bug fix or feature.
 * Create automated tests (e.g. Java JUnits) to demonstrate that your code works as intended.
 * Push the _feature branch_ code from your local clone to your PC2v9 fork on GitHub.
