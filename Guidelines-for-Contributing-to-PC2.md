@@ -114,7 +114,7 @@ start by reading about the [PC2 Development Environment](https://github.com/pc2c
 * Develop the code to implement your bug fix or feature.
 * Create automated tests (e.g. Java JUnits) to demonstrate that your code works as intended.
 * Push the _feature branch_ code from your local clone to your PC2v9 fork on GitHub.
-  Do NOT merge your topic branch into your _develop_ branch, _master_ branch_, or any other branch.
+  Do NOT merge your topic branch into your _develop_ branch, _master_ branch, or any other branch.
 * Submit a _Pull Request_ following the PR Submission Guidelines (outlined below).
 
 ### <a name="submit-pr"></a> Pull Request Submission Guidelines
