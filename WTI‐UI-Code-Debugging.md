@@ -1,11 +1,13 @@
 ## Overview 
 **THIS IS A TEMPLATE, NOT THE REAL DATA FOR THIS PAGE**
 
-**WTI-UI** is the PC2 project name of the client-side portion of the implementation of the PC2 browser-based **[[Web Team Interface (WTI)]]**.  
+As described at [[Web Access]] and [[Web Team Interface Implementation]], PC&sup2; supports browser access to a PC&sup2; contest through a component called the **Web Team Interface (WTI)**.  The WTI consists of two main elements:  the **WTI Server** and the **WTI Client**.  The WTI Server is implemented by a PC&sup2; project called **WTI-API** (see [[WTI API Project Implementation Details]]), while the WTI Client is implemented by the **WTI-UI** project.
+ 
 The WTI-UI communicates with the server-side implementation, which is housed a separate PC2 project named **WTI-API**.  
 
 ====== old data below =========
-As described at [[Web Access]] and [[Web Team Interface Implementation]], PC&sup2; supports browser access to a PC&sup2; contest through a component called the **Web Team Interface (WTI)**.  The WTI consists of two main elements:  the **WTI Server** and the **WTI Client**.  The WTI Server is implemented by a PC&sup2; project called **WTI-API** (see [[WTI API Project Implementation Details]]), while the WTI Client is implemented by the **WTI-UI** project.
+
+
 
 An Angular application is comprised of several parts:
 * A set Angular _modules_, each of which is identified by the Angular _**@NgModule**_ annotation. 
