@@ -1,5 +1,6 @@
 ## Overview 
 **THIS IS A TEMPLATE, NOT THE REAL DATA FOR THIS PAGE**
+
 As described at [[Web Access]] and [[Web Team Interface Implementation]], PC&sup2; supports browser access to a PC&sup2; contest through a component called the **Web Team Interface (WTI)**.  The WTI consists of two main elements:  the **WTI Server** and the **WTI Client**.  The WTI Server is implemented by a PC&sup2; project called **WTI-API** (see [[WTI API Project Implementation Details]]), while the WTI Client is implemented by the **WTI-UI** project.
 
 An Angular application is comprised of several parts:
@@ -41,5 +42,7 @@ In addition to importing the various Angular modules mentioned above, AppModule 
 
 * [[WTI UI Project Implementation Details]]
 * [[WTI UI Scoreboard Implementation]]
+
+<Add links to related WTI-UI pages>
 
 
