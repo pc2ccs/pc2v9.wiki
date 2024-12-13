@@ -3,6 +3,10 @@ The following table shows the recent public releases of PC2v9.
 
 | Version | Public release date |
 | ------- | ------------------- |
+|<code> 9.10.0 </code> | 13:26:28 on 12 December 2024  |
+|<code> 9.9.0 </code> | 19:43:22 on 30 November 2023  |
+|<code> 9.8.0 </code> | 02:46:43 on 22 December 2022  |
+|<code> 9.7.0 </code> | 06:43:12 on 17 March 2021  |
 |<code> 9.6.0 </code> | Fri Jan 4 11:34:47 PST 2019  |
 |<code> 9.5.3 </code> | Tue Feb  6 20:29:34 PST 2018 |
 |<code> 9.5.2 </code> | Wed Sep  6 19:19:19 PDT 2017 |
@@ -19,8 +23,8 @@ The following table shows the recent public releases of PC2v9.
 
 ## Availability
 
-See [this page](http://pc2.ecs.csus.edu/pc2code.html) to download the latest
-version of [[PC&sup2;]]   **NOTE** the preceding download link has been or soon will be deprecated; instead use [this new link](https://github.com/pc2ccs/pc2ccs.github.io) to download PC&sup2;.
+See [this page](https://pc2ccs.github.io/) to download the latest
+version of [[PC&sup2;]].
 
 ## Support
 
