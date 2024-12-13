@@ -42,7 +42,6 @@ In addition to importing the various Angular modules mentioned above, AppModule 
 
 * [[WTI UI Project Implementation Details]]
 * [[WTI UI Scoreboard Implementation]]
-
-<Add links to related WTI-UI pages>
+* Add links to additional related WTI-UI pages...
 
 
