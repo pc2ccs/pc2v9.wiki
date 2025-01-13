@@ -88,6 +88,7 @@ Note: the current build of PC&sup2; includes a variable named `DEBUG_MODE`, defi
 * [[Web Access]]
 * [[Web Team Interface Implementation]]
 * [[WTI API Project Implementation Details]]
+* [[WTI‐API Server Code Debugging]]
 
 
 
