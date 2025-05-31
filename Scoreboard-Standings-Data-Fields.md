@@ -56,7 +56,7 @@ The `colorList` element contains zero or more child elements (one per site), eac
 |||
 | --------- | ----- |
 `id` | A unique ID for this set of site balloon colors
-`siteNum` | The PC&sup2; site which with this set of balloon colors is associated
+`siteNum` | The PC&sup2; site which this set of balloon colors is associated with
 
 Each `colors` element also contains one child element, named `problem`, for each contest problem. Each `problem` element contains the following attributes giving the balloon color information for that problem for that site.  (Note: the `problem` attributes were renamed and expanded in PC&sup2; Version 9.11; see the previous version of this document for a description of the `problem` attributes prior to Version 9.11.)
 
