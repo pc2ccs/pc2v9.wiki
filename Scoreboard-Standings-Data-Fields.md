@@ -51,20 +51,21 @@ The `groupList` element contains zero or more child elements, each of which is n
 `pc2Site` | The PC&sup2; site with which the group is associated
 
 #### ColorList
-The `colorList` element contains zero or more child elements, each of which is named `colors`.  Each `colors` element describes the balloon colors which a particular contest site associates with each of the contest problems. A `colors` element contains the following attributes:
+The `colorList` element contains zero or more child elements (one per site), each of which is named `colors`.  Each `colors` element describes the balloon colors which a particular contest site associates with each of the contest problems. A `colors` element contains the following attributes:
 
 |||
 | --------- | ----- |
 `id` | A unique ID for this set of site balloon colors
 `siteNum` | The PC&sup2; site which with this set of balloon colors is associated
 
-Each 'colors' element also contains one child element, named `problem`, for each contest problem. Each `problem` element contains the following attributes giving the balloon color information for that problem for that site:
+Each `colors` element also contains one child element, named `problem`, for each contest problem. Each `problem` element contains the following attributes giving the balloon color information for that problem for that site.  (Note: the `problem` attributes were renamed and expanded in PC&sup2; Version 9.11; see the previous version of this document for a description of the `problem` attributes prior to Version 9.11.)
 
  |||
  | --------- | ----- |
-`id` | The ID of the problem which this balloon color at this site is associated with
-`color` | A string containing the "name" of the balloon color for this problem at this site (e.g., "Blue")
-
+`id` | A string containing the ID of the problem which this balloon color at this site is associated with
+`colorName` | A string containing the "name" of the balloon color for this problem at this site (e.g., "Magenta")
+`rgb` | A string containing the RGB color values of the balloon color for this problem at this site (e.g., "FF00FF")
+`letter` | A string containing the letter associated with this problem at this site (e.g., "B")
 
 #### Problems
 The `standingsHeader` element contains one child node, named `problem`, for each problem defined in the contest (however, only problems not marked as "hidden" by the Contest Administrator are present).  Note: do not confuse this `problem` element (in the `standingsHeader`) with the `problem` element in the `colors` element(s) within the `colorList`.  The latter defines, for each problem in the contest, the balloon color which a particular site associates with that problem;  the `standingsHeader` `problem` element contains _standings information_ regarding each problem.
